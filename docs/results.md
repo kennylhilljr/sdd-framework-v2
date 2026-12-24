@@ -63,6 +63,10 @@ The last column breaks up to 80 places anywhere in the code, marked or not. In t
 
 This framework was slower by the clock: a median of 14 minutes against 9. It also wrote down fewer must requirements, 34 against 44. The untested ones in the earlier framework's runs were all invariants.
 
+## This repository's own tests
+
+`sdd break sdd` made 206 changes to the marked code of 33 requirements, and the linked tests noticed 174. No requirement was weak. The first run found 12 weak ones, and their tests were rewritten. The other requirements and limits have no marked line to break, so this says nothing about them. The full list is in `bench/results/own-break.json`.
+
 ## Foreman
 
 All 13 jobs of this repository's spec and of the example pass `bench/foreman_fit.py`. It checks the plan against the fields and limits Foreman had on the day of the test. No job was sent to Foreman, so this shows that the plan is well formed and says nothing about how a run would end.

@@ -1,0 +1,584 @@
+{
+  "ok": true,
+  "spec": "sdd",
+  "threshold": 0.6,
+  "requirements": [
+    {
+      "id": "SDD-1",
+      "strong": true,
+      "noticed": 12,
+      "faults": 12,
+      "marked": [
+        "sdd/cli.py:175-179"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-2",
+      "strong": true,
+      "noticed": 2,
+      "faults": 2,
+      "marked": [
+        "sdd/cli.py:181-182"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-3",
+      "strong": true,
+      "noticed": 2,
+      "faults": 3,
+      "marked": [
+        "sdd/risk.py:63-64"
+      ],
+      "missed": [
+        {
+          "file": "sdd/risk.py",
+          "line": 64,
+          "was": "return \"full\", f\"the files touch {', '.join(sorted(found & FULL))}\"",
+          "now": "return \"full\", f\"broken\""
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-4",
+      "strong": true,
+      "noticed": 2,
+      "faults": 3,
+      "marked": [
+        "sdd/cli.py:218-218"
+      ],
+      "missed": [
+        {
+          "file": "sdd/cli.py",
+          "line": 218,
+          "was": "return result, lines, 1 if bad else 0",
+          "now": "return result, lines, 1 if bad else 1"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-5",
+      "strong": true,
+      "noticed": 2,
+      "faults": 2,
+      "marked": [
+        "sdd/check.py:45-46"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-6",
+      "strong": true,
+      "noticed": 5,
+      "faults": 5,
+      "marked": [
+        "sdd/conflict.py:83-90"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-7",
+      "strong": true,
+      "noticed": 11,
+      "faults": 12,
+      "marked": [
+        "sdd/check.py:159-176"
+      ],
+      "missed": [
+        {
+          "file": "sdd/check.py",
+          "line": 163,
+          "was": "if w in VAGUE and not any(w in p.split() for p in hits)",
+          "now": "if w in VAGUE and not any(w not in p.split() for p in hits)"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-8",
+      "strong": true,
+      "noticed": 3,
+      "faults": 4,
+      "marked": [
+        "sdd/check.py:207-213"
+      ],
+      "missed": [
+        {
+          "file": "sdd/check.py",
+          "line": 211,
+          "was": "f'{item.id} has no result a test could see: \"shall {response[:50]}\"',",
+          "now": "f'broken',"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-9",
+      "strong": true,
+      "noticed": 8,
+      "faults": 12,
+      "marked": [
+        "sdd/check.py:240-284"
+      ],
+      "missed": [
+        {
+          "file": "sdd/check.py",
+          "line": 253,
+          "was": "if i.no_fail_reason and not i.fails:",
+          "now": "if i.no_fail_reason or not i.fails:"
+        },
+        {
+          "file": "sdd/check.py",
+          "line": 255,
+          "was": "action = unquoted(action)",
+          "now": "pass"
+        },
+        {
+          "file": "sdd/check.py",
+          "line": 273,
+          "was": "\"failure-link\",",
+          "now": "\"broken\","
+        },
+        {
+          "file": "sdd/check.py",
+          "line": 278,
+          "was": "elif not re.search(r\"\\bif\\b\", items[ref].text, re.I):",
+          "now": "elif re.search(r\"\\bif\\b\", items[ref].text, re.I):"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-10",
+      "strong": true,
+      "noticed": 7,
+      "faults": 7,
+      "marked": [
+        "sdd/check.py:144-151"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-13",
+      "strong": true,
+      "noticed": 11,
+      "faults": 12,
+      "marked": [
+        "sdd/approve.py:88-97"
+      ],
+      "missed": [
+        {
+          "file": "sdd/approve.py",
+          "line": 95,
+          "was": "\"ids\": sorted({*items, *spec.retired, *(old or {}).get(\"ids\", [])}),",
+          "now": "\"ids\": sorted({*items, *spec.retired, *(old or {}).get(\"broken\", [])}),"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-14",
+      "strong": true,
+      "noticed": 3,
+      "faults": 4,
+      "marked": [
+        "sdd/cli.py:226-227"
+      ],
+      "missed": [
+        {
+          "file": "sdd/cli.py",
+          "line": 227,
+          "was": "return {\"findings\": found}, [*lines, \"not approved: fix the errors first\"], 1",
+          "now": "return {\"findings\": found}, [*lines, \"broken\"], 1"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-16",
+      "strong": true,
+      "noticed": 5,
+      "faults": 5,
+      "marked": [
+        "sdd/jobs.py:25-30"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-17",
+      "strong": true,
+      "noticed": 3,
+      "faults": 5,
+      "marked": [
+        "sdd/cli.py:241-246"
+      ],
+      "missed": [
+        {
+          "file": "sdd/cli.py",
+          "line": 243,
+          "was": "{\"approval\": now},",
+          "now": "{\"broken\": now},"
+        },
+        {
+          "file": "sdd/cli.py",
+          "line": 244,
+          "was": "[f\"no jobs: {now['why']}. Run: sdd approve {spec.id} --by NAME\"],",
+          "now": "[f\"broken\"],"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-18",
+      "strong": true,
+      "noticed": 1,
+      "faults": 1,
+      "marked": [
+        "sdd/jobs.py:31-31"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-19",
+      "strong": true,
+      "noticed": 5,
+      "faults": 6,
+      "marked": [
+        "sdd/check.py:381-386"
+      ],
+      "missed": [
+        {
+          "file": "sdd/check.py",
+          "line": 383,
+          "was": "\"job\",",
+          "now": "\"broken\","
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-20",
+      "strong": true,
+      "noticed": 3,
+      "faults": 4,
+      "marked": [
+        "sdd/preflight.py:40-41"
+      ],
+      "missed": [
+        {
+          "file": "sdd/preflight.py",
+          "line": 41,
+          "was": "return PASSES, \"it passes before the change, so it proves nothing about it\"",
+          "now": "return PASSES, \"broken\""
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-21",
+      "strong": true,
+      "noticed": 6,
+      "faults": 7,
+      "marked": [
+        "sdd/preflight.py:113-118"
+      ],
+      "missed": [
+        {
+          "file": "sdd/preflight.py",
+          "line": 115,
+          "was": "\"not isolated: this system cannot block the network for a command. Add --weak to run without that protection\"",
+          "now": "\"broken\""
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-22",
+      "strong": true,
+      "noticed": 1,
+      "faults": 1,
+      "marked": [
+        "sdd/evidence.py:78-79"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-23",
+      "strong": true,
+      "noticed": 8,
+      "faults": 12,
+      "marked": [
+        "sdd/evidence.py:137-152"
+      ],
+      "missed": [
+        {
+          "file": "sdd/evidence.py",
+          "line": 140,
+          "was": "\"commit\": git(root, \"rev-parse\", \"HEAD\"),",
+          "now": "\"commit\": git(root, \"rev-parse\", \"broken\"),"
+        },
+        {
+          "file": "sdd/evidence.py",
+          "line": 142,
+          "was": "\"command\": command,",
+          "now": "\"broken\": command,"
+        },
+        {
+          "file": "sdd/evidence.py",
+          "line": 144,
+          "was": "\"isolated\": bool(isolation()),",
+          "now": "\"broken\": bool(isolation()),"
+        },
+        {
+          "file": "sdd/evidence.py",
+          "line": 146,
+          "was": "\"output\": \"\" if results else out[-1500:],",
+          "now": "\"output\": \"\" if results else out[-1501:],"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-24",
+      "strong": true,
+      "noticed": 2,
+      "faults": 2,
+      "marked": [
+        "sdd/evidence.py:177-177"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-25",
+      "strong": true,
+      "noticed": 9,
+      "faults": 9,
+      "marked": [
+        "sdd/mutate.py:201-204"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-26",
+      "strong": true,
+      "noticed": 8,
+      "faults": 9,
+      "marked": [
+        "sdd/mutate.py:214-220"
+      ],
+      "missed": [
+        {
+          "file": "sdd/mutate.py",
+          "line": 220,
+          "was": "return {**row, \"strong\": share >= THRESHOLD, \"why\": why}",
+          "now": "return {**row, \"broken\": share >= THRESHOLD, \"why\": why}"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-27",
+      "strong": true,
+      "noticed": 7,
+      "faults": 9,
+      "marked": [
+        "sdd/approve.py:232-233"
+      ],
+      "missed": [
+        {
+          "file": "sdd/approve.py",
+          "line": 233,
+          "was": "return {\"requirements\": rows, \"jobs\": opened, \"since\": base[\"sha256\"][:12]}",
+          "now": "return {\"requirements\": rows, \"jobs\": opened, \"since\": base[\"sha256\"][:13]}"
+        },
+        {
+          "file": "sdd/approve.py",
+          "line": 233,
+          "was": "return {\"requirements\": rows, \"jobs\": opened, \"since\": base[\"sha256\"][:12]}",
+          "now": "return {\"requirements\": rows, \"jobs\": opened, \"broken\": base[\"sha256\"][:12]}"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-28",
+      "strong": true,
+      "noticed": 1,
+      "faults": 1,
+      "marked": [
+        "sdd/approve.py:76-76"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-29",
+      "strong": true,
+      "noticed": 10,
+      "faults": 14,
+      "marked": [
+        "sdd/cli.py:389-395",
+        "sdd/importer.py:104-106"
+      ],
+      "missed": [
+        {
+          "file": "sdd/cli.py",
+          "line": 395,
+          "was": "lines.append(\"Nothing was written. Add --write to create drafts in specs/\")",
+          "now": "lines.append(\"broken\")"
+        },
+        {
+          "file": "sdd/cli.py",
+          "line": 395,
+          "was": "lines.append(\"Nothing was written. Add --write to create drafts in specs/\")",
+          "now": "pass"
+        },
+        {
+          "file": "sdd/importer.py",
+          "line": 106,
+          "was": "yield {**_row(rid, reason, title, n), \"kind\": \"retired\"}",
+          "now": "yield {**_row(rid, reason, title, n), \"broken\": \"retired\"}"
+        },
+        {
+          "file": "sdd/importer.py",
+          "line": 106,
+          "was": "yield {**_row(rid, reason, title, n), \"kind\": \"retired\"}",
+          "now": "yield {**_row(rid, reason, title, n), \"kind\": \"broken\"}"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-30",
+      "strong": true,
+      "noticed": 6,
+      "faults": 7,
+      "marked": [
+        "sdd/importer.py:62-66"
+      ],
+      "missed": [
+        {
+          "file": "sdd/importer.py",
+          "line": 63,
+          "was": "{\"id\": i, \"where\": w}",
+          "now": "{\"id\": i, \"broken\": w}"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-31",
+      "strong": true,
+      "noticed": 4,
+      "faults": 6,
+      "marked": [
+        "sdd/cli.py:22-23"
+      ],
+      "missed": [
+        {
+          "file": "sdd/cli.py",
+          "line": 23,
+          "was": "lines = [json.dumps({\"ok\": code == 0, **result}, indent=2, ensure_ascii=False)]",
+          "now": "lines = [json.dumps({\"ok\": code == 0, **result}, indent=2, ensure_ascii=True)]"
+        },
+        {
+          "file": "sdd/cli.py",
+          "line": 23,
+          "was": "lines = [json.dumps({\"ok\": code == 0, **result}, indent=2, ensure_ascii=False)]",
+          "now": "lines = [json.dumps({\"ok\": code == 0, **result}, indent=3, ensure_ascii=False)]"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-40",
+      "strong": true,
+      "noticed": 3,
+      "faults": 4,
+      "marked": [
+        "sdd/check.py:82-83"
+      ],
+      "missed": [
+        {
+          "file": "sdd/check.py",
+          "line": 82,
+          "was": "if item and rule in item.allow:",
+          "now": "if item or rule in item.allow:"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-42",
+      "strong": true,
+      "noticed": 11,
+      "faults": 11,
+      "marked": [
+        "sdd/preflight.py:152-154"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-34",
+      "strong": true,
+      "noticed": 2,
+      "faults": 2,
+      "marked": [
+        "sdd/cli.py:181-182"
+      ],
+      "missed": [],
+      "why": ""
+    },
+    {
+      "id": "SDD-35",
+      "strong": true,
+      "noticed": 5,
+      "faults": 7,
+      "marked": [
+        "sdd/sandbox.py:39-43"
+      ],
+      "missed": [
+        {
+          "file": "sdd/sandbox.py",
+          "line": 41,
+          "was": "check=True,",
+          "now": "check=False,"
+        },
+        {
+          "file": "sdd/sandbox.py",
+          "line": 42,
+          "was": "capture_output=True,",
+          "now": "capture_output=False,"
+        }
+      ],
+      "why": ""
+    },
+    {
+      "id": "SDD-36",
+      "strong": true,
+      "noticed": 6,
+      "faults": 6,
+      "marked": [
+        "sdd/risk.py:52-52"
+      ],
+      "missed": [],
+      "why": ""
+    }
+  ],
+  "weak": [],
+  "notes": []
+}
