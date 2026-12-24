@@ -1,0 +1,109 @@
+{
+  "corpus": "heldout.json",
+  "new": {
+    "faulty": 40,
+    "caught": 18,
+    "caught_share": 0.45,
+    "clean": 12,
+    "false_alarms": 4,
+    "by_class": {
+      "contradiction": "1 of 14",
+      "vague": "6 of 8",
+      "untestable": "4 of 7",
+      "missing-failure": "4 of 7",
+      "open-question": "3 of 4"
+    },
+    "missed": [
+      "h01",
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h06",
+      "h07",
+      "h08",
+      "h09",
+      "h10",
+      "h12",
+      "h13",
+      "h14",
+      "h15",
+      "h18",
+      "h23",
+      "h26",
+      "h29",
+      "h34",
+      "h35",
+      "h36",
+      "h40"
+    ],
+    "false_alarm_cases": {
+      "h42": [
+        "vague LNK-3: LNK-3 uses 'short'. Say what it means, with a number or a list"
+      ],
+      "h43": [
+        "conflict GAM-3: GAM-3 and GAM-2 give different numbers for the same thing"
+      ],
+      "h44": [
+        "conflict HEA-2: HEA-2 and HEA-1 give opposite responses to the same condition"
+      ],
+      "h50": [
+        "conflict API-5: API-5 and API-4 give different numbers for the same thing"
+      ]
+    }
+  },
+  "old": {
+    "faulty": 40,
+    "caught": 3,
+    "caught_share": 0.075,
+    "clean": 12,
+    "false_alarms": 0,
+    "by_class": {
+      "contradiction": "0 of 14",
+      "vague": "0 of 8",
+      "untestable": "0 of 7",
+      "missing-failure": "0 of 7",
+      "open-question": "3 of 4"
+    },
+    "missed": [
+      "h01",
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h06",
+      "h07",
+      "h08",
+      "h09",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "h15",
+      "h16",
+      "h17",
+      "h18",
+      "h19",
+      "h20",
+      "h21",
+      "h22",
+      "h23",
+      "h24",
+      "h25",
+      "h26",
+      "h27",
+      "h28",
+      "h29",
+      "h30",
+      "h31",
+      "h32",
+      "h33",
+      "h34",
+      "h35",
+      "h36",
+      "h40"
+    ],
+    "false_alarm_cases": {}
+  }
+}
