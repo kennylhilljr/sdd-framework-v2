@@ -3,6 +3,7 @@ import re
 import subprocess
 import unittest
 
+from sdd.check import check
 from sdd.jobs import foreman
 from sdd.spec import load
 from tests.helpers import EXAMPLE, ROOT
@@ -47,6 +48,13 @@ class ForemanFit(unittest.TestCase):
             self.assertEqual(
                 {k: v for k, v in fit().faults(foreman(load(path))).items() if v}, {}
             )
+
+    def test_the_integration_document_is_a_sound_spec(self):
+        spec = load(ROOT / "docs/foreman-integration.md")
+        self.assertEqual(check([spec]), [])
+        self.assertEqual(
+            {k: v for k, v in fit().faults(foreman(spec)).items() if v}, {}
+        )
 
     def test_the_check_notices_a_bad_plan(self):
         plan = foreman(load(EXAMPLE / "specs/loans.md"))

@@ -1,3 +1,5 @@
+import json
+
 from sdd.approve import approve
 from sdd.evidence import changed, collect, link, read_results, trace, verdict
 from tests.helpers import Repo
@@ -39,6 +41,28 @@ class Evidence(Repo):
         self.commit("a test command that lies")
         r = collect(self.spec(), self.root)
         self.assertEqual((r["ok"], len(r["unproven"])), (False, 6))
+
+    def test_SDD_22_uses_the_report_file_of_another_runner(self):
+        report = '<testsuite><testcase name="LEND-1 lends"/><testcase name="LEND-2"><error/></testcase></testsuite>'
+        (self.root / "sdd.json").write_text(
+            json.dumps({"test": f"echo '{report}' > out.xml", "report": "out.xml"})
+        )
+        self.commit("another runner")
+        r = collect(self.spec(), self.root)
+        self.assertEqual(
+            [x["status"] for x in r["requirements"]][:3],
+            ["passed", "failed", "no test"],
+        )
+
+    def test_SDD_22_an_old_report_is_not_a_result(self):
+        (self.root / "out.xml").write_text(
+            '<testsuite><testcase name="LEND-1"/></testsuite>'
+        )
+        (self.root / "sdd.json").write_text(
+            json.dumps({"test": "true", "report": "out.xml"})
+        )
+        self.commit("a stale report")
+        self.assertEqual(collect(self.spec(), self.root)["tests_run"], 0)
 
     def test_SDD_22_reads_a_junit_report(self):
         rows = read_results(

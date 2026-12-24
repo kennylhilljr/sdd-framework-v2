@@ -149,12 +149,13 @@ def _words(item, add, names=()):
             f'{item.id} is not decided: "{undecided[0].strip()[:60]}"',
             item,
         )
-    # sdd: SDD-7
+
     hits = [
         p
         for p in VAGUE_PHRASES
         if re.search(rf"(?<![\w-]){re.escape(p)}(?![\w-])", low)
     ]
+    # sdd: SDD-7
     words = re.findall(r"[a-z][a-z-]*", low)
     hits += [
         w

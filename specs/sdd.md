@@ -147,7 +147,7 @@ Read the format in docs/format.md. Return items with line numbers. Keep format f
 ### cli: One command line tool with templates and JSON
 
 - covers: SDD-1, SDD-2, SDD-31, SDD-34, SDD-38
-- files: sdd/__main__.py, sdd/cli.py, sdd/template.py, bin/sdd, tests/test_cli.py
+- files: sdd/__main__.py, sdd/cli.py, sdd/template.py, bin/sdd, tests/helpers.py, tests/test_cli.py
 - needs: checker
 - lines: 350
 - run: `python3 -m unittest tests.test_cli`
@@ -155,7 +155,7 @@ Read the format in docs/format.md. Return items with line numbers. Keep format f
 ### approval: Approve exact text and list what a change affects
 
 - covers: SDD-13, SDD-14, SDD-15, SDD-27, SDD-28, SDD-43
-- files: sdd/approve.py, tests/test_approve.py
+- files: sdd/approve.py, sdd/links.py, tests/test_approve.py
 - needs: checker
 - lines: 300
 - run: `python3 -m unittest tests.test_approve`

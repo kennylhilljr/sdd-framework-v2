@@ -5,7 +5,7 @@ import sys
 
 from sdd import template
 from sdd.check import check
-from sdd.spec import parse
+from sdd.spec import load, parse
 from tests.helpers import ROOT, Repo
 
 
@@ -22,9 +22,30 @@ class Commands(Repo):
         )
 
     def test_SDD_2_SDD_34_new_never_overwrites(self):
-        before = self.path.read_bytes()
-        self.assertEqual(self.run_sdd("new", "loans")[0], 2)
-        self.assertEqual(self.path.read_bytes(), before)
+        self.assertEqual(self.run_sdd("new", "fresh")[0], 0)
+        for path in (self.path, self.root / "specs/fresh.md"):
+            before = path.read_bytes()
+            self.assertGreater(len(before), 100)
+            code, out = self.run_sdd("new", path.stem)
+            self.assertEqual(code, 2)
+            self.assertIn("exists", out["error"])
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_SDD_1_new_works_in_an_empty_folder(self):
+        self.root = self.root / "deep" / "empty"
+        code, out = self.run_sdd("new", "book-shelf", "--size", "full")
+        self.assertEqual((code, out["size"]), (0, "full"))
+        s = load(out["path"])
+        self.assertEqual((s.meta["title"], s.size), ("Book shelf", "full"))
+        self.run_sdd("new", "other", "--title", "My title")
+        self.assertEqual(load(self.root / "specs/other.md").meta["title"], "My title")
+
+    def test_SDD_5_a_format_fault_is_reported_with_its_line(self):
+        self.swap("specs/loans.md", "## Must never", "## Never ever")
+        code, out = self.run_sdd("check")
+        first = out["findings"][0]
+        line = self.path.read_text().splitlines().index("## Never ever") + 1
+        self.assertEqual((code, first["rule"], first["line"]), (1, "format", line))
 
     def test_SDD_1_a_template_follows_the_format_and_is_not_ready(self):
         for size in ("small", "standard", "full"):

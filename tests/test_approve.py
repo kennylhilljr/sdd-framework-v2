@@ -13,6 +13,11 @@ class Approval(Repo):
             (set(rec["requirements"]), set(rec["jobs"])),
             ({f"LEND-{n}" for n in range(1, 7)}, {"borrow", "give-back"}),
         )
+        self.assertEqual(
+            (rec["spec"], rec["commit"], rec["previous"]),
+            ("loans", git(self.root, "rev-parse", "HEAD"), None),
+        )
+        self.assertEqual(rec["ids"], [f"LEND-{n}" for n in range(1, 7)])
         self.assertRegex(rec["approvals"][0]["date"], r"^\d{4}-\d\d-\d\d$")
         now = state(self.spec(), self.root)
         self.assertEqual(
@@ -24,7 +29,8 @@ class Approval(Repo):
 
     def test_SDD_14_a_spec_with_an_error_is_refused(self):
         self.swap("specs/loans.md", "delete the loan", "delete the loan soon")
-        self.assertEqual(self.run_sdd("approve", "loans", "--by", "Owner")[0], 1)
+        code, out = self.run_sdd("approve", "loans", "--by", "Owner")
+        self.assertEqual((code, [f["id"] for f in out["findings"]]), (1, ["LEND-4"]))
         self.assertFalse(record_path(self.spec()).exists())
 
     def test_SDD_40_approval_shows_what_was_waived(self):

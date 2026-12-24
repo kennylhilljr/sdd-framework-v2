@@ -262,6 +262,14 @@ class Rules(unittest.TestCase):
         self.assertEqual(
             rules(spec("The lock shall open for TBD seconds.")), ["open-question"]
         )
+        found = errors(
+            check([spec("The lock shall open the left door? or the right?")])
+        )
+        self.assertEqual(
+            [(f["rule"], f["id"]) for f in found], [("open-question", "D-1")]
+        )
+        self.assertIn("the left door?", found[0]["message"])
+        self.assertEqual(rules(spec('The lock shall show "Open?" on its screen.')), [])
 
     def test_SDD_40_a_waiver_stays_visible(self):
         s = spec(

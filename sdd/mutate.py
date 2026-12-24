@@ -8,7 +8,7 @@ from .links import scan
 from .sandbox import clean_copy
 
 THRESHOLD = 0.6
-MOST = 20
+MOST = 12
 HASH = re.compile(r"\.(py|rb|sh|ya?ml|toml|pl|r)$")
 SWAPS = [
     (r"==", "!="),
@@ -49,6 +49,8 @@ def block(lines, at):
     out, opens = [n], bool(re.search(r"[:{(\[]\s*$", lines[n]))
     for k in range(n + 1, len(lines)):
         text = lines[k]
+        if re.search(r"\bsdd: *[A-Z]", text):
+            break  # the next marker starts its own block
         if not text.strip():
             if opens:
                 continue

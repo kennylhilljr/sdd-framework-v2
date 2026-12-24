@@ -1,7 +1,11 @@
+import contextlib
+import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
+from sdd.cli import main
 from sdd.importer import drafts, read, write
 from sdd.spec import parse
 
@@ -54,6 +58,22 @@ class Import(unittest.TestCase):
         self.assertEqual(
             [(x["id"], x["replaced"]) for x in r["retired"]], [("FR-4", ["FR-1"])]
         )
+
+    def test_SDD_29_the_command_writes_only_with_write(self):
+        def run(*more):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = main(["import", str(self.doc), "--root", str(self.root), *more])
+            return code, out.getvalue()
+
+        code, text = run()
+        self.assertEqual(code, 0)
+        self.assertIn("FR-3.1 The lamp shall go off at 22:00.", text)
+        self.assertFalse((self.root / "specs").exists())
+        self.assertIn("wrote specs/room.md", run("--write")[1])
+        self.assertIn("left alone, it exists: specs/room.md", run("--write")[1])
+        got = json.loads(run("--write", "--json")[1])
+        self.assertEqual((got["written"], got["kept"]), ([], ["specs/room.md"]))
 
     def test_SDD_29_a_retired_range_keeps_each_id(self):
         self.doc.write_text(
