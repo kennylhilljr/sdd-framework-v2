@@ -86,7 +86,7 @@ def _profile(base):
     home = Path.home().resolve()
     tools = " ".join(f'(subpath "{home / t}")' for t in TOOLS)
     return (
-        '(version 1)(allow default)(deny network*)(allow network* (local ip "localhost:*") (remote ip "localhost:*"))'
+        '(version 1)(allow default)(deny network*)(allow network-outbound (remote ip "localhost:*"))(allow network-bind network-inbound (local ip "localhost:*"))'
         f'(deny file-read* (subpath "{home}"))(allow file-read* (literal "{home}") {tools} (subpath "{base}"))'
         f'(allow file-read-metadata (subpath "{home}"))'
         f'(deny file-write*)(allow file-write* (subpath "{base}") (regex #"^/dev/"))'

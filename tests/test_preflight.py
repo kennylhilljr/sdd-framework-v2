@@ -119,6 +119,8 @@ class Preflight(Repo):
             )
             self.assertNotEqual(code, 0)
             self.assertRegex(out, "not permitted|unreachable")
+            server = "import socket; s = socket.create_server(('127.0.0.1', 0)); socket.create_connection(s.getsockname(), 3)"
+            self.assertEqual(run(f'python3 -c "{server}"', work), (0, ""))
             if isolation() == "sandbox-exec":
                 self.assertNotEqual(
                     run(f"ls {Path(os.path.expanduser('~'), 'Documents')}", work)[0], 0

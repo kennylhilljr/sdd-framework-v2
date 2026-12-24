@@ -162,6 +162,20 @@ class Rules(unittest.TestCase):
         )
         self.assertEqual(rules(s), [])
 
+    def test_SDD_7_hedges_and_sizes_without_a_number(self):
+        for text, word in (
+            ("The lock shall open and may beep.", "may"),
+            ("The lock shall store a large log.", "large"),
+            ("The lock shall open quickly.", "quickly"),
+        ):
+            with self.subTest(text):
+                found = errors(check([spec(text)]))
+                self.assertEqual([f["rule"] for f in found], ["vague"])
+                self.assertIn(repr(word), found[0]["message"])
+        self.assertEqual(
+            rules(spec("The lock shall store a large log, up to 10 MB.")), []
+        )
+
     def test_SDD_7_single_quotes_and_conditions_are_not_vague(self):
         s = spec(
             "The lock shall show 'Quick entry' on its screen.",

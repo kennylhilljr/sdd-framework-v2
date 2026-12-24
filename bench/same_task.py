@@ -57,7 +57,7 @@ def words(run, start):
 
 
 def musts(run, start):
-    """The IDs of requirements with the top priority, and of invariants."""
+    """The IDs of requirements with the top priority, and of invariants. A user story is tested through its criteria."""
     if not start:
         return [i.id for s in find(run) for i in s.items if i.important]
     out = []
@@ -67,7 +67,7 @@ def musts(run, start):
             if (
                 line.startswith("|")
                 and ID_RE.fullmatch(cells[0])
-                and "NFR" not in cells[0]
+                and not re.search(r"NFR|-US-", cells[0])
             ):
                 if "INV" in cells[0] or any(c == "P1" for c in cells):
                     out.append(cells[0])
@@ -185,6 +185,13 @@ def main():
             k: statistics.median(r[k] for r in mine)
             for k in ("words", "documents", "tokens", "questions")
         }
+        middle[arm]["strong"] = sum(r["strong"] for r in mine)
+        middle[arm]["seconds"] = statistics.median(r["seconds"] for r in mine)
+        middle[arm]["faults_noticed_share"] = round(
+            sum(r["faults_noticed"] for r in mine)
+            / sum(r["faults_tried"] for r in mine),
+            3,
+        )
         middle[arm]["strong_share"] = round(
             sum(r["strong"] for r in mine) / max(1, sum(r["must"] for r in mine)), 3
         )

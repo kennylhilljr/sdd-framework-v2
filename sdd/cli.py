@@ -179,7 +179,7 @@ def _new(args):
     path.parent.mkdir(parents=True, exist_ok=True)
     # sdd: SDD-2, SDD-34
     with open(path, "x") as f:
-        f.write(template.text(args.name, title, size))
+        f.write(template.text(args.name, title, size, files))
     lines = [
         f"wrote {path}, size {size}: {why}",
         "Replace every TODO, then run: sdd check " + args.name,
