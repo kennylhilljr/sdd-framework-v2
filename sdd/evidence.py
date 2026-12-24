@@ -74,6 +74,7 @@ def run_tests(work, command, report=None, timeout=600):
     if path and path.exists():
         path.unlink()  # an old report is not a result
     _, out = run(command, work, timeout=timeout)
+    # sdd: SDD-22
     if path:
         return (read_results(path.read_text()) if path.exists() else []), out
     return read_results(out), out
@@ -132,6 +133,7 @@ def collect(spec, root=".", base=None, job=None, claims=()):
         for j in spec.jobs
         if not job or j.key == job
     ]
+    # sdd: SDD-23
     unproven = [r["id"] for r in rows if r["status"] != "passed"]
     return {
         "spec": spec.id,
@@ -172,7 +174,7 @@ def changed(spec, root, base=None, job=None, claims=()):
         "over_limit": bool(job) and lines > LINE_LIMIT,
         "categories": found,
         "risk": risk.risk(paths),
-        "unsupported_claims": sorted(set(claims) - set(found)),
+        "unsupported_claims": sorted(set(claims) - set(found)),  # sdd: SDD-24
         "outside_plan": sorted(
             p for p in paths if p not in planned and not p.startswith("specs/")
         ),

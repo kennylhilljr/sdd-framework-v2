@@ -21,13 +21,14 @@ def _ordered(jobs):
 
 
 def _job(spec, j):
+    # sdd: SDD-16
     return {
         "key": j.key,
         "title": _title(j),
         "body": _body(spec, j),
         "files": j.files,
         "depends_on": j.needs,
-        "risk": risk.risk(j.files, j.risk),
+        "risk": risk.risk(j.files, j.risk),  # sdd: SDD-18
         "categories": risk.categories(j.files),
         "requirements": j.covers,
         "acceptance": j.run,

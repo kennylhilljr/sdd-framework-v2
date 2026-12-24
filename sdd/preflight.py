@@ -36,6 +36,7 @@ NO_TESTS = re.compile(
 
 def sort(code, out, created, submodules=()):
     """(verdict, reason) for one command. created holds the files this job and the jobs before it will add."""
+    # sdd: SDD-20
     if code == 0:
         return PASSES, "it passes before the change, so it proves nothing about it"
     if code == 124:
@@ -108,6 +109,7 @@ def preflight(spec, root=".", only=None, weak=False, timeout=600):
         "notes": [],
         "jobs": [],
     }
+    # sdd: SDD-21
     if not method:
         result["notes"].append(
             "not isolated: this system cannot block the network for a command"
@@ -146,6 +148,7 @@ def preflight(spec, root=".", only=None, weak=False, timeout=600):
                     {"command": command, "exit": code, "verdict": verdict, "why": why}
                 )
             kinds = {r["verdict"] for r in rows}
+            # sdd: SDD-42
             ok = MISSING in kinds and kinds <= {MISSING, PASSES}
             result["jobs"].append({"key": j.key, "ok": ok, "commands": rows})
             result["ok"] = result["ok"] and ok

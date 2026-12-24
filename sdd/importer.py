@@ -58,6 +58,7 @@ def read(paths):
                     ],
                 }
             )
+    # sdd: SDD-30
     undefined = [
         {"id": i, "where": w}
         for i, w in sorted(mentions.items())
@@ -98,11 +99,30 @@ def _definitions(text):
             m = CELL_ID.match(cells[0])
             if m and len(cells) > 1:
                 yield _table_row(m[1], headers, cells, title, n)
+            elif any(GONE.match(c) for c in cells[1:]):
+                # sdd: SDD-29
+                for rid in _spread(cells[0]):
+                    reason = next(c for c in cells[1:] if GONE.match(c))
+                    yield {**_row(rid, reason, title, n), "kind": "retired"}
             continue
         headers = None
         m = BULLET.match(line)
         if m:
             yield _row(m[1], m[2], title, n)
+
+
+def _spread(cell):
+    """Every ID in a cell such as "FR-1.2 to FR-1.5, FR-1.9"."""
+    ids = ID_RE.findall(cell)
+    for first, last in re.findall(rf"({ID}) *(?:to|through) *({ID})", cell):
+        head, low = re.fullmatch(r"(.*?)(\d+)", first).groups()
+        high = re.search(r"\d+$", last)[0]
+        if last.startswith(head):
+            ids += [
+                f"{head}{str(k).zfill(len(low))}"
+                for k in range(int(low), int(high) + 1)
+            ]
+    return list(dict.fromkeys(ids))
 
 
 def _table_row(rid, headers, cells, title, n):

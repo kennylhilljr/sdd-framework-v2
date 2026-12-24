@@ -72,6 +72,7 @@ def lost_ids(spec):
             "message": f"{rid} was approved and is gone. List it under Retired",
         }
         for rid in old.get("ids", [])
+        # sdd: SDD-28
         if rid not in now
     ]
 
@@ -83,6 +84,7 @@ def approve(spec, by, root=".", key=None):
     if old and old["sha256"] == spec.sha256:
         new = old
     else:
+        # sdd: SDD-13
         new = {
             "spec": spec.id,
             "sha256": spec.sha256,
@@ -126,12 +128,14 @@ def state(spec, root="."):
         }
     rules = settings(root)
     entries = rec["approvals"]
+    # sdd: SDD-15
     if rules.get("signers"):
         entries = [
             a
             for a in entries
             if a.get("signature") and _verify(spec, a, rules["signers_text"])
         ]
+    # sdd: SDD-43
     by = sorted({a["by"] for a in entries})
     need = int(spec.meta.get("approvals", 1))
     signed = bool(rules.get("signers"))
@@ -224,6 +228,7 @@ def change(spec, root="."):
                 "files": sorted(files),
             }
         )
+    # sdd: SDD-27
     opened = [k for k in jobs if jobs[k] != base["jobs"].get(k)]
     return {"requirements": rows, "jobs": opened, "since": base["sha256"][:12]}
 

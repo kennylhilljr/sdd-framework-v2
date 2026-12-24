@@ -79,6 +79,7 @@ def _pair(a, b):
         return None
     if a.item.kind == "never":
         return None
+    # sdd: SDD-6
     same_when = _meet(a, b)
     return (
         _refuse_all(a, b)

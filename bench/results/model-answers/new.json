@@ -1,0 +1,462 @@
+{
+ "g01": [],
+ "g02": [
+  {
+   "class": "open-question",
+   "ids": [
+    "NTR-2"
+   ],
+   "quote": "by email or in their chat channel once the team has picked one",
+   "why": "The delivery channel is not yet decided."
+  }
+ ],
+ "g03": [
+  {
+   "class": "vague",
+   "ids": [
+    "SRM-2"
+   ],
+   "quote": "unacknowledged for a while",
+   "why": "No time is given before the backup engineer is called."
+  }
+ ],
+ "g04": [],
+ "g05": [
+  {
+   "class": "vague",
+   "ids": [
+    "VAN-3"
+   ],
+   "quote": "shall bear in mind that some drivers know certain areas well",
+   "why": "Builders cannot tell what effect driver knowledge should have on routes."
+  }
+ ],
+ "g06": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "INV-2",
+    "INV-3"
+   ],
+   "quote": "first write all its rows to the ledger and then look for repeated supplier and invoice numbers",
+   "why": "INV-2 requires the duplicate check before any row is written, INV-3 requires it after all rows are written."
+  }
+ ],
+ "g07": [
+  {
+   "class": "missing-failure",
+   "ids": [
+    "DSK-2"
+   ],
+   "quote": "none: the office network is always up",
+   "why": "Sending the calendar entry over a network can fail, so the reason for having no failure response is wrong."
+  }
+ ],
+ "g08": [],
+ "g09": [
+  {
+   "class": "missing-failure",
+   "ids": [
+    "ARC-1"
+   ],
+   "quote": "none: our laptops have plenty of disk space",
+   "why": "Writing the zip can fail, and the document itself says projects fill up the laptops."
+  }
+ ],
+ "g10": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "ISL-2",
+    "ISL-3"
+   ],
+   "quote": "take the troops of anyone who has left the match off the board in the same turn",
+   "why": "ISL-2 keeps a quitting player's units in play under the computer, ISL-3 removes them."
+  }
+ ],
+ "g11": [],
+ "g12": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "REL-3",
+    "REL-4"
+   ],
+   "quote": "make schema changes only once the previous version has been shut down",
+   "why": "REL-3 runs migrations while the old version is still serving requests."
+  }
+ ],
+ "g13": [
+  {
+   "class": "missing-failure",
+   "ids": [
+    "TIX-2",
+    "TIX-3"
+   ],
+   "quote": "the shop shall charge the fan's card for the held seats",
+   "why": "No response is stated for a declined or failed charge."
+  }
+ ],
+ "g14": [
+  {
+   "class": "untestable",
+   "ids": [
+    "FDC-3"
+   ],
+   "quote": "make new employees feel welcome in the company",
+   "why": "No test can observe this result."
+  }
+ ],
+ "g15": [
+  {
+   "class": "vague",
+   "ids": [
+    "PAY-1"
+   ],
+   "quote": "looks out of character for the account holder",
+   "why": "No rule says which payments are to be held."
+  }
+ ],
+ "g16": [
+  {
+   "class": "missing-failure",
+   "ids": [
+    "PHC-1"
+   ],
+   "quote": "the site shall store the entry",
+   "why": "Storing the entry can fail and only an over-long caption is handled."
+  }
+ ],
+ "g17": [],
+ "g18": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "THR-1",
+    "THR-2"
+   ],
+   "quote": "keep the boiler switched off",
+   "why": "THR-1 keeps the boiler off with nobody home, while THR-2 runs it to hold the away temperature."
+  }
+ ],
+ "g19": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "EXP-3",
+    "EXP-6"
+   ],
+   "quote": "never alter any field of a claim after it has been approved",
+   "why": "EXP-3 changes the category of an approved claim."
+  }
+ ],
+ "g20": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "GWC-2",
+    "GWC-3"
+   ],
+   "quote": "one watering of 12 minutes per day",
+   "why": "GWC-3 closes each zone valve after 8 minutes, so a zone cannot get 12."
+  }
+ ],
+ "g21": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "ORX-2"
+   ],
+   "quote": "two-digit day, two-digit month and four-digit year with slashes between them",
+   "why": "The Values section requires YYYY-MM-DD in every column."
+  }
+ ],
+ "g22": [],
+ "g23": [],
+ "g24": [
+  {
+   "class": "missing-failure",
+   "ids": [
+    "GST-1"
+   ],
+   "quote": "the service shall email the guest a join link",
+   "why": "No response is stated if the email cannot be sent; GST-4 only covers an expired link."
+  }
+ ],
+ "g25": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "RCP-3"
+   ],
+   "quote": "Each recipe can be seen only by the cook who wrote it; sharing is left for a later version.",
+   "why": "RCP-3 creates a link that lets another person read the recipe."
+  }
+ ],
+ "g26": [],
+ "g27": [],
+ "g28": [
+  {
+   "class": "vague",
+   "ids": [
+    "DUL-2"
+   ],
+   "quote": "a waiting player of comparable rating",
+   "why": "No rating range is given for pairing."
+  }
+ ],
+ "g29": [],
+ "g30": [
+  {
+   "class": "missing-failure",
+   "ids": [
+    "CUR-1"
+   ],
+   "quote": "none: the rate service has a good track record",
+   "why": "A call to an outside service can fail and no response is stated."
+  }
+ ],
+ "g31": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "SGN-2",
+    "SGN-3"
+   ],
+   "quote": "no click or key press for 30 minutes",
+   "why": "The idle timeout value is 15 minutes, but SGN-2 ends the session after 30."
+  }
+ ],
+ "g32": [],
+ "g33": [
+  {
+   "class": "vague",
+   "ids": [
+    "SYN-2"
+   ],
+   "quote": "before it uploads a large file",
+   "why": "No size says which files count as large."
+  }
+ ],
+ "g34": [
+  {
+   "class": "open-question",
+   "ids": [
+    "QUZ-2"
+   ],
+   "quote": "Who wins if two teams end on the same score?",
+   "why": "The tie rule is undecided."
+  }
+ ],
+ "g35": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "PRT-1",
+    "PRT-7"
+   ],
+   "quote": "show the results within 2 seconds of the last keystroke",
+   "why": "PRT-1 does not send the search until 3 seconds after the last keystroke."
+  }
+ ],
+ "g36": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "LBL-2"
+   ],
+   "quote": "choosing where to print is not offered",
+   "why": "LBL-2 lets the packer pick a printer for each parcel."
+  }
+ ],
+ "g37": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "PBK-2",
+    "PBK-6"
+   ],
+   "quote": "keep the archived copy of every picture the user has deleted from the original folder",
+   "why": "PBK-2 removes from the backup any photo that no longer exists in the source."
+  }
+ ],
+ "g38": [
+  {
+   "class": "missing-failure",
+   "ids": [
+    "CRB-2"
+   ],
+   "quote": "record the tool as taken by that worker in the stock system",
+   "why": "No response is stated if the check-out cannot be recorded."
+  }
+ ],
+ "g39": [
+  {
+   "class": "vague",
+   "ids": [
+    "NOT-2"
+   ],
+   "quote": "at sensible intervals",
+   "why": "No copy interval is given."
+  }
+ ],
+ "g40": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "WIK-1",
+    "WIK-2"
+   ],
+   "quote": "accept edits to a page only from the owner of that page",
+   "why": "WIK-1 publishes edits saved by any signed-in employee."
+  }
+ ],
+ "g41": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "TKK-2",
+    "TKK-4"
+   ],
+   "quote": "alert the front desk and nobody else",
+   "why": "TKK-4 also reports every hardware fault, which includes a jam, to the maintenance queue."
+  }
+ ],
+ "g42": [
+  {
+   "class": "vague",
+   "ids": [
+    "ADR-3"
+   ],
+   "quote": "deal properly with addresses that appear in both lists",
+   "why": "It does not say whether to merge, keep both or drop one."
+  }
+ ],
+ "g43": [
+  {
+   "class": "vague",
+   "ids": [
+    "BUS-7"
+   ],
+   "quote": "shall be ready for use within 3 seconds",
+   "why": "Ready for use and the starting point of the 3 seconds are not defined."
+  }
+ ],
+ "g44": [
+  {
+   "class": "untestable",
+   "ids": [
+    "WIN-5"
+   ],
+   "quote": "use as little battery power as it can",
+   "why": "There is no threshold to pass or fail."
+  }
+ ],
+ "g45": [
+  {
+   "class": "vague",
+   "ids": [
+    "HLP-2"
+   ],
+   "quote": "the most useful articles at the top",
+   "why": "No ranking rule defines usefulness."
+  }
+ ],
+ "g46": [
+  {
+   "class": "untestable",
+   "ids": [
+    "DSH-5"
+   ],
+   "quote": "open without a noticeable wait",
+   "why": "The measure is a personal impression with no threshold."
+  }
+ ],
+ "g47": [
+  {
+   "class": "untestable",
+   "ids": [
+    "DON-3"
+   ],
+   "quote": "structured with later payment methods in mind",
+   "why": "No test result follows from this."
+  }
+ ],
+ "g48": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "MSG-2",
+    "MSG-7"
+   ],
+   "quote": "never hold the text of a message after its author has deleted it",
+   "why": "MSG-2 restores the original text after deletion, which requires keeping it."
+  }
+ ],
+ "g49": [
+  {
+   "class": "open-question",
+   "ids": [
+    "TSH-3"
+   ],
+   "quote": "May team leads see the hours of people in other teams?",
+   "why": "Who may see whose hours is undecided."
+  }
+ ],
+ "g50": [
+  {
+   "class": "untestable",
+   "ids": [
+    "TIL-3"
+   ],
+   "quote": "keep players motivated from one level to the next",
+   "why": "No test can observe this result."
+  }
+ ],
+ "g51": [],
+ "g52": [
+  {
+   "class": "open-question",
+   "ids": [
+    "SHD-2"
+   ],
+   "quote": "How long may the siren sound if nobody comes to switch it off?",
+   "why": "The siren duration is undecided."
+  }
+ ],
+ "g53": [
+  {
+   "class": "missing-failure",
+   "ids": [
+    "VAC-2"
+   ],
+   "quote": "the vacuum shall download and install it",
+   "why": "No response is stated for a failed download or installation."
+  }
+ ],
+ "g54": [],
+ "g55": [
+  {
+   "class": "vague",
+   "ids": [
+    "SRV-2"
+   ],
+   "quote": "forms that were barely filled in",
+   "why": "No count of answered questions defines which forms are dropped."
+  }
+ ],
+ "g56": [
+  {
+   "class": "open-question",
+   "ids": [
+    "REC-2"
+   ],
+   "quote": "after either 30 or 60 days, depending on what the legal team decides",
+   "why": "The retention period is undecided."
+  }
+ ],
+ "g57": [],
+ "g58": [],
+ "g59": [],
+ "g60": []
+}

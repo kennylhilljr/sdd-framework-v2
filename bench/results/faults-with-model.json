@@ -1,0 +1,29 @@
+{
+  "corpus": "third.json",
+  "new": {
+    "faulty": 45,
+    "clean": 15,
+    "dropped_for_false_quote": 0,
+    "caught_by_model": 43,
+    "caught_by_either": 43,
+    "clean_flagged_by_model": 0,
+    "clean_flagged_by_either": 5,
+    "missed_by_both": [
+      "g01",
+      "g04"
+    ]
+  },
+  "old": {
+    "faulty": 45,
+    "clean": 15,
+    "dropped_for_false_quote": 0,
+    "caught_by_model": 43,
+    "caught_by_either": 43,
+    "clean_flagged_by_model": 0,
+    "clean_flagged_by_either": 0,
+    "missed_by_both": [
+      "g01",
+      "g04"
+    ]
+  }
+}

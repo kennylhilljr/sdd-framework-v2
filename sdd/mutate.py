@@ -195,6 +195,7 @@ def _one(rid, places, work, everyone, timeout):
             finally:
                 path.write_text(text)
             row["faults"] += 1
+            # sdd: SDD-25
             if verdict(link(everyone, results)[rid]) == "passed":
                 row["missed"].append({k: m[k] for k in ("file", "line", "was", "now")})
             else:
@@ -207,6 +208,7 @@ def _one(rid, places, work, everyone, timeout):
         )
     if not row["faults"]:
         return {**row, "why": "the marked code has nothing to break"}
+    # sdd: SDD-26
     share = row["noticed"] / row["faults"]
     why = (
         ""

@@ -41,6 +41,7 @@ def check(specs):
     seen = {}
     for s in specs:
         add = _adder(found, s)
+        # sdd: SDD-5
         for line, message in s.faults:
             add("format", line, message)
         _shape(s, add)
@@ -77,6 +78,7 @@ def _adder(found, s):
             "id": item.id if item else "",
             "message": message,
         }
+        # sdd: SDD-40
         if item and rule in item.allow:
             row.update(severity="waived", reason=item.allow[rule])
         found.append(row)
@@ -138,6 +140,7 @@ def _words(item, add, names=()):
     for name in names:
         text = re.sub(rf"\b{re.escape(name)}s?\b", "it", text, flags=re.I)
     low = text.lower()
+    # sdd: SDD-10
     undecided = UNDECIDED.search(text) or ("?" in text and re.search(r"[^.]*\?", text))
     if undecided:
         add(
@@ -146,6 +149,7 @@ def _words(item, add, names=()):
             f'{item.id} is not decided: "{undecided[0].strip()[:60]}"',
             item,
         )
+    # sdd: SDD-7
     hits = [
         p
         for p in VAGUE_PHRASES
@@ -198,6 +202,7 @@ def _testable(item, add):
         )
     action = re.sub(r"^(not|never|always) +", "", response)
     first = re.match(r"[a-z-]*", action.lower())[0]
+    # sdd: SDD-8
     if first in UNOBSERVABLE or UNOBSERVABLE_PHRASES.match(action):
         add(
             "untestable",
@@ -230,6 +235,7 @@ def _links(specs, found, seen):
     for s in specs:
         add = _adder(found, s)
         for i in s.items:
+            # sdd: SDD-9
             event = re.match(r"(when\b|(while|where)\b.*, *when\b)", i.text, re.I)
             if (
                 i.kind == "requirement"
@@ -364,6 +370,7 @@ def _jobs(s, add):
     for n, a in enumerate(s.jobs):
         for b in s.jobs[n + 1 :]:
             both = set(a.files) & set(b.files)
+            # sdd: SDD-19
             if both and a.key not in before[b.key] and b.key not in before[a.key]:
                 add(
                     "job",

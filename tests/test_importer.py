@@ -55,6 +55,17 @@ class Import(unittest.TestCase):
             [(x["id"], x["replaced"]) for x in r["retired"]], [("FR-4", ["FR-1"])]
         )
 
+    def test_SDD_29_a_retired_range_keeps_each_id(self):
+        self.doc.write_text(
+            "| ID | Note |\n| --- | --- |\n| FR-9.08 to FR-9.11, FR-9.20 | Reserved after a scope change |\n"
+        )
+        r = read([self.doc])
+        self.assertEqual(
+            sorted(x["id"] for x in r["retired"]),
+            ["FR-9.08", "FR-9.09", "FR-9.10", "FR-9.11", "FR-9.20"],
+        )
+        self.assertEqual((r["items"], r["undefined"]), ([], []))
+
     def test_SDD_30_lists_an_id_that_nothing_defines(self):
         self.assertEqual([u["id"] for u in read([self.doc])["undefined"]], ["FR-9"])
 

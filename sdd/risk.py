@@ -48,12 +48,14 @@ def categories(paths):
 
 def risk(paths, planned="normal"):
     """High when a path or the plan says so. A plan can raise the risk and never lower it."""
+    # sdd: SDD-36
     return "high" if planned == "high" or HIGH & set(categories(paths)) else "normal"
 
 
 def size(requirements, jobs, paths, planned="normal"):
     """The size a piece of work needs, and why."""
     found = set(categories(paths))
+    # sdd: SDD-3
     if found & FULL:
         return "full", f"the files touch {', '.join(sorted(found & FULL))}"
     if requirements > 40 or jobs > 12:

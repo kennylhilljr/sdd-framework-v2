@@ -35,6 +35,7 @@ def clean_copy(root):
         top = _git(root, "rev-parse", "--show-toplevel")
         if top and _git(root, "rev-parse", "HEAD"):
             # An empty template keeps hooks from the owner's machine out of the copy.
+            # sdd: SDD-35
             subprocess.run(
                 ["git", "clone", "-q", "--no-hardlinks", "--template=", top, str(work)],
                 check=True,
