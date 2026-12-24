@@ -212,7 +212,7 @@ def _check(args):
                 for f in said["findings"]
             ]
     lines.append(
-        f"{len(chosen)} specs, {len(bad)} errors, {len(found) - len(bad)} other findings"
+        f"{risk.count(len(chosen), 'spec')}, {risk.count(len(bad), 'error')}, {risk.count(len(found) - len(bad), 'other finding')}"
     )
     # sdd: SDD-4
     return result, lines, 1 if bad else 0
@@ -268,7 +268,10 @@ def _jobs(args):
         ]
     return (
         {"approval": now, "jobs": rows},
-        [*lines, f"{len(rows)} jobs. Try the commands first: sdd preflight {spec.id}"],
+        [
+            *lines,
+            f"{risk.count(len(rows), 'job')}. Try the commands first: sdd preflight {spec.id}",
+        ],
         0,
     )
 

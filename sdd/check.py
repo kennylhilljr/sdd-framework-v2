@@ -328,7 +328,8 @@ def _jobs(s, add):
             r"\b(test_)?(TODO|TBD|FIXME)(\.py)?\b", " ".join([j.title, j.body, *j.run])
         )
         if placeholder or "TODO.py" in j.files:
-            add("open-question", j.line, f"{j.key} still has a placeholder")
+            word = placeholder[0] if placeholder else "TODO.py"
+            add("open-question", j.line, f'{j.key} still has a placeholder: "{word}"')
         for name in ("covers", "files", "run", "lines"):
             if not getattr(j, name):
                 add("job", j.line, f"{j.key} needs {name}")

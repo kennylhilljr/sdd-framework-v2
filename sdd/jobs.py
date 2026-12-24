@@ -90,7 +90,7 @@ def foreman(spec, only=None):
     keep = ("key", "title", "body", "files", "depends_on", "risk", "acceptance")
     design = spec.sections.get("design") or spec.sections.get("why") or []
     return {
-        "summary": f"{spec.meta.get('title', spec.id)}: {len(spec.jobs)} jobs from an approved spec, text {spec.sha256[:12]}",
+        "summary": f"{spec.meta.get('title', spec.id)}: {risk.count(len(spec.jobs), 'job')} from an approved spec, text {spec.sha256[:12]}",
         "contradictions": [],
         "assumptions": [f"{text} {answer}" for _, text, answer in spec.questions],
         "design": "\n".join(x for _, x in design).strip(),

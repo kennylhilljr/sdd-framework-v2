@@ -52,6 +52,10 @@ def risk(paths, planned="normal"):
     return "high" if planned == "high" or HIGH & set(categories(paths)) else "normal"
 
 
+def count(n, noun):
+    return f"{n} {noun}{'' if n == 1 else 's'}"
+
+
 def size(requirements, jobs, paths, planned="normal"):
     """The size a piece of work needs, and why."""
     found = set(categories(paths))
@@ -59,12 +63,18 @@ def size(requirements, jobs, paths, planned="normal"):
     if found & FULL:
         return "full", f"the files touch {', '.join(sorted(found & FULL))}"
     if requirements > 40 or jobs > 12:
-        return "full", f"{requirements} requirements and {jobs} jobs"
+        return "full", f"{count(requirements, 'requirement')} and {count(jobs, 'job')}"
     if risk(paths, planned) == "high":
         return (
             "standard",
             f"high risk: {', '.join(sorted(found & HIGH)) or 'the plan says so'}",
         )
     if requirements > 8 or jobs > 3:
-        return "standard", f"{requirements} requirements and {jobs} jobs"
-    return "small", f"{requirements} requirements, {jobs} jobs and no high risk files"
+        return (
+            "standard",
+            f"{count(requirements, 'requirement')} and {count(jobs, 'job')}",
+        )
+    return (
+        "small",
+        f"{count(requirements, 'requirement')}, {count(jobs, 'job')} and no high risk files",
+    )

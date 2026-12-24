@@ -44,9 +44,9 @@ class Commands(Repo):
 
     def test_a_placeholder_in_a_job_is_reported(self):
         self.swap("specs/loans.md", "Return a copy", "TODO title")
-        self.assertEqual(
-            [f["rule"] for f in self.run_sdd("check")[1]["findings"]], ["open-question"]
-        )
+        found = self.run_sdd("check")[1]["findings"]
+        self.assertEqual([f["rule"] for f in found], ["open-question"])
+        self.assertIn('"TODO"', found[0]["message"])
 
     def test_SDD_1_new_works_in_an_empty_folder(self):
         self.root = self.root / "deep" / "empty"

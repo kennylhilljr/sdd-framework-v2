@@ -112,7 +112,7 @@ def preflight(spec, root=".", only=None, weak=False, timeout=600):
     # sdd: SDD-21
     if not method:
         result["notes"].append(
-            "not isolated: this system cannot block the network for a command"
+            "not isolated: this system cannot block the network for a command. Add --weak to run without that protection"
         )
         if not weak:
             return {**result, "ok": False}

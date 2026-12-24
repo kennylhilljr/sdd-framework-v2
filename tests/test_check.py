@@ -374,9 +374,10 @@ class Speed(unittest.TestCase):
     def test_SDD_37_checks_this_repository_in_time(self):
         s = load(ROOT / "specs/sdd.md")
         self.assertGreaterEqual(len(s.items), 40)
-        began = time.perf_counter()
+        # CPU time: the check only computes, and a busy machine must not fail it.
+        began = time.process_time()
         check([s])
-        self.assertLess(time.perf_counter() - began, 2)
+        self.assertLess(time.process_time() - began, 2)
 
 
 if __name__ == "__main__":
