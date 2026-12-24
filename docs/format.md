@@ -90,7 +90,7 @@ Keep the store in memory.
 | `files` | yes | Exact paths the job may change, with no wildcards |
 | `needs` | no | Keys of jobs that must finish first |
 | `run` | 1 to 4 | Acceptance command, from the repository root, with no network |
-| `lines` | no | Expected size of the change. More than 400 is an error |
+| `lines` | yes | Expected size of the change. More than 400 is an error |
 | `risk` | no | `high` raises the risk. The tool never lets a spec lower it |
 
 Two jobs that name the same file must depend on each other, directly or through other jobs.
