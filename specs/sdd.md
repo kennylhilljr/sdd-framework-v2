@@ -30,7 +30,7 @@ One person directs coding agents that work without supervision. A vague or contr
 - **SDD-1** When a person runs `sdd new` with a name, the tool shall write a spec template of the recommended size.
   - fails: SDD-2
 - **SDD-2** If the spec file already exists, then the tool shall exit with code 2 and leave the file unchanged.
-- **SDD-3** The tool shall recommend a size of small, standard or full from the number of requirements, the number of jobs and the risk categories of the planned files.
+- **SDD-3** The tool shall recommend a size of "small", "standard" or "full" from the number of requirements, the number of jobs and the risk categories of the planned files.
 - **SDD-4** When a spec is checked, the tool shall report each broken rule with its name, line number and requirement ID.
   - fails: SDD-5
 - **SDD-5** If the spec does not follow the format, then the tool shall report the first line of each format fault and exit with code 1.
@@ -39,7 +39,7 @@ One person directs coding agents that work without supervision. A vague or contr
 - **SDD-7** The tool shall report a vague error for each word on the published vague word list that appears outside quotation marks.
 - **SDD-8** The tool shall report an untestable error for a requirement that has no observable response and for a limit that has no number or no measure.
 - **SDD-9** The tool shall report a no-failure error for an event requirement that names neither a failure requirement nor a reason.
-- **SDD-10** The tool shall report an open-question error for each unanswered question and each undecided marker.
+- **SDD-10** The tool shall report an open-question error for each unanswered question and each open marker such as "TBD" or "to be decided".
 - **SDD-11** Where a model command is given, the tool shall list the model's findings apart from its own and leave the exit code unchanged.
   - priority: should
 - **SDD-12** If a model finding quotes text that is not in the spec, then the tool shall drop that finding and count it.
@@ -55,11 +55,11 @@ One person directs coding agents that work without supervision. A vague or contr
 - **SDD-17** If the spec has no valid approval for its current text, then the tool shall refuse to compile jobs and exit with code 1.
 - **SDD-18** The tool shall set the risk of a job from its file paths.
 - **SDD-19** The tool shall report a job error for two jobs that name the same file with no dependency between them, for a planned change over the job line limit of 400 lines, and for an acceptance command that needs the network or cannot fail.
-- **SDD-20** When preflight runs, the tool shall run each acceptance command in a clean copy with the network blocked and an empty home folder, and report it as already passing, feature missing, cannot run here or unclear.
+- **SDD-20** When preflight runs, the tool shall run each acceptance command in a new clone of the last commit with the network blocked and an empty home folder, and report it as already passing, feature missing, cannot run here or unclear.
   - fails: SDD-21, SDD-42
   - note: feature missing needs a failed test, or a missing module or file that the job or a job before it will create
 - **SDD-21** If the network cannot be blocked, then the tool shall report that the run is not isolated and exit with code 1 unless the person passed `--weak`.
-- **SDD-22** When evidence is collected, the tool shall run the tests itself in a clean copy and link each test to a requirement by the ID in the test name.
+- **SDD-22** When evidence is collected, the tool shall run the tests itself in a new clone of the last commit and link each test to a requirement by the ID in the test name.
   - fails: SDD-23
 - **SDD-23** If a requirement has no passing test, then the tool shall list it as unproven and exit with code 1.
   - note: a passing test is reported as passed. Only a break run shows that the test means something
