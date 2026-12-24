@@ -64,9 +64,9 @@ One person directs coding agents that work without supervision. A vague or contr
 - **SDD-23** If a requirement has no passing test, then the tool shall list it as unproven and exit with code 1.
   - note: a passing test is reported as passed. Only a break run shows that the test means something
 - **SDD-24** The tool shall take the risk categories of a change from the paths that git reports, and list each category claimed by an agent that no path supports.
-- **SDD-25** When a break run starts, the tool shall change the marked code of each important requirement one fault at a time and report the share of faults that its linked tests notice.
+- **SDD-25** When a break run starts, the tool shall change the marked code of each must requirement and each invariant one fault at a time and report the share of faults that its linked tests notice.
   - fails: SDD-26
-- **SDD-26** If an important requirement has no marked code, no linked test or a share under the strength threshold of 60 percent, then the tool shall list it as weak and exit with code 1.
+- **SDD-26** If a must requirement or an invariant has no marked code, no linked test or a share under the strength threshold of 60 percent, then the tool shall list it as weak and exit with code 1.
 - **SDD-27** When an approved spec has changed, the tool shall list each requirement whose text or used value changed, with its jobs, tests and files, and mark only those jobs as open.
   - fails: SDD-28
 - **SDD-28** If an approved ID is gone and is not listed under Retired, then the tool shall report a lost-id error.

@@ -13,6 +13,7 @@ rapid rapidly rarely reasonable reasonably regularly relevant reliable reliably 
 seamless seamlessly secure securely sensible sensibly significant significantly simple simply slow slowly smart smooth smoothly
 regular similar soon sometimes stable sufficient sufficiently suitable suitably timely typically unusual user-friendly usable usually useful
 various well-known several approximately roughly nearly almost
+nearby important senior experienced suspicious urgent typical abnormal busy peak
 """.split()
 VAGUE_PHRASES = [
     "and so on",
@@ -55,6 +56,8 @@ VAGUE_PHRASES = [
     "best practice",
     "best practices",
     "high quality",
+    "it is late",
+    "it is early",
     "high-quality",
     "not limited to",
 ]
@@ -88,8 +91,17 @@ UNOBSERVABLE_PHRASES = re.compile(
 # Actions that leave the program or move something can always fail.
 LEAVES = """
 send write save store upload download fetch copy publish post email call request print charge pay install sync import
-export back move drive fly land push pull transfer deliver connect
+export move drive fly land push pull transfer deliver connect
 """.split()
+NETWORK_WORDS = {
+    "network",
+    "internet",
+    "server",
+    "gateway",
+    "wifi",
+    "bluetooth",
+    "radio",
+}
 
 STOP = set(
     """a an the and or of to in on at by for from with as is are was were be been being it its that this those these their
@@ -138,7 +150,16 @@ for _dim, _table in {
 
 def unquoted(text):
     """The text without quoted passages and code, which are data and not the writer's claims."""
-    return re.sub(r'"[^"]*"|“[^”]*”|`[^`]*`', " ", text)
+    return re.sub(
+        r'"[^"]*"|“[^”]*”|`[^`]*`|(?<![A-Za-z0-9])\'[^\']+\'(?![A-Za-z0-9])', " ", text
+    )
+
+
+def verbs(action):
+    """The verbs of a response: its first word, and each word after "and", "then" or a comma."""
+    return re.findall(
+        r"(?:^|\band |\bthen |, )(?!and\b|then\b)([a-z]+)", action.lower().strip()
+    )
 
 
 def stem(word):

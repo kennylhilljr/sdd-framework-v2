@@ -162,6 +162,27 @@ class Rules(unittest.TestCase):
         )
         self.assertEqual(rules(s), [])
 
+    def test_SDD_7_single_quotes_and_conditions_are_not_vague(self):
+        s = spec(
+            "The lock shall show 'Quick entry' on its screen.",
+            "If the bolt is open when it should be closed, then the lock shall sound an alarm.",
+        )
+        self.assertEqual(rules(s), [])
+
+    def test_SDD_9_a_noun_that_looks_like_a_risky_verb_is_fine(self):
+        s = spec(
+            "When a member resets the lock, the lock shall set its move counter to 0.",
+            "  - fails: none: the counter is in memory",
+        )
+        self.assertEqual(rules(s), [])
+
+    def test_SDD_6_an_order_told_with_and_then(self):
+        s = spec(
+            "The lock shall close the inner door before it opens the outer door.",
+            "The lock shall open the outer door and then close the inner door.",
+        )
+        self.assertEqual(rules(s), ["conflict"])
+
     def test_SDD_9_an_action_that_leaves_the_program_can_fail(self):
         s = spec(
             "When a member leaves, the lock shall send a message to the office.",

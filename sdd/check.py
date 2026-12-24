@@ -8,6 +8,7 @@ from .spec import ID_RE, SECTIONS
 from .words import (
     HEDGES,
     LEAVES,
+    NETWORK_WORDS,
     SIZE_WORDS,
     UNDECIDED,
     UNOBSERVABLE,
@@ -16,6 +17,7 @@ from .words import (
     VAGUE_PHRASES,
     quantities,
     unquoted,
+    verbs,
 )
 
 LINE_LIMIT = 400
@@ -155,7 +157,9 @@ def _words(item, add, names=()):
         for w in dict.fromkeys(words)
         if w in VAGUE and not any(w in p.split() for p in hits)
     ]
-    hits += [w for w in dict.fromkeys(words) if w in HEDGES]
+    # In a condition, "should" describes the world and does not hedge a promise.
+    promised = re.findall(r"[a-z-]+", low.partition(" shall ")[2])
+    hits += [w for w in dict.fromkeys(promised) if w in HEDGES]
     if not quantities(text):
         hits += [w for w in dict.fromkeys(words) if w in SIZE_WORDS]
     if hits:
@@ -241,10 +245,14 @@ def _links(specs, found, seen):
                 )
             if i.no_fail_reason and not i.fails:
                 action = i.text.partition(" shall ")[2]
-                verb = next(
-                    (w for w in re.findall(r"[a-z]+", action.lower()) if w in LEAVES),
-                    None,
-                )
+                action = unquoted(action)
+                said = [w for w in verbs(action) if w in LEAVES]
+                said += [
+                    w
+                    for w in re.findall(r"[a-z]+", action.lower())
+                    if w in NETWORK_WORDS
+                ]
+                verb = said[0] if said else None
                 if verb:
                     add(
                         "no-failure",

@@ -2,7 +2,7 @@
 
 import re
 
-from .words import content, quantities, similar, stem, unquoted
+from .words import content, quantities, similar, stem, unquoted, verbs
 
 GROUPS = [
     (
@@ -48,6 +48,7 @@ class Statement:
         self.negative = bool(re.match(r"(not|never)\b", self.response))
         action = re.sub(r"^(not|never) +", "", self.response)
         self.verb = stem(action.split(" ")[0]) if action else ""
+        self.verbs = {stem(v) for v in verbs(action)}
         self.when = content(self.condition)
         self.does = content(action)
         self.action = action
@@ -108,7 +109,7 @@ def _span(s):
 def _meet(a, b):
     """True when both conditions can hold at the same time and are about the same thing."""
     quoted = [
-        set(re.findall(r'"([^"]+)"', s.item.text.partition(" shall ")[0]))
+        set(re.findall(r"[\"']([^\"']+)[\"']", s.item.text.partition(" shall ")[0]))
         for s in (a, b)
     ]
     if all(quoted) and quoted[0].isdisjoint(quoted[1]):
@@ -204,9 +205,11 @@ def _overlap(a, b):
 
 def _order(a, b):
     def steps(s):
-        m = re.search(r"(.+?) (before|after) (.+)", s.action)
+        m = re.search(r"(.+?) (before|after|and then) (.+)", s.action)
         if not m:
             return None
+        if m[2] == "and then":
+            return content(m[1]), content(m[3])
         first, last = content(m[1]), content(m[3])
         return (first, last) if m[2] == "before" else (last, first)
 
@@ -252,7 +255,7 @@ def _breaks(rule, other):
     words = {stem(core.split(" ")[0])} if core.strip() else set()
     group = next((g for pair in GROUPS for g in pair if words & g), words)
     things = content(core) - words
-    if not (other.does & (group | words)) or not things:
+    if not (other.verbs & (group | words)) or not things:
         return False
     said = other.does | other.when
     return _overlap(things, other.does) >= 0.99 and (

@@ -185,6 +185,30 @@ def run_old(case, old):
         return bool(rows), rows
 
 
+RULES = {
+    "contradiction": {"conflict"},
+    "vague": {"vague"},
+    "untestable": {"untestable"},
+    "missing-failure": {"no-failure", "failure-link"},
+    "open-question": {"open-question"},
+}
+
+
+def right_reason(cases):
+    """Catches by the new checker where the rule that fired is the one for the planted fault."""
+    count = 0
+    for c in cases:
+        if c["class"] != "clean":
+            hit, found = run_new(c)
+            names = {
+                f.split(":")[0].split(" ")[0]
+                for f in found
+                if not c["bad"] or f.split(":")[0].split(" ")[-1] in c["bad"]
+            }
+            count += hit and bool(names & RULES[c["class"]])
+    return count
+
+
 def score(cases, run):
     rows = [(c, *run(c)) for c in cases]
     faulty = [r for r in rows if r[0]["class"] != "clean"]
@@ -213,6 +237,7 @@ def main():
     args = p.parse_args()
     cases = json.loads(Path(args.corpus).read_text())
     result = {"corpus": Path(args.corpus).name, "new": score(cases, run_new)}
+    result["new"]["caught_for_the_right_reason"] = right_reason(cases)
     if args.old:
         result["old"] = score(cases, lambda c: run_old(c, args.old))
     text = json.dumps(result, indent=2)
