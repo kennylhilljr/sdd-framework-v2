@@ -6,7 +6,7 @@ from .words import content, quantities, similar, stem, unquoted
 
 GROUPS = [
     (
-        {"allow", "accept", "grant", "permit", "approv", "admit"},
+        {"allow", "accept", "grant", "permit", "approv", "admit", "stor", "sav"},
         {"refus", "reject", "deny", "block", "forbid", "declin"},
     ),
     (
@@ -28,6 +28,7 @@ GROUPS = [
     ({"public"}, {"privat"}),
     ({"encrypt"}, {"unencrypt", "plaintext"}),
 ]
+ACCEPT, REFUSE = GROUPS[0]
 KEEP, DROP = GROUPS[1]
 QUALIFIER = re.compile(
     r"\b(without|unless|that|which|who|while|when|before|after|to|for|outside|except|until|if|than|from|in|into|on|at|with|by|as|during|under|over|more|within)\b"
@@ -77,13 +78,65 @@ def _pair(a, b):
         return None
     if a.item.kind == "never":
         return None
-    same_when = similar(a.when, b.when) >= 0.6
+    same_when = _meet(a, b)
     return (
-        _opposite(a, b, same_when)
+        _refuse_all(a, b)
+        or _opposite(a, b, same_when)
         or _numbers(a, b, same_when)
         or _order(a, b)
         or _target(a, b)
     )
+
+
+def _span(s):
+    """{dimension: (low, high)} for the numbers in a condition."""
+    out = {}
+    text = unquoted(s.condition)
+    m = re.search(r"between (\S+) and (\S+)", text)
+    found = quantities(text)
+    if m and len(found) == 2:
+        return {found[1][1]: (min(q[0] for q in found), max(q[0] for q in found))}
+    for value, dim, sign in found:
+        low, high = out.get(dim, (float("-inf"), float("inf")))
+        out[dim] = (
+            max(low, value) if sign != "<" else low,
+            min(high, value) if sign != ">" else high,
+        )
+    return out
+
+
+def _meet(a, b):
+    """True when both conditions can hold at the same time and are about the same thing."""
+    quoted = [
+        set(re.findall(r'"([^"]+)"', s.item.text.partition(" shall ")[0]))
+        for s in (a, b)
+    ]
+    if all(quoted) and quoted[0].isdisjoint(quoted[1]):
+        return False
+    for x, y in ((a, b), (b, a)):
+        for word in re.findall(r"\b(?:without|no) (?:an? )?(\w+)", x.condition.lower()):
+            if re.search(rf"\bwith (?:an? )?{word}\b", y.condition.lower()):
+                return False
+    left, right = _span(a), _span(b)
+    shared = left.keys() & right.keys()
+    if any(left[d][0] > right[d][1] or right[d][0] > left[d][1] for d in shared):
+        return False
+    if shared and _overlap(a.when, b.when) >= 0.5:
+        return True
+    close = min(len(a.when), len(b.when)) >= 3 and _overlap(a.when, b.when) >= 0.75
+    return close or similar(a.when, b.when) >= 0.6
+
+
+def _refuse_all(a, b):
+    """Two refusals whose ranges leave no number that would be accepted."""
+    if not (a.does & REFUSE and b.does & REFUSE) or _overlap(a.when, b.when) < 0.6:
+        return None
+    left, right = _span(a), _span(b)
+    for d in left.keys() & right.keys():
+        for x, y in ((left[d], right[d]), (right[d], left[d])):
+            if x[0] == float("-inf") and y[1] == float("inf") and y[0] < x[1]:
+                return "set a range that no number can meet"
+    return None
 
 
 def _side(s):
@@ -99,13 +152,22 @@ def _side(s):
 def _opposite(a, b, same_when):
     words = set().union(*(x | y for x, y in GROUPS))
     left, right = a.does - words, b.does - words
-    overlap = len(left & right) / min(len(left), len(right)) if left and right else 0
+    # With only "it" or "them" as the object, the condition names the thing.
+    overlap = _overlap(left, right) if left and right else 1
     always = not a.when or not b.when
     if same_when and a.negative != b.negative and similar(a.does, b.does) >= 0.6:
         return "give opposite responses to the same condition"
     clash = {(n, 1 - side) for n, side in _side(a)} & _side(b)
     if clash and same_when and overlap >= 0.5:
         return "give opposite responses to the same condition"
+    for x, y in ((a, b), (b, a)):
+        for verb, noun in re.findall(r"\b(\w+) no (\w+)", x.action.lower()):
+            if same_when and {stem(verb), stem(noun)} <= y.does and not y.negative:
+                return "give opposite responses to the same condition"
+        everything = re.search(r"\b(everything|all)\b", x.action) and x.does & DROP
+        kept = y.does & KEEP and any(q[1] == "time" for q in quantities(y.action))
+        if everything and kept and not y.when and not x.negative and not y.negative:
+            return "disagree about whether to keep or remove the same thing"
     if any(n == 1 for n, _ in clash) and always and overlap >= 0.5:
         return "disagree about whether to keep or remove the same thing"
     return None
@@ -168,7 +230,15 @@ def _target(a, b):
         )
 
     x, y = parts(a), parts(b)
-    if x and y and x[:2] == y[:2] and x[1] and x[2] and y[2] and not x[2] & y[2]:
+    if (
+        x
+        and y
+        and x[:2] == y[:2]
+        and x[1]
+        and x[2]
+        and y[2]
+        and similar(x[2], y[2]) < 0.5
+    ):
         return "send the same thing to two different places"
     return None
 

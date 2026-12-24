@@ -11,7 +11,7 @@ intuitive intuitively lightweight meaningful minimal modern nice nicely normally
 optimal optimally periodically polished popular powerful promptly proper properly quick quickly
 rapid rapidly rarely reasonable reasonably regularly relevant reliable reliably responsive robust robustly
 seamless seamlessly secure securely sensible sensibly significant significantly simple simply slow slowly smart smooth smoothly
-soon sometimes stable sufficient sufficiently suitable suitably timely typically unusual user-friendly usable usually useful
+regular similar soon sometimes stable sufficient sufficiently suitable suitably timely typically unusual user-friendly usable usually useful
 various well-known several approximately roughly nearly almost
 """.split()
 VAGUE_PHRASES = [
@@ -68,6 +68,7 @@ UNDECIDED = re.compile(
     r"\b(TBD|TBC|TBA|TODO|FIXME|XXX|NEEDS CLARIFICATION)\b|\?\?+|\bto be (?:decided|determined|confirmed|agreed|defined|chosen)\b"
     r"|\b(?:not yet|still|yet) (?:to be )?(?:decided|undecided|open|agreed|deciding|chosen)\b|\bundecided\b"
     r"|\b(?:maybe|perhaps|probably|possibly|presumably)\b|\b(?:need|have) to (?:decide|check|confirm|agree|ask)\b"
+    r"|\bdepending on (?:what|who|how) .*\b(?:say|says|decide|decides|prefer|prefers|want|wants|agree|agrees)\b"
     r"|\bwhichever (?:we|the team|is)\b|\bonce (?:we|the team|someone) (?:decide|agree|choose|pick)",
     re.I,
 )
@@ -78,10 +79,17 @@ facilitate help enable leverage address accommodate process cope deal anticipate
 """.split()
 UNOBSERVABLE_PHRASES = re.compile(
     r"^(?:be (?:able to|aware|designed|capable|easy|mindful|maintainable|scalable|usable|extensible|flexible|secure"
-    r"|reliable|robust|testable|efficient|compatible|ready|optimi[sz]ed|intuitive|well|as)\b|take .* into account|make sure\b"
+    r"|reliable|robust|testable|efficient|compatible|ready|optimi[sz]ed|intuitive|well|as)\b|take .* into (?:account|consideration)|make sure\b|(?:give|inspire|bring) .*\b(?:confidence|trust|joy|peace of mind)\b"
+    r"|be (?:built|made|written|designed|planned) (?:with|for|to)\b"
     r"|work (?:well|correctly|properly|as)\b|do (?:the right|what)|behave (?:well|correctly|properly|as)|look\b|perform well)",
     re.I,
 )
+
+# Actions that leave the program or move something can always fail.
+LEAVES = """
+send write save store upload download fetch copy publish post email call request print charge pay install sync import
+export back move drive fly land push pull transfer deliver connect
+""".split()
 
 STOP = set(
     """a an the and or of to in on at by for from with as is are was were be been being it its that this those these their
@@ -187,12 +195,12 @@ def quantities(text):
         lead = text[max(0, m.start() - 24) : m.start()].lower()
         sign = "="
         if re.search(
-            r"(at least|no fewer than|no less than|minimum of|more than|over|longer than|above) *$",
+            r"\b(at least|no fewer than|no less than|minimum of|more than|over|longer than|above|(?:warm|hott|high|great|larg|bigg|old|lat)er than) *$",
             lead,
         ):
             sign = ">"
         elif re.search(
-            r"(at most|no more than|up to|maximum of|fewer than|less than|under|within|below) *$",
+            r"\b(at most|no more than|up to|maximum of|fewer than|less than|under|within|below|(?:cold|cool|low|small|short|young|earli)er than) *$",
             lead,
         ):
             sign = "<"

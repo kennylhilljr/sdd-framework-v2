@@ -7,6 +7,7 @@ from .conflict import conflicts
 from .spec import ID_RE, SECTIONS
 from .words import (
     HEDGES,
+    LEAVES,
     SIZE_WORDS,
     UNDECIDED,
     UNOBSERVABLE,
@@ -41,6 +42,7 @@ def check(specs):
         for line, message in s.faults:
             add("format", line, message)
         _shape(s, add)
+        names = _names(s)
         for item in s.items:
             if item.id in seen:
                 add(
@@ -50,7 +52,7 @@ def check(specs):
                     item,
                 )
             seen.setdefault(item.id, s.path)
-            _words(item, add)
+            _words(item, add, names)
             _testable(item, add)
         _jobs(s, add)
     _links(specs, found, seen)
@@ -117,8 +119,22 @@ def _shape(s, add):
                 add("open-question", line, f"undecided: {text.strip()[:80]}")
 
 
-def _words(item, add):
+def _names(s):
+    """Word pairs the spec uses as a name, such as "short link": in three requirements, or under Values."""
+    count = {}
+    for i in s.items:
+        words = re.findall(r"[a-z-]+", unquoted(i.text).lower())
+        for pair in {(a, b.rstrip("s")) for a, b in zip(words, words[1:])}:
+            count[pair] = count.get(pair, 0) + 1
+    vague = {*VAGUE, *SIZE_WORDS}
+    named = {f"{a} {b}" for (a, b), n in count.items() if a in vague and n >= 3}
+    return named | {v.lower() for v in s.values}
+
+
+def _words(item, add, names=()):
     text = unquoted(item.text)
+    for name in names:
+        text = re.sub(rf"\b{re.escape(name)}s?\b", "it", text, flags=re.I)
     low = text.lower()
     undecided = UNDECIDED.search(text) or ("?" in text and re.search(r"[^.]*\?", text))
     if undecided:
@@ -223,6 +239,19 @@ def _links(specs, found, seen):
                     f'{i.id} does not say what happens when it fails. Add "fails:" with an ID, or "none: reason"',
                     i,
                 )
+            if i.no_fail_reason and not i.fails:
+                action = i.text.partition(" shall ")[2]
+                verb = next(
+                    (w for w in re.findall(r"[a-z]+", action.lower()) if w in LEAVES),
+                    None,
+                )
+                if verb:
+                    add(
+                        "no-failure",
+                        i.line,
+                        f'{i.id} says nothing can fail, and "{verb}" can. Add "fails:" with an ID',
+                        i,
+                    )
             for ref in i.fails:
                 if ref not in items:
                     add(

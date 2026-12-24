@@ -115,6 +115,60 @@ class Rules(unittest.TestCase):
         )
         self.assertEqual(rules(s), ["conflict"])
 
+    def test_SDD_6_refusals_that_leave_no_number(self):
+        s = spec(
+            "If the code has fewer than 8 digits, then the lock shall refuse the code.",
+            "If the code has more than 6 digits, then the lock shall refuse the code.",
+        )
+        self.assertEqual(rules(s), ["conflict"])
+
+    def test_SDD_6_overlapping_times(self):
+        s = spec(
+            "While the door has been open for less than 9 minutes, the lock shall sound no alarm.",
+            "If the door has been open for 3 minutes, then the lock shall sound an alarm.",
+        )
+        self.assertEqual(rules(s), ["conflict"])
+
+    def test_SDD_6_removing_everything_against_a_fixed_keeping_time(self):
+        s = spec(
+            "If a member leaves, then the lock shall delete everything about that member.",
+            "The lock shall keep each entry record for 3 years.",
+        )
+        self.assertEqual(rules(s), ["conflict"])
+
+    def test_SDD_6_conditions_that_cannot_meet_are_fine(self):
+        for a, b in (
+            (
+                "While the hall is warmer than 30 degrees, the lock shall hold the door open.",
+                "While the hall is colder than 10 degrees, the lock shall hold the door closed.",
+            ),
+            (
+                "If a visitor with a badge knocks 3 times, then the lock shall wait 5 seconds.",
+                "If a visitor without a badge knocks 3 times, then the lock shall wait 60 seconds.",
+            ),
+            (
+                'While the mode is "day", the lock shall wait 5 seconds.',
+                'While the mode is "night", the lock shall wait 60 seconds.',
+            ),
+        ):
+            with self.subTest(a):
+                self.assertEqual(rules(spec(a, b)), [])
+
+    def test_SDD_7_a_name_used_in_three_requirements_is_not_vague(self):
+        s = spec(
+            "The lock shall print a small badge.",
+            "The lock shall read a small badge.",
+            "If a small badge is torn, then the lock shall refuse it.",
+        )
+        self.assertEqual(rules(s), [])
+
+    def test_SDD_9_an_action_that_leaves_the_program_can_fail(self):
+        s = spec(
+            "When a member leaves, the lock shall send a message to the office.",
+            "  - fails: none: it always works",
+        )
+        self.assertEqual(rules(s), ["no-failure"])
+
     def test_SDD_6_different_conditions_are_fine(self):
         s = spec(
             "If the battery is under 20 percent, then the lock shall show a yellow light.",
