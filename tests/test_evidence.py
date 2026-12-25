@@ -1,7 +1,10 @@
 import json
+from functools import partial
 
 from sdd.approve import approve
 from sdd.evidence import changed, collect, link, read_results, trace, verdict
+from sdd.mutate import strength
+from sdd.preflight import preflight
 from tests.helpers import Repo
 
 
@@ -53,6 +56,24 @@ class Evidence(Repo):
             [x["status"] for x in r["requirements"]][:3],
             ["passed", "failed", "no test"],
         )
+
+    def test_SDD_22_SDD_25_setup_runs_first_and_its_failure_is_reported(self):
+        settings = {
+            "setup": ["touch ready"],
+            "test": "test -f ready && python3 -m unittest -v",
+        }
+        (self.root / "sdd.json").write_text(json.dumps(settings))
+        self.commit("tests that need setup")
+        self.assertEqual(self.run_sdd("evidence", "loans")[0], 0)
+        self.assertTrue(strength(self.spec(), self.root, ["LEND-3"])["ok"])
+        settings["setup"] = ["echo no such package; exit 3"]
+        (self.root / "sdd.json").write_text(json.dumps(settings))
+        self.commit("setup that fails")
+        for call in (collect, strength, partial(preflight, weak=True)):
+            with self.assertRaisesRegex(
+                ValueError, "setup failed.*\n.*no such package"
+            ):
+                call(self.spec(), self.root)
 
     def test_SDD_22_an_old_report_is_not_a_result(self):
         (self.root / "out.xml").write_text(

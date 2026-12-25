@@ -65,7 +65,7 @@ This framework was slower by the clock: a median of 14 minutes against 9. It als
 
 ## This repository's own tests
 
-`sdd break sdd` made 206 changes to the marked code of 33 requirements, and the linked tests noticed 174. No requirement was weak. The first run found 12 weak ones, and their tests were rewritten. The other requirements and limits have no marked line to break, so this says nothing about them. The full list is in `bench/results/own-break.json`.
+`sdd break sdd` made 206 changes to the marked code of 33 requirements, and the linked tests noticed 174. No requirement was weak. The first run found 12 weak ones, and their tests were rewritten. The command only breaks must requirements. The other ten items are seven `should` requirements and three limits, so this says nothing about them. The full list is in `bench/results/own-break.json`.
 
 ## Foreman
 

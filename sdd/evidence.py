@@ -8,7 +8,7 @@ from . import risk
 from .approve import git, old_tests, settings, state
 from .check import LINE_LIMIT
 from .links import files, ids_in, scan
-from .sandbox import clean_copy, isolation, run
+from .sandbox import clean_copy, isolation, prepare, run
 
 PLAIN = re.compile(
     r"^(\w+) \(([\w.<>]+)\)(?:\n[^\n]*)? \.\.\. (ok|FAIL|ERROR|skipped|expected failure|unexpected success)",
@@ -106,8 +106,7 @@ def collect(spec, root=".", base=None, job=None, claims=()):
     """Everything a machine can show about one spec at the current commit."""
     approval = state(spec, root)
     with clean_copy(root) as (work, notes):
-        for command in settings(root).get("setup", []):
-            run(command, work, network=True)
+        prepare(work, settings(root).get("setup", []))
         command, report = test_command(work)
         results, out = run_tests(work, command, report)
     items = [

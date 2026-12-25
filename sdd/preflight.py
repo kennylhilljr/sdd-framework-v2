@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .approve import settings
 from .check import ancestors
-from .sandbox import clean_copy, isolation, run
+from .sandbox import clean_copy, isolation, prepare, run
 
 PASSES, MISSING, CANNOT, UNCLEAR = (
     "already passing",
@@ -119,11 +119,7 @@ def preflight(spec, root=".", only=None, weak=False, timeout=600):
     before = ancestors(spec.jobs)
     with clean_copy(root) as (work, notes):
         result["notes"] += notes
-        for command in settings(root).get("setup", []):
-            code, out = run(command, work, network=True, timeout=timeout)
-            if code:
-                result["notes"].append(f"setup failed: {command}: {_line(out, None)}")
-                return {**result, "ok": False}
+        prepare(work, settings(root).get("setup", []), timeout)
         modules = Path(work, ".gitmodules")
         submodules = (
             re.findall(r"^\s*path *= *(\S+)", modules.read_text(), re.M)

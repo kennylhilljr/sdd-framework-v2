@@ -3,9 +3,10 @@
 import re
 from pathlib import Path
 
+from .approve import settings
 from .evidence import link, run_tests, test_command, verdict
 from .links import scan
-from .sandbox import clean_copy
+from .sandbox import clean_copy, prepare
 
 THRESHOLD = 0.6
 MOST = 12
@@ -153,6 +154,7 @@ def strength(spec, root=".", only=None, timeout=120):
     rows = []
     with clean_copy(root) as (work, notes):
         places = scan(work, everyone)
+        prepare(work, settings(root).get("setup", []))
         for rid in ids:
             rows.append(_one(rid, places[rid], work, everyone, timeout))
     weak = [r["id"] for r in rows if not r["strong"]]

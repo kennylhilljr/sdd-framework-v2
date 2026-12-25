@@ -117,7 +117,7 @@ An optional `sdd.json` in the repository root holds what the tool cannot guess.
 | `test` | The command that runs all tests. The default is `python3 -m unittest -v` |
 | `report` | The JUnit XML file that command writes. Without it, the tool reads the output of Python's unittest |
 | `test_files` | The command for a few test files, with `{files}` where their paths go. `sdd break` uses it to save time |
-| `setup` | A list of commands that prepare a clean copy, such as `npm ci`. These may use the network |
+| `setup` | A list of commands that prepare a clean copy, such as `npm ci`. These may use the network. If one fails, the command stops with exit code 2 and shows the output |
 | `signers` | An SSH allowed signers file. When it is set, only approvals signed with `--key` by a listed name count |
 
 The `signers` value on the remote's default branch wins, so a branch cannot switch signing off for itself.

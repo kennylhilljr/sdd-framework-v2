@@ -93,6 +93,16 @@ def _profile(base):
     )
 
 
+def prepare(work, commands, timeout=600):
+    """Run the setup commands. A copy that is not ready can prove nothing, so a failure stops the whole command."""
+    for command in commands:
+        code, out = run(command, work, network=True, timeout=timeout)
+        if code:
+            raise ValueError(
+                f"setup failed: {command} ended with code {code}. The end of its output:\n{out.strip()[-1500:]}"
+            )
+
+
 def run(command, work, network=False, timeout=600):
     """(exit code, output). 124 means it ran out of time."""
     base = next(p for p in Path(work).parents if p.name.startswith("sdd-"))
