@@ -86,8 +86,8 @@ class Commands(Repo):
             ("trace", "LEND-1"),
             ("import", str(self.path)),
             ("preflight", "loans", "--weak"),
-            ("evidence", "loans"),
-            ("break", "loans", "--id", "LEND-4"),
+            ("evidence", "loans", "--weak"),
+            ("break", "loans", "--id", "LEND-4", "--weak"),
             ("check", "nothing"),
             ("new", "Bad Name"),
         ):

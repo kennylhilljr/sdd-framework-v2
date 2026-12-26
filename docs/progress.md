@@ -25,6 +25,7 @@ Read this first when you continue the work.
 - False alarms on 5 of 15 clean specs. Two came from words with an ordinary meaning, such as "many".
 - `sdd break` makes at most 12 changes per requirement, so a long block is only sampled.
 - The `--model` option has not been run against a real model command line tool.
+- `sdd check` can miss a value that two specs set differently when only one of them is checked. The first review of the pull request found it. The fix belongs in `sdd/check.py`, so it waits for the new fault set.
 - Linux isolation and the workflow in [ci.md](ci.md) have not been run.
 
 ## Next

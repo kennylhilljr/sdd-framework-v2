@@ -1,6 +1,7 @@
 import json
 import shlex
 
+from sdd.judge import ask
 from tests.helpers import Repo
 
 
@@ -30,6 +31,10 @@ class Judge(Repo):
             )
         )
         self.assertEqual(out["model"][str(self.path)], {"findings": [], "dropped": 1})
+
+    def test_SDD_31_a_model_that_never_answers_is_an_error(self):
+        with self.assertRaisesRegex(ValueError, "no answer within 1 second"):
+            ask(self.spec(), "exec sleep 5", timeout=1)
 
     def test_an_answer_without_json_is_an_error(self):
         self.assertEqual(self.ask("I think it is fine")[0], 2)

@@ -22,6 +22,20 @@ TOOLS = (
     ".deno/bin",
     "go/bin",
 )
+# A new network namespace starts with localhost down. This turns it on, then becomes the given command.
+LOCALHOST = (
+    "import fcntl, os, socket, struct, sys\n"
+    "fcntl.ioctl(socket.socket(), 0x8914, struct.pack('16sh22x', b'lo', 1))\n"
+    "os.execvp(sys.argv[1], sys.argv[1:])"
+)
+UNSHARE = ["unshare", "-rn", sys.executable, "-I", "-c", LOCALHOST]
+NOT_ISOLATED = "not isolated: this system cannot block the network for a command."
+
+
+class NotIsolated(ValueError):
+    """Commands cannot be isolated here, and nobody accepted that."""
+
+
 IGNORED = shutil.ignore_patterns(".git", "node_modules", ".venv", "venv", "__pycache__")
 
 
@@ -36,11 +50,13 @@ def clean_copy(root):
         if top and _git(root, "rev-parse", "HEAD"):
             # An empty template keeps hooks from the owner's machine out of the copy.
             # sdd: SDD-35
-            subprocess.run(
+            p = subprocess.run(
                 ["git", "clone", "-q", "--no-hardlinks", "--template=", top, str(work)],
-                check=True,
                 capture_output=True,
+                text=True,
             )
+            if p.returncode:
+                raise ValueError(f"git could not copy {top}: {p.stderr.strip()}")
             if _git(root, "status", "--porcelain"):
                 notes.append("uncommitted changes are not in the copy")
             work = work / root.relative_to(Path(top).resolve())
@@ -70,7 +86,7 @@ def isolation():
                 "/usr/bin/true",
             ],
         ),
-        "linux": ("unshare", ["unshare", "-rn", "true"]),
+        "linux": ("unshare", [*UNSHARE, "true"]),
     }
     name, cmd = tries.get(sys.platform, (None, None))
     if (
@@ -80,6 +96,16 @@ def isolation():
     ):
         return name
     return None
+
+
+def require(weak):
+    """Notes for the report. Without isolation nothing may run unless the person accepted that."""
+    if isolation():
+        return []
+    # sdd: SDD-21
+    if not weak:
+        raise NotIsolated(f"{NOT_ISOLATED} Add --weak to run without that protection")
+    return [f"{NOT_ISOLATED} It ran without that protection"]
 
 
 def _profile(base):
@@ -129,7 +155,7 @@ def run(command, work, network=False, timeout=600):
         if isolation() == "sandbox-exec":
             cmd = ["sandbox-exec", "-p", _profile(base), *cmd]
         elif isolation() == "unshare":
-            cmd = ["unshare", "-rn", *cmd]
+            cmd = [*UNSHARE, *cmd]
     with tempfile.TemporaryFile(dir=base) as log:
         p = subprocess.Popen(
             cmd,

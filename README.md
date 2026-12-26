@@ -115,7 +115,7 @@ You now have two jobs. Before you hand them to an agent, try their commands:
 sdd preflight loans
 ```
 
-Preflight copies the repository to a clean folder, turns the network off and runs each command. It expects them to fail because the feature is missing. A command that already passes, or that cannot run at all, stops the job. If the tool says `not isolated`, your system cannot block the network for a command. This happens inside some sandboxes and containers. Add `--weak` to go on without that protection.
+Preflight copies the repository to a clean folder, turns the network off and runs each command. It expects them to fail because the feature is missing. A command that already passes, or that cannot run at all, stops the job. If the tool says `not isolated`, your system cannot block the network for a command. This happens inside some sandboxes and containers. Add `--weak` to go on without that protection. `sdd evidence` and `sdd break` follow the same rule.
 
 Commit the spec and its approval file before the work starts. From here on the tool reads the last commit.
 

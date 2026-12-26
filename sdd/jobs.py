@@ -85,15 +85,28 @@ def _line(i):
     return f"- {i.id}: {i.text}" + (f" Measured by: {i.measure}" if i.measure else "")
 
 
+def _within(needs, key, only):
+    """The chosen jobs that a job needs, directly or through jobs that were left out."""
+    out = []
+    for k in needs[key]:
+        out += [k] if k in only else _within(needs, k, only)
+    return list(dict.fromkeys(out))
+
+
 def foreman(spec, only=None):
     """The same jobs in the shape of Foreman's plan, which refuses any extra field."""
     keep = ("key", "title", "body", "files", "depends_on", "risk", "acceptance")
+    issues = [{k: j[k] for k in keep} for j in compile_jobs(spec, only)]
+    if only is not None:
+        needs = {j.key: j.needs for j in spec.jobs}
+        for i in issues:
+            i["depends_on"] = _within(needs, i["key"], only)
     design = spec.sections.get("design") or spec.sections.get("why") or []
     return {
-        "summary": f"{spec.meta.get('title', spec.id)}: {risk.count(len(spec.jobs), 'job')} from an approved spec, text {spec.sha256[:12]}",
+        "summary": f"{spec.meta.get('title', spec.id)}: {risk.count(len(issues), 'job')} from an approved spec, text {spec.sha256[:12]}",
         "contradictions": [],
         "assumptions": [f"{text} {answer}" for _, text, answer in spec.questions],
         "design": "\n".join(x for _, x in design).strip(),
         "acceptance": [f"{i.id}: {i.text}" for i in spec.items if i.priority == "must"],
-        "issues": [{k: j[k] for k in keep} for j in compile_jobs(spec, only)],
+        "issues": issues,
     }

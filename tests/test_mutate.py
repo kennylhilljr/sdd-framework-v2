@@ -26,10 +26,15 @@ class Blocks(unittest.TestCase):
         self.assertTrue(any("||" in m["now"] for m in found))
         self.assertTrue(any(">=" in m["now"] for m in found))
 
+    def test_SDD_25_an_operator_is_swapped_as_a_whole(self):
+        for was, now in (("!==", "==="), ("===", "!=="), ("!=", "=="), ("==", "!=")):
+            found = [m["now"] for m in mutants(f"// sdd: A-1\na {was} b;\n", "a.ts", 0)]
+            self.assertEqual(found, [f"a {now} b;"])
+
 
 class Strength(Repo):
     def one(self, rid):
-        return strength(self.spec(), self.root, [rid])["requirements"][0]
+        return strength(self.spec(), self.root, [rid], weak=True)["requirements"][0]
 
     def test_SDD_25_good_tests_notice(self):
         row = self.one("LEND-3")
@@ -50,7 +55,9 @@ class Strength(Repo):
         self.assertEqual(row["missed"][0]["file"], "library/loans.py")
         self.assertEqual(row["noticed"] + len(row["missed"]), row["faults"])
         self.assertIn("faults", row["why"])
-        self.assertEqual(self.run_sdd("break", "loans", "--id", "LEND-4")[0], 1)
+        self.assertEqual(
+            self.run_sdd("break", "loans", "--id", "LEND-4", "--weak")[0], 1
+        )
 
     def test_SDD_26_no_marker_or_no_test_is_weak(self):
         self.swap("library/loans.py", "# sdd: LEND-4", "# gone")

@@ -6,14 +6,17 @@ from pathlib import Path
 from .approve import settings
 from .evidence import link, run_tests, test_command, verdict
 from .links import scan
-from .sandbox import clean_copy, prepare
+from .sandbox import clean_copy, prepare, require
+from .spec import known
 
 THRESHOLD = 0.6
 MOST = 12
 HASH = re.compile(r"\.(py|rb|sh|ya?ml|toml|pl|r)$")
 SWAPS = [
-    (r"==", "!="),
-    (r"!=", "=="),
+    (r"===", "!=="),
+    (r"!==", "==="),
+    (r"(?<![=!])==(?!=)", "!="),
+    (r"!=(?!=)", "=="),
     (r"<=", ">"),
     (r">=", "<"),
     (r"(?<= )<(?= )", ">="),
@@ -147,8 +150,10 @@ def mutants(text, path, at):
     return [out[int(k * step)] for k in range(min(len(out), MOST))]
 
 
-def strength(spec, root=".", only=None, timeout=120):
+def strength(spec, root=".", only=None, timeout=120, weak=False):
     """For each important requirement, the share of faults its linked tests notice."""
+    known(only, [i.id for i in spec.items], "requirement")
+    warnings = require(weak)
     ids = [i.id for i in spec.items if (i.id in only if only else i.important)]
     everyone = {i.id for i in spec.items}
     rows = []
@@ -157,14 +162,14 @@ def strength(spec, root=".", only=None, timeout=120):
         prepare(work, settings(root).get("setup", []))
         for rid in ids:
             rows.append(_one(rid, places[rid], work, everyone, timeout))
-    weak = [r["id"] for r in rows if not r["strong"]]
+    weak_ids = [r["id"] for r in rows if not r["strong"]]
     return {
         "spec": spec.id,
         "threshold": THRESHOLD,
         "requirements": rows,
-        "weak": weak,
-        "notes": notes,
-        "ok": not weak,
+        "weak": weak_ids,
+        "notes": [*warnings, *notes],
+        "ok": not weak_ids,
     }
 
 

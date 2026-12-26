@@ -16,7 +16,7 @@ Measured on 24 December 2026. The targets were written down first, in `bench/tar
 | Must requirements with a strong test, count | at least as many | 34 | 39 | no |
 | Compiled jobs that fit Foreman | at least 1 | 13 of 13 | not measured | yes |
 
-A strong test is one that fails when the marked code is broken.
+In these two rows, a requirement has a strong test when a passing test linked to it fails for at least one fault put in the code. The faults were spread over all the code and did not use the markers.
 
 ## Planted faults
 

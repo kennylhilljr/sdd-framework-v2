@@ -86,6 +86,26 @@ class Import(unittest.TestCase):
         )
         self.assertEqual((r["items"], r["undefined"]), ([], []))
 
+    def test_SDD_29_a_wrapped_bullet_is_read_whole(self):
+        self.doc.write_text(
+            "- **FR-1** The library shall record a loan\n  for that member.\n  - a detail\n- **FR-2** The lamp shall go off.\n\n  Prose.\n"
+        )
+        self.assertEqual(
+            [i["text"] for i in read([self.doc])["items"]],
+            [
+                "The library shall record a loan for that member.",
+                "The lamp shall go off.",
+            ],
+        )
+
+    def test_SDD_29_a_document_with_only_retired_ids_gets_a_draft(self):
+        self.doc.write_text(
+            "# History\n\n| ID | Status | Replaced by | Reason |\n| --- | --- | --- | --- |\n| FR-4 | retired | FR-1 | merged |\n"
+        )
+        self.assertEqual(
+            list(parse(drafts(read([self.doc]))["room.md"]).retired), ["FR-4"]
+        )
+
     def test_SDD_30_lists_an_id_that_nothing_defines(self):
         self.assertEqual([u["id"] for u in read([self.doc])["undefined"]], ["FR-9"])
 

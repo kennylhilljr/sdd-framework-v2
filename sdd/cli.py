@@ -9,6 +9,7 @@ from pathlib import Path
 from . import VERSION, approve, evidence, importer, jobs, judge, mutate, risk, template
 from .check import check, errors
 from .preflight import preflight
+from .sandbox import NotIsolated
 from .spec import find, load
 
 
@@ -16,6 +17,8 @@ def main(argv=None):
     args = _parser().parse_args(argv)
     try:
         result, lines, code = args.go(args)
+    except NotIsolated as e:
+        result, lines, code = {"error": str(e), "isolated": False}, [str(e)], 1
     except (ValueError, OSError) as e:
         result, lines, code = {"error": str(e)}, [f"error: {e}"], 2
     # sdd: SDD-31
@@ -100,6 +103,9 @@ def _parser():
         "evidence", _evidence, "run the tests and show which requirements they prove"
     )
     c.add_argument("--job", help="only this job")
+    c.add_argument(
+        "--weak", action="store_true", help="accept a run that is not isolated"
+    )
     c.add_argument("--base", help="compare with this commit")
     c.add_argument(
         "--claims",
@@ -110,6 +116,9 @@ def _parser():
         "break", _break, "break marked code on purpose and see whether the tests notice"
     )
     c.add_argument("--id", action="append", help="only this requirement")
+    c.add_argument(
+        "--weak", action="store_true", help="accept a run that is not isolated"
+    )
     add(
         "change",
         _change,
@@ -289,7 +298,7 @@ def _preflight(args):
 
 def _evidence(args):
     claims = [c.strip() for c in args.claims.split(",") if c.strip()]
-    r = evidence.collect(_load(args), args.root, args.base, args.job, claims)
+    r = evidence.collect(_load(args), args.root, args.base, args.job, claims, args.weak)
     lines = [
         f"Commit {r['commit'][:12] or 'none'}, approval: {r['approval']['why']}, {r['tests_run']} tests run",
         "",
@@ -329,7 +338,7 @@ def _evidence(args):
 
 
 def _break(args):
-    r = mutate.strength(_load(args), args.root, args.id)
+    r = mutate.strength(_load(args), args.root, args.id, weak=args.weak)
     lines = [f"note: {n}" for n in r["notes"]]
     for x in r["requirements"]:
         lines.append(
@@ -393,4 +402,4 @@ def _import(args):
         ]
     else:
         lines.append("Nothing was written. Add --write to create drafts in specs/")
-    return r, lines, 0 if r["items"] else 1
+    return r, lines, 0 if r["items"] or r["retired"] else 1

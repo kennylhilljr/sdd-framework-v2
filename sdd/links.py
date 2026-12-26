@@ -1,5 +1,6 @@
 """Find which tests and which code belong to a requirement. The link is the ID itself."""
 
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -33,12 +34,11 @@ def files(root):
     """Tracked and new files of a repository, or every file when there is no repository."""
     root = Path(root)
     p = subprocess.run(
-        ["git", "-C", str(root), "ls-files", "-co", "--exclude-standard"],
+        ["git", "-C", str(root), "ls-files", "-coz", "--exclude-standard"],
         capture_output=True,
-        text=True,
     )
     names = (
-        p.stdout.splitlines()
+        [os.fsdecode(n) for n in p.stdout.split(b"\0") if n]
         if p.returncode == 0
         else [str(f.relative_to(root)) for f in root.rglob("*") if f.is_file()]
     )

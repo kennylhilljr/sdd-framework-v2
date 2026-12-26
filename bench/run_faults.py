@@ -1,6 +1,6 @@
 """Seeded faults: how many does each framework's checker catch, and how often is it wrong about a clean spec?
 
-    python3 bench/run_faults.py [corpus.json] [--old PATH] [--write]
+    python3 bench/run_faults.py [corpus.json] [--old PATH] [--out FILE]
 
 --old is a checkout of the earlier framework. Without it, only the new one runs.
 A catch by the new checker needs an error on a requirement that takes part in the fault. A catch by the old checker

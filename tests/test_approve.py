@@ -1,6 +1,8 @@
 import json
+import shutil
 import subprocess
 
+from sdd import approve as approval
 from sdd.approve import approve, change, old_tests, record_path, state
 from tests.helpers import Repo, git
 
@@ -89,6 +91,18 @@ class Approval(Repo):
         approve(self.spec(), "Owner", self.root)
         self.assertFalse(state(self.spec(), self.root)["valid"])
 
+    def test_SDD_15_an_unknown_default_branch_is_not_taken_as_no_rule(self):
+        (self.root / "signers").write_text("")
+        (self.root / "sdd.json").write_text(json.dumps({"signers": "signers"}))
+        self.commit("ask for signatures")
+        git(self.root, "remote", "add", "origin", "https://example.invalid/x.git")
+        git(self.root, "update-ref", "refs/remotes/origin/main", "HEAD")
+        (self.root / "sdd.json").write_text("{}")
+        approve(self.spec(), "Owner", self.root)
+        now = state(self.spec(), self.root)
+        self.assertFalse(now["valid"])
+        self.assertIn("git remote set-head origin -a", now["why"])
+
     def test_SDD_27_opens_only_the_affected_jobs(self):
         approve(self.spec(), "Owner", self.root)
         self.assertEqual(change(self.spec(), self.root)["jobs"], [])
@@ -121,6 +135,49 @@ class Approval(Repo):
         self.assertEqual(old_tests(self.spec(), self.root), ["LEND-5"])
         self.swap("tests/test_return.py", "not on loan", "no such loan")
         self.assertEqual(old_tests(self.spec(), self.root), [])
+
+    def reword(self):
+        self.swap("specs/loans.md", '"not on loan"', '"no such loan"')
+
+    def test_a_test_committed_with_its_requirement_is_not_old(self):
+        approve(self.spec(), "Owner", self.root)
+        self.reword()
+        self.swap("tests/test_return.py", "not on loan", "no such loan")
+        self.commit("change the words and the test")
+        approve(self.spec(), "Owner", self.root)
+        self.assertEqual(old_tests(self.spec(), self.root), [])
+
+    def test_a_squash_merge_does_not_make_a_test_old(self):
+        approve(self.spec(), "Owner", self.root)
+        self.reword()
+        approve(self.spec(), "Owner", self.root)
+        self.swap("tests/test_return.py", "not on loan", "no such loan")
+        shutil.rmtree(self.root / ".git")
+        git(self.root, "init", "-q", "-b", "main")
+        self.commit("squashed")
+        self.assertEqual(old_tests(self.spec(), self.root), [])
+
+    def test_an_approval_without_test_hashes_still_works(self):
+        first = approve(self.spec(), "Owner", self.root)
+        self.reword()
+        self.commit("change the words")
+        approve(self.spec(), "Owner", self.root)
+        path = record_path(self.spec())
+        rec = json.loads(path.read_text())
+        self.assertEqual(rec["previous"]["commit"], first["commit"])
+        rec.pop("tests", None)
+        rec["previous"].pop("tests", None)
+        path.write_text(json.dumps(rec))
+        self.assertEqual(old_tests(self.spec(), self.root), ["LEND-5"])
+        self.swap("tests/test_return.py", "not on loan", "no such loan")
+        self.commit("update the test")
+        self.assertEqual(old_tests(self.spec(), self.root), [])
+        rec["previous"]["commit"] = "0" * 40
+        path.write_text(json.dumps(rec))
+        self.assertEqual(old_tests(self.spec(), self.root), ["LEND-5"])
+        self.assertIn(
+            "is not in this repository", approval.lost_commit(self.spec(), self.root)
+        )
 
     def test_SDD_28_a_lost_id_is_an_error(self):
         approve(self.spec(), "Owner", self.root)

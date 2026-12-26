@@ -106,7 +106,7 @@ Two jobs that name the same file must depend on each other, directly or through 
 
 ## Approval
 
-`sdd approve` writes `specs/<id>.approval.json`. It holds the SHA-256 of the exact spec file, a hash for each requirement and job, the approver's name and the date. Any edit to the spec makes the approval stale.
+`sdd approve` writes `specs/<id>.approval.json`. It holds the SHA-256 of the exact spec file, a hash for each requirement and job, a hash of the test files linked to each requirement, the approver's name and the date. When a requirement changes and its test files stay the same, `sdd evidence` lists the test as old. Any edit to the spec makes the approval stale.
 
 ## Settings
 
@@ -120,4 +120,4 @@ An optional `sdd.json` in the repository root holds what the tool cannot guess.
 | `setup` | A list of commands that prepare a clean copy, such as `npm ci`. These may use the network. If one fails, the command stops with exit code 2 and shows the output |
 | `signers` | An SSH allowed signers file. When it is set, only approvals signed with `--key` by a listed name count |
 
-The `signers` value on the remote's default branch wins, so a branch cannot switch signing off for itself.
+The `signers` value on the remote's default branch wins, so a branch cannot switch signing off for itself. When a repository has a remote and git does not know its default branch, no approval counts, because the rule cannot be checked. `git remote set-head origin -a` fixes that. If the remote is still empty, push the default branch first.

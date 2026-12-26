@@ -1,5 +1,6 @@
 """Read requirements out of existing Markdown documents. A dry run unless told to write."""
 
+import itertools
 import re
 from pathlib import Path
 
@@ -8,6 +9,8 @@ from .spec import ID, ID_RE
 
 CELL_ID = re.compile(rf"^[*`\[ ]*({ID})[*`\] ]*(?:\([^)]*\))?$")
 BULLET = re.compile(rf"^\s*(?:[-*+]|\d+\.)\s+\**`?({ID})`?(?:[.:]?\**[.:]?)\s+(\S.*)$")
+# The rest of a bullet: indented text that starts no bullet, table, heading or code of its own.
+WRAPPED = re.compile(r"^\s+(?!(?:[-*+]|\d+[.)])\s|\||#|```)\S")
 HEADING = re.compile(rf"^#{{2,6}}\s+\**({ID})\**[.: ]+(\S.*)$")
 TEXT_COLUMN = re.compile(
     r"requirement|criterion|criteria|must never|never|statement|description|decision|measure|target|story|capability|behaviou?r|test\b",
@@ -78,7 +81,8 @@ def _prefix(rid):
 
 def _definitions(text):
     title, headers, fenced = "", None, False
-    for n, line in enumerate(text.splitlines(), 1):
+    lines = text.splitlines()
+    for n, line in enumerate(lines, 1):
         if line.lstrip().startswith("```"):
             fenced = not fenced
         if fenced:
@@ -108,7 +112,9 @@ def _definitions(text):
         headers = None
         m = BULLET.match(line)
         if m:
-            yield _row(m[1], m[2], title, n)
+            more = itertools.takewhile(WRAPPED.match, lines[n:])
+            words = " ".join([m[2].strip(), *(x.strip() for x in more)])
+            yield _row(m[1], words, title, n)
 
 
 def _spread(cell):
@@ -174,10 +180,12 @@ def _row(rid, text, title, n):
 
 
 def drafts(result):
-    """{file name: draft spec}. Each source document that defines something becomes one draft."""
+    """{file name: draft spec}. Each source document that defines or retires something becomes one draft."""
     by_file = {}
     for item in result["items"]:
         by_file.setdefault(item["file"], []).append(item)
+    for item in result["retired"]:
+        by_file.setdefault(item["file"], [])
     out = {}
     for file, items in by_file.items():
         slug = re.sub(r"[^a-z0-9]+", "-", Path(file).stem.lower()).strip("-")

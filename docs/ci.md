@@ -22,7 +22,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - run: git remote set-head origin -a
       - run: ./check
 ```
 
-This file has not been run on GitHub. `fetch-depth: 0` matters because `sdd evidence` compares the change with the default branch.
+This file has not been run on GitHub. `fetch-depth: 0` matters because `sdd evidence` compares the change with the default branch. The `set-head` line tells git which branch that is.
+
+`sdd evidence` stops when the machine cannot block the network. Some Linux systems do not let ordinary users create the network namespace this needs. If that happens, `./check` ends with `not isolated`.

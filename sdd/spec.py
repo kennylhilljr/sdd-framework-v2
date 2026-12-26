@@ -130,6 +130,13 @@ def digest(value):
     ]
 
 
+def known(names, valid, what):
+    """Refuse a name that is not in the spec. Leaving it out in silence would look like success."""
+    unknown = [n for n in names or () if n not in valid]
+    if unknown:
+        raise ValueError(f"the spec has no {what} {', '.join(unknown)}")
+
+
 def load(path):
     path = Path(path)
     return parse(path.read_bytes(), str(path))

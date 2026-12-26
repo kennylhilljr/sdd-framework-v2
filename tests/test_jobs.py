@@ -3,6 +3,7 @@ import json
 from sdd.approve import approve
 from sdd.jobs import compile_jobs, foreman
 from tests.helpers import Repo
+from tests.test_repo import fit
 
 
 class Jobs(Repo):
@@ -53,6 +54,24 @@ class Jobs(Repo):
         )
         job = compile_jobs(self.spec())[1]
         self.assertEqual((job["risk"], job["categories"]), ("high", ["secrets_auth"]))
+
+    def test_SDD_16_a_plan_of_changed_jobs_stands_alone(self):
+        self.swap(
+            "specs/loans.md",
+            "### give-back",
+            "### shelf: Label the shelf\n\n- covers: LEND-6\n- files: library/shelf.py\n- needs: borrow\n- lines: 5\n- run: `false`\n\n### give-back",
+        )
+        self.swap(
+            "specs/loans.md",
+            "- needs: borrow\n- lines: 40",
+            "- needs: shelf\n- lines: 40",
+        )
+        plan = foreman(self.spec(), ["give-back"])
+        self.assertEqual({k: v for k, v in fit().faults(plan).items() if v}, {})
+        self.assertIn(": 1 job from", plan["summary"])
+        plan = foreman(self.spec(), ["borrow", "give-back"])
+        self.assertEqual(plan["issues"][1]["depends_on"], ["borrow"])
+        self.assertEqual({k: v for k, v in fit().faults(plan).items() if v}, {})
 
     def test_the_foreman_shape_has_exactly_its_fields(self):
         plan = foreman(self.spec())

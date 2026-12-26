@@ -5,7 +5,8 @@ from pathlib import Path
 
 from .approve import settings
 from .check import ancestors
-from .sandbox import clean_copy, isolation, prepare, run
+from .sandbox import NOT_ISOLATED, clean_copy, isolation, prepare, run
+from .spec import known
 
 PASSES, MISSING, CANNOT, UNCLEAR = (
     "already passing",
@@ -101,6 +102,7 @@ def _planned_path(path, created):
 
 def preflight(spec, root=".", only=None, weak=False, timeout=600):
     """A verdict for each command and each job. ok is True only when every job may start."""
+    known(only, [j.key for j in spec.jobs], "job")
     method = isolation()
     result = {
         "isolated": bool(method),
@@ -112,7 +114,7 @@ def preflight(spec, root=".", only=None, weak=False, timeout=600):
     # sdd: SDD-21
     if not method:
         result["notes"].append(
-            "not isolated: this system cannot block the network for a command. Add --weak to run without that protection"
+            f"{NOT_ISOLATED} Add --weak to run without that protection"
         )
         if not weak:
             return {**result, "ok": False}

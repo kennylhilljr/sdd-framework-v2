@@ -1,6 +1,7 @@
 """Approve the exact text of a spec, and work out what a later change affects."""
 
 import datetime
+import hashlib
 import json
 import re
 import subprocess
@@ -43,10 +44,28 @@ def git(root, *args):
     return p.stdout.strip() if p.returncode == 0 else ""
 
 
+def test_hashes(spec, root):
+    """{id: a hash of the test files linked to it}"""
+    out = {}
+    for rid, places in scan(root, {i.id for i in spec.items}).items():
+        files = {t["file"] for t in places["tests"]}
+        out[rid] = digest(
+            sorted(
+                hashlib.sha256((Path(root) / f).read_bytes()).hexdigest() for f in files
+            )
+        )
+    return out
+
+
 def settings(root):
     """sdd.json. The remote's default branch wins, so a branch cannot switch a rule off for itself."""
     path = Path(root) / "sdd.json"
     here = json.loads(path.read_text()) if path.exists() else {}
+    default = git(root, "rev-parse", "--verify", "--quiet", "refs/remotes/origin/HEAD")
+    if not default and git(root, "remote"):
+        here["unchecked"] = (
+            "the default branch of the remote is not known here, so its signature rule cannot be checked. Run: git remote set-head origin -a"
+        )
     base = git(root, "show", "origin/HEAD:./sdd.json")
     there = json.loads(base) if base else {}
     if there.get("signers"):
@@ -92,12 +111,15 @@ def approve(spec, by, root=".", key=None):
             "approvals": [],
             "requirements": items,
             "jobs": jobs,
+            "tests": test_hashes(spec, root),
             "ids": sorted({*items, *spec.retired, *(old or {}).get("ids", [])}),
             "previous": None,
         }
         if old:
             new["previous"] = {
-                k: old[k] for k in ("sha256", "commit", "requirements", "jobs")
+                k: old[k]
+                for k in ("sha256", "commit", "requirements", "jobs", "tests")
+                if k in old
             }
     entry = {
         "by": by,
@@ -127,6 +149,8 @@ def state(spec, root="."):
             "signed": False,
         }
     rules = settings(root)
+    if rules.get("unchecked"):
+        return {"valid": False, "why": rules["unchecked"], "by": [], "signed": False}
     entries = rec["approvals"]
     # sdd: SDD-15
     if rules.get("signers"):
@@ -236,16 +260,31 @@ def change(spec, root="."):
 def old_tests(spec, root="."):
     """IDs whose text changed at the last approval while no linked test file has changed since then."""
     rec = record(spec)
-    if not rec or not rec.get("previous") or not rec.get("commit"):
+    if not rec or not rec.get("previous"):
         return []
     items, _ = digests(spec)
-    before = rec["previous"]["requirements"]
-    changed = [k for k in items if k in before and before[k] != items[k]]
-    touched = set(git(root, "diff", "--name-only", rec["commit"]).splitlines())
+    base = rec["previous"]
+    before = base["requirements"]
     places = scan(root, {i.id for i in spec.items})
-    return [
-        k
-        for k in changed
-        if places[k]["tests"]
-        and not any(t["file"] in touched for t in places[k]["tests"])
+    changed = [
+        k for k in items if k in before and before[k] != items[k] and places[k]["tests"]
     ]
+    if "tests" in base:
+        now = test_hashes(spec, root)
+        return [k for k in changed if now[k] == base["tests"].get(k)]
+    # An approval from before the hashes were stored has only its commit to compare with.
+    diff = git(root, "diff", "--name-only", "-z", "--relative", base["commit"])
+    touched = set(diff.split("\0"))
+    return [
+        k for k in changed if not any(t["file"] in touched for t in places[k]["tests"])
+    ]
+
+
+def lost_commit(spec, root="."):
+    """A note for when old_tests has nothing to compare with, or an empty string."""
+    base = (record(spec) or {}).get("previous")
+    if not base or "tests" in base:
+        return ""
+    if git(root, "rev-parse", "--verify", "--quiet", f"{base['commit']}^{{commit}}"):
+        return ""
+    return f"commit {base['commit'][:12] or 'none'} of the previous approval is not in this repository, so an updated test may still be listed as old"

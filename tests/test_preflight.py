@@ -100,7 +100,7 @@ class Preflight(Repo):
         self.commit("a command that writes")
         before = self.files()
         preflight(self.spec(), self.root, weak=True)
-        self.run_sdd("break", "loans", "--id", "LEND-4")
+        self.run_sdd("break", "loans", "--id", "LEND-4", "--weak")
         self.assertEqual(self.files(), before)
 
     def test_SDD_20_the_home_folder_is_empty(self):
