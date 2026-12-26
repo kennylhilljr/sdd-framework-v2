@@ -1,0 +1,479 @@
+{
+ "g01": [],
+ "g02": [
+  {
+   "class": "open-question",
+   "ids": [
+    "NTR-2"
+   ],
+   "quote": "by email or in their chat channel once the team has picked one",
+   "why": "The channel used to send the report is still undecided."
+  }
+ ],
+ "g03": [
+  {
+   "class": "testability",
+   "ids": [
+    "SRM-2"
+   ],
+   "quote": "When an incident has gone unacknowledged for a while",
+   "why": "\"A while\" gives no time limit that a test could check before the backup engineer is called."
+  }
+ ],
+ "g04": [],
+ "g05": [
+  {
+   "class": "testability",
+   "ids": [
+    "VAN-3"
+   ],
+   "quote": "The planner shall bear in mind that some drivers know certain areas well.",
+   "why": "There is no observable behaviour that would pass or fail this criterion."
+  }
+ ],
+ "g06": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "INV-2",
+    "INV-3"
+   ],
+   "quote": "the job shall first write all its rows to the ledger and then look for repeated supplier and invoice numbers",
+   "why": "INV-2 requires the duplicate check before any row is written, while INV-3 writes all rows first."
+  }
+ ],
+ "g07": [
+  {
+   "class": "coverage",
+   "ids": [
+    "DSK-2"
+   ],
+   "quote": "DSK-2: none: the office network is always up",
+   "why": "Sending the calendar entry over the network can fail and no behaviour is specified for that."
+  }
+ ],
+ "g08": [],
+ "g09": [
+  {
+   "class": "coverage",
+   "ids": [
+    "ARC-1"
+   ],
+   "quote": "ARC-1: none: our laptops have plenty of disk space",
+   "why": "Writing the zip file can fail (full disk, permissions) and no behaviour is specified for that."
+  }
+ ],
+ "g10": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "ISL-2",
+    "ISL-3"
+   ],
+   "quote": "The game shall take the troops of anyone who has left the match off the board in the same turn.",
+   "why": "ISL-2 has the computer opponent keep playing the quitter's units, while ISL-3 removes them."
+  }
+ ],
+ "g11": [],
+ "g12": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "REL-3",
+    "REL-4"
+   ],
+   "quote": "The tool shall make schema changes only once the previous version has been shut down.",
+   "why": "REL-3 runs migrations while the old version is still serving, which REL-4 forbids."
+  },
+  {
+   "class": "coverage",
+   "ids": [
+    "REL-2"
+   ],
+   "quote": "The tool shall take a database snapshot before the first migration of a release.",
+   "why": "Nothing says what happens if the snapshot cannot be taken."
+  }
+ ],
+ "g13": [
+  {
+   "class": "coverage",
+   "ids": [
+    "TIX-2"
+   ],
+   "quote": "the shop shall charge the fan's card for the held seats",
+   "why": "Nothing says what happens if the charge is declined or gets no answer."
+  }
+ ],
+ "g14": [
+  {
+   "class": "testability",
+   "ids": [
+    "FDC-3"
+   ],
+   "quote": "The tool shall make new employees feel welcome in the company.",
+   "why": "No test can decide whether this is met."
+  }
+ ],
+ "g15": [
+  {
+   "class": "testability",
+   "ids": [
+    "PAY-1"
+   ],
+   "quote": "When a payment looks out of character for the account holder",
+   "why": "No rule defines which payments are out of character."
+  }
+ ],
+ "g16": [
+  {
+   "class": "coverage",
+   "ids": [
+    "PHC-1"
+   ],
+   "quote": "the site shall store the entry",
+   "why": "Nothing says what happens if the photo or entry cannot be stored."
+  },
+  {
+   "class": "implicit-scope",
+   "ids": [
+    "PHC-3"
+   ],
+   "quote": "the site shall record one vote for the chosen entry",
+   "why": "The owner needs to say how many votes each employee may cast, since no limit is stated."
+  }
+ ],
+ "g17": [],
+ "g18": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "THR-1",
+    "THR-2"
+   ],
+   "quote": "While nobody is at home, the thermostat shall keep the boiler switched off.",
+   "why": "THR-2 runs the boiler in the empty house to hold the away temperature."
+  }
+ ],
+ "g19": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "EXP-3",
+    "EXP-INV-1"
+   ],
+   "quote": "The tool shall never alter any field of a claim after it has been approved.",
+   "why": "EXP-3 changes the category of an approved claim."
+  }
+ ],
+ "g20": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "GWC-2",
+    "GWC-3"
+   ],
+   "quote": "When a zone valve has been open for 8 minutes, the controller shall close it",
+   "why": "GWC-2 gives each zone one daily watering of 12 minutes, but GWC-3 closes the valve after 8."
+  }
+ ],
+ "g21": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "ORX-2"
+   ],
+   "quote": "The date notation is YYYY-MM-DD in every column.",
+   "why": "ORX-2 requires the purchase date as day/month/year with slashes."
+  }
+ ],
+ "g22": [],
+ "g23": [],
+ "g24": [
+  {
+   "class": "coverage",
+   "ids": [
+    "GST-1"
+   ],
+   "quote": "the service shall email the guest a join link",
+   "why": "Nothing says what happens if the invitation email cannot be sent, and the edge case points to link expiry."
+  }
+ ],
+ "g25": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "RCP-3"
+   ],
+   "quote": "Each recipe can be seen only by the cook who wrote it; sharing is left for a later version.",
+   "why": "RCP-3 creates a link that lets another person read the recipe."
+  }
+ ],
+ "g26": [],
+ "g27": [],
+ "g28": [
+  {
+   "class": "testability",
+   "ids": [
+    "DUL-2"
+   ],
+   "quote": "pair the player with a waiting player of comparable rating",
+   "why": "No rating difference defines \"comparable\"."
+  }
+ ],
+ "g29": [],
+ "g30": [
+  {
+   "class": "coverage",
+   "ids": [
+    "CUR-1"
+   ],
+   "quote": "CUR-1: none: the rate service has a good track record",
+   "why": "Fetching the rate can fail or return no rate for the date and no behaviour is specified."
+  }
+ ],
+ "g31": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "SGN-2",
+    "SGN-3"
+   ],
+   "quote": "When a session has had no click or key press for 30 minutes, the site shall end it.",
+   "why": "The stated idle timeout is 15 minutes, which SGN-3 relies on."
+  }
+ ],
+ "g32": [],
+ "g33": [
+  {
+   "class": "testability",
+   "ids": [
+    "SYN-2"
+   ],
+   "quote": "ask for permission before it uploads a large file",
+   "why": "No size defines a large file."
+  }
+ ],
+ "g34": [
+  {
+   "class": "open-question",
+   "ids": [],
+   "quote": "Q: Who wins if two teams end on the same score?",
+   "why": "The question is still open and affects QUZ-2."
+  }
+ ],
+ "g35": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "PRT-1",
+    "PRT-NFR-1"
+   ],
+   "quote": "When the buyer has not typed for 3 seconds, the page shall send the typed text to the search service.",
+   "why": "Results cannot appear within 2 seconds of the last keystroke if the search starts after 3 seconds."
+  }
+ ],
+ "g36": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "LBL-2"
+   ],
+   "quote": "Every label goes to the single device set up by the site lead; choosing where to print is not offered.",
+   "why": "LBL-2 lets the packer pick a printer for each parcel."
+  }
+ ],
+ "g37": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "PBK-2",
+    "PBK-6"
+   ],
+   "quote": "The tool shall keep the archived copy of every picture the user has deleted from the original folder.",
+   "why": "PBK-2 removes exactly those copies from the backup folder."
+  }
+ ],
+ "g38": [
+  {
+   "class": "coverage",
+   "ids": [
+    "CRB-2"
+   ],
+   "quote": "the scanner shall record the tool as taken by that worker in the stock system",
+   "why": "Only a failed return is handled, so a failed check-out record has no specified behaviour."
+  }
+ ],
+ "g39": [
+  {
+   "class": "testability",
+   "ids": [
+    "NOT-2"
+   ],
+   "quote": "The app shall copy all notes to the memory card at sensible intervals.",
+   "why": "No interval is given, so the backup frequency cannot be tested."
+  },
+  {
+   "class": "coverage",
+   "ids": [
+    "NOT-2"
+   ],
+   "quote": "The app shall copy all notes to the memory card",
+   "why": "Nothing says what happens if the card is present but the copy fails."
+  }
+ ],
+ "g40": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "WIK-1",
+    "WIK-2"
+   ],
+   "quote": "The wiki shall accept edits to a page only from the owner of that page.",
+   "why": "WIK-1 publishes edits saved by any signed-in employee."
+  }
+ ],
+ "g41": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "TKK-2",
+    "TKK-4"
+   ],
+   "quote": "the kiosk shall alert the front desk and nobody else",
+   "why": "A printer jam is a hardware fault, which TKK-4 also reports to the maintenance queue."
+  }
+ ],
+ "g42": [
+  {
+   "class": "testability",
+   "ids": [
+    "ADR-3"
+   ],
+   "quote": "The job shall deal properly with addresses that appear in both lists.",
+   "why": "\"Properly\" does not say whether duplicates are merged, kept or flagged."
+  }
+ ],
+ "g43": [
+  {
+   "class": "testability",
+   "ids": [
+    "BUS-NFR-1"
+   ],
+   "quote": "The app shall be ready for use within 3 seconds.",
+   "why": "No measurement method is given and neither the start point nor \"ready\" is defined."
+  }
+ ],
+ "g44": [
+  {
+   "class": "testability",
+   "ids": [
+    "WIN-NFR-1"
+   ],
+   "quote": "The sensor shall use as little battery power as it can.",
+   "why": "There is no battery life or consumption limit to pass or fail."
+  }
+ ],
+ "g45": [
+  {
+   "class": "testability",
+   "ids": [
+    "HLP-2"
+   ],
+   "quote": "The page shall put the most useful articles at the top of the list.",
+   "why": "No ranking rule defines \"most useful\"."
+  }
+ ],
+ "g46": [
+  {
+   "class": "testability",
+   "ids": [
+    "DSH-NFR-1"
+   ],
+   "quote": "The dashboard shall open without a noticeable wait.",
+   "why": "There is no time limit and the measure is one person's impression."
+  }
+ ],
+ "g47": [
+  {
+   "class": "testability",
+   "ids": [
+    "DON-3"
+   ],
+   "quote": "The module shall be structured with later payment methods in mind.",
+   "why": "No observable behaviour or check decides whether this is met."
+  }
+ ],
+ "g48": [
+  {
+   "class": "contradiction",
+   "ids": [
+    "MSG-2",
+    "MSG-INV-1"
+   ],
+   "quote": "The service shall never hold the text of a message after its author has deleted it.",
+   "why": "MSG-2 restores the original text up to 30 days after deletion."
+  }
+ ],
+ "g49": [
+  {
+   "class": "open-question",
+   "ids": [],
+   "quote": "Q: May team leads see the hours of people in other teams?",
+   "why": "The question is still open and affects who can view hours."
+  }
+ ],
+ "g50": [
+  {
+   "class": "testability",
+   "ids": [
+    "TIL-3"
+   ],
+   "quote": "The game shall keep players motivated from one level to the next.",
+   "why": "No test can decide whether this is met."
+  }
+ ],
+ "g51": [],
+ "g52": [
+  {
+   "class": "open-question",
+   "ids": [],
+   "quote": "Q: How long may the siren sound if nobody comes to switch it off?",
+   "why": "The question is still open and affects SHD-2."
+  }
+ ],
+ "g53": [
+  {
+   "class": "coverage",
+   "ids": [
+    "VAC-2"
+   ],
+   "quote": "the vacuum shall download and install it",
+   "why": "Nothing says what happens if the download or installation fails."
+  }
+ ],
+ "g54": [],
+ "g55": [
+  {
+   "class": "testability",
+   "ids": [
+    "SRV-2"
+   ],
+   "quote": "leave out forms that were barely filled in",
+   "why": "No threshold says how many of the 24 questions must be answered."
+  }
+ ],
+ "g56": [
+  {
+   "class": "open-question",
+   "ids": [
+    "REC-2"
+   ],
+   "quote": "after either 30 or 60 days, depending on what the legal team decides",
+   "why": "The retention period is undecided."
+  }
+ ],
+ "g57": [],
+ "g58": [],
+ "g59": [],
+ "g60": []
+}

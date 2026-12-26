@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Every check of this repository, offline. Needs Python 3.11 and git.
+# ./check --full also breaks the code on purpose, which takes longer.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+python3 -m unittest
+(cd examples/library && python3 -m unittest)
+python3 bin/sdd check
+python3 bin/sdd check --root examples/library
+python3 bench/foreman_fit.py > /dev/null
+python3 bin/sdd evidence sdd
+if [ "${1:-}" = "--full" ]; then
+  python3 bin/sdd break sdd
+fi
+if command -v gitleaks > /dev/null; then
+  gitleaks dir . --no-banner --redact
+else
+  echo "gitleaks is not installed, so the secret scan was skipped"
+fi
+echo "All checks passed"

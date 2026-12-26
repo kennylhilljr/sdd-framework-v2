@@ -1,0 +1,124 @@
+{
+  "corpus": "third.json",
+  "new": {
+    "faulty": 45,
+    "caught": 21,
+    "caught_share": 0.467,
+    "clean": 15,
+    "false_alarms": 5,
+    "by_class": {
+      "vague": "4 of 9",
+      "open-question": "4 of 5",
+      "untestable": "4 of 8",
+      "contradiction": "3 of 15",
+      "missing-failure": "6 of 8"
+    },
+    "missed": [
+      "g01",
+      "g02",
+      "g04",
+      "g05",
+      "g10",
+      "g12",
+      "g14",
+      "g15",
+      "g16",
+      "g18",
+      "g19",
+      "g20",
+      "g21",
+      "g24",
+      "g28",
+      "g31",
+      "g35",
+      "g36",
+      "g40",
+      "g41",
+      "g47",
+      "g48",
+      "g50",
+      "g55"
+    ],
+    "false_alarm_cases": {
+      "g08": [
+        "conflict LOG-5: LOG-5 and LOG-3 disagree about whether to keep or remove the same thing",
+        "vague LOG-5: LOG-5 uses 'many'. Say what it means, with a number or a list"
+      ],
+      "g23": [
+        "vague FIT-2: FIT-2 uses 'robust'. Say what it means, with a number or a list",
+        "vague FIT-4: FIT-4 uses 'many'. Say what it means, with a number or a list",
+        "vague FIT-5: FIT-5 uses 'significant'. Say what it means, with a number or a list"
+      ],
+      "g27": [
+        "conflict GRG-2: GRG-2 and GRG-1 give opposite responses to the same condition",
+        "conflict GRG-8: GRG-8 and GRG-2 give opposite responses to the same condition"
+      ],
+      "g29": [
+        "untestable AST-7: AST-7 has no result a test could see: \"shall try to save the score once more.\""
+      ],
+      "g32": [
+        "untestable ALR-3: ALR-3 has no result a test could see: \"shall handle it as severity 1.\""
+      ]
+    },
+    "caught_for_the_right_reason": 20
+  },
+  "old": {
+    "faulty": 45,
+    "caught": 3,
+    "caught_share": 0.067,
+    "clean": 15,
+    "false_alarms": 0,
+    "by_class": {
+      "vague": "0 of 9",
+      "open-question": "3 of 5",
+      "untestable": "0 of 8",
+      "contradiction": "0 of 15",
+      "missing-failure": "0 of 8"
+    },
+    "missed": [
+      "g01",
+      "g02",
+      "g03",
+      "g04",
+      "g05",
+      "g06",
+      "g07",
+      "g09",
+      "g10",
+      "g12",
+      "g13",
+      "g14",
+      "g15",
+      "g16",
+      "g18",
+      "g19",
+      "g20",
+      "g21",
+      "g24",
+      "g25",
+      "g28",
+      "g30",
+      "g31",
+      "g33",
+      "g35",
+      "g36",
+      "g37",
+      "g38",
+      "g39",
+      "g40",
+      "g41",
+      "g42",
+      "g43",
+      "g44",
+      "g45",
+      "g46",
+      "g47",
+      "g48",
+      "g50",
+      "g53",
+      "g55",
+      "g56"
+    ],
+    "false_alarm_cases": {}
+  }
+}

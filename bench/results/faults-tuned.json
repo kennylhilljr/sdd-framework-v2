@@ -1,0 +1,82 @@
+{
+  "corpus": "heldout.json",
+  "new": {
+    "faulty": 40,
+    "caught": 32,
+    "caught_share": 0.8,
+    "clean": 12,
+    "false_alarms": 0,
+    "by_class": {
+      "contradiction": "6 of 14",
+      "vague": "8 of 8",
+      "untestable": "7 of 7",
+      "missing-failure": "7 of 7",
+      "open-question": "4 of 4"
+    },
+    "missed": [
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h07",
+      "h09",
+      "h10",
+      "h14"
+    ],
+    "false_alarm_cases": {}
+  },
+  "old": {
+    "faulty": 40,
+    "caught": 3,
+    "caught_share": 0.075,
+    "clean": 12,
+    "false_alarms": 0,
+    "by_class": {
+      "contradiction": "0 of 14",
+      "vague": "0 of 8",
+      "untestable": "0 of 7",
+      "missing-failure": "0 of 7",
+      "open-question": "3 of 4"
+    },
+    "missed": [
+      "h01",
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h06",
+      "h07",
+      "h08",
+      "h09",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "h15",
+      "h16",
+      "h17",
+      "h18",
+      "h19",
+      "h20",
+      "h21",
+      "h22",
+      "h23",
+      "h24",
+      "h25",
+      "h26",
+      "h27",
+      "h28",
+      "h29",
+      "h30",
+      "h31",
+      "h32",
+      "h33",
+      "h34",
+      "h35",
+      "h36",
+      "h40"
+    ],
+    "false_alarm_cases": {}
+  }
+}

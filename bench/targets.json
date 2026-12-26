@@ -1,0 +1,21 @@
+{
+  "set_on": "2026-12-24, before any checker code was written",
+  "seeded_faults": {
+    "corpus": "at least 30 faulty and 10 clean specs, written by a separate agent that has not seen the checker rules",
+    "caught_by_code": 0.75,
+    "false_alarms_on_clean": 0.1,
+    "caught_with_model": 0.9
+  },
+  "same_task": {
+    "words": "v2 uses at most half the words of the old framework, median of three projects",
+    "tokens": "v2 uses fewer model tokens, median of three projects",
+    "questions": "v2 asks no more questions than the old framework",
+    "strong_tests": "at least 90% of must requirements have a linked test that fails when the code is broken, and at least as many as the old framework"
+  },
+  "foreman_fit": {
+    "passing_jobs": 1
+  },
+  "real_specs": {
+    "lost_requirements": 0
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "runs": {
+    "counter-new": {
+      "tokens": 85174,
+      "seconds": 1350,
+      "words": 508,
+      "documents": 1,
+      "questions": 8,
+      "must": 10,
+      "with_passing_test": 10,
+      "strong": 10,
+      "not_strong": [],
+      "tests": 14,
+      "tests_passing": 14,
+      "faults_tried": 80,
+      "faults_noticed": 75
+    },
+    "counter-old": {
+      "tokens": 143465,
+      "seconds": 381,
+      "words": 2848,
+      "documents": 10,
+      "questions": 12,
+      "must": 13,
+      "with_passing_test": 11,
+      "strong": 11,
+      "not_strong": [
+        "CNTR-INV-1",
+        "CNTR-INV-2"
+      ],
+      "tests": 11,
+      "tests_passing": 11,
+      "faults_tried": 80,
+      "faults_noticed": 66
+    },
+    "pantry-new": {
+      "tokens": 85031,
+      "seconds": 564,
+      "words": 596,
+      "documents": 1,
+      "questions": 5,
+      "must": 13,
+      "with_passing_test": 13,
+      "strong": 13,
+      "not_strong": [],
+      "tests": 17,
+      "tests_passing": 17,
+      "faults_tried": 80,
+      "faults_noticed": 71
+    },
+    "pantry-old": {
+      "tokens": 163574,
+      "seconds": 533,
+      "words": 2795,
+      "documents": 9,
+      "questions": 24,
+      "must": 15,
+      "with_passing_test": 14,
+      "strong": 14,
+      "not_strong": [
+        "PANT-INV-1"
+      ],
+      "tests": 13,
+      "tests_passing": 13,
+      "faults_tried": 80,
+      "faults_noticed": 63
+    },
+    "units-new": {
+      "tokens": 136928,
+      "seconds": 831,
+      "words": 642,
+      "documents": 1,
+      "questions": 10,
+      "must": 11,
+      "with_passing_test": 11,
+      "strong": 11,
+      "not_strong": [],
+      "tests": 14,
+      "tests_passing": 14,
+      "faults_tried": 80,
+      "faults_noticed": 65
+    },
+    "units-old": {
+      "tokens": 211260,
+      "seconds": 1119,
+      "words": 2465,
+      "documents": 9,
+      "questions": 25,
+      "must": 16,
+      "with_passing_test": 14,
+      "strong": 14,
+      "not_strong": [
+        "UNIT-INV-1",
+        "UNIT-INV-2"
+      ],
+      "tests": 15,
+      "tests_passing": 15,
+      "faults_tried": 80,
+      "faults_noticed": 67
+    }
+  },
+  "summary": {
+    "new": {
+      "words": 596,
+      "documents": 1,
+      "tokens": 85174,
+      "questions": 8,
+      "strong_share": 1.0,
+      "strong": 34,
+      "seconds": 831,
+      "faults_noticed_share": 0.879
+    },
+    "old": {
+      "words": 2795,
+      "documents": 9,
+      "tokens": 163574,
+      "questions": 24,
+      "strong_share": 0.886,
+      "strong": 39,
+      "seconds": 533,
+      "faults_noticed_share": 0.817
+    }
+  }
+}

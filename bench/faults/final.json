@@ -1,0 +1,4118 @@
+[
+ {
+  "id": "f01",
+  "class": "contradiction",
+  "title": "Newsletter sign up form",
+  "why": "We buy lists of doubtful quality and get marked as spam. Our own form should bring in people who want the letter.",
+  "values": {
+   "confirm link life": "48 hours"
+  },
+  "requirements": [
+   {
+    "id": "NEWS-1",
+    "text": "When a visitor submits an address, the site shall put it on the mailing list straight away and show 'You are subscribed'.",
+    "priority": "must",
+    "fails": [
+     "NEWS-4"
+    ]
+   },
+   {
+    "id": "NEWS-2",
+    "text": "When a visitor submits an address, the site shall email a confirmation link that works for the confirm link life.",
+    "priority": "must",
+    "fails": [
+     "NEWS-4"
+    ]
+   },
+   {
+    "id": "NEWS-3",
+    "text": "When a reader presses 'Unsubscribe', the site shall remove the address from the mailing list.",
+    "priority": "must",
+    "fails": [
+     "NEWS-5"
+    ]
+   },
+   {
+    "id": "NEWS-4",
+    "text": "If the address cannot be saved or the email cannot be sent, then the site shall show 'Something went wrong, please try again'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "NEWS-5",
+    "text": "If an address cannot be removed, then the site shall log the request and retry it every 10 minutes until it succeeds.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "NEWS-6",
+    "text": "The site shall never subscribe a person who has not yet followed the link in their confirmation email."
+   }
+  ],
+  "limits": [
+   {
+    "id": "NEWS-7",
+    "text": "The site shall send the confirmation email within 2 minutes of the form being submitted.",
+    "measure": "Compare form time and send time in the mail log for 100 test sign ups"
+   }
+  ],
+  "not_doing": [
+   "Choosing topics",
+   "Paid subscriptions"
+  ],
+  "questions": [],
+  "bad": [
+   "NEWS-1",
+   "NEWS-6"
+  ],
+  "note": "An address is subscribed at once although nobody may be subscribed before confirming."
+ },
+ {
+  "id": "f02",
+  "class": "contradiction",
+  "title": "Copy camera cards to the studio drive",
+  "why": "Photographers empty their cards at the end of a shoot. One command should do it without anyone dragging folders around.",
+  "values": {
+   "card folder": "DCIM"
+  },
+  "requirements": [
+   {
+    "id": "CARD-1",
+    "text": "When the user runs `cardcopy`, the tool shall copy every file in the card folder to the destination folder.",
+    "priority": "must",
+    "fails": [
+     "CARD-4"
+    ]
+   },
+   {
+    "id": "CARD-2",
+    "text": "If a file of the same name is already in the destination folder, then the tool shall leave the stored file untouched and go on to the next file.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "CARD-3",
+    "text": "The tool shall replace any earlier version of a photo in the destination folder with the version on the card.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "CARD-4",
+    "text": "If the destination folder cannot be written to, then the tool shall stop, print the folder path and exit with code 2.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "CARD-5",
+    "text": "When the copy ends, the tool shall print the number of files copied and the number skipped.",
+    "priority": "should",
+    "fails": "none: the counts are held in memory and printing them needs nothing else"
+   }
+  ],
+  "must_never": [
+   {
+    "id": "CARD-6",
+    "text": "The tool shall never delete a file from the card."
+   }
+  ],
+  "limits": [
+   {
+    "id": "CARD-7",
+    "text": "The tool shall copy 1,000 files of 25 MB each within 10 minutes.",
+    "measure": "Timed run from a card reader rated at 90 MB per second to an internal SSD"
+   }
+  ],
+  "not_doing": [
+   "Renaming or sorting photos",
+   "Editing image metadata"
+  ],
+  "questions": [
+   {
+    "text": "Do we copy video files too?",
+    "answer": "Yes, every file in the card folder"
+   }
+  ],
+  "bad": [
+   "CARD-2",
+   "CARD-3"
+  ],
+  "note": "A same-named file is both left alone and replaced."
+ },
+ {
+  "id": "f03",
+  "class": "missing-failure",
+  "title": "Refund button for the ticket office",
+  "why": "Refunds need a call to the bank terminal company today. Office staff should do them from the order page.",
+  "values": {
+   "refund limit": "300 dollars"
+  },
+  "requirements": [
+   {
+    "id": "RFD-1",
+    "text": "When a staff member presses 'Refund', the office tool shall return the money to the card used for the order.",
+    "priority": "must",
+    "fails": [
+     "RFD-4"
+    ]
+   },
+   {
+    "id": "RFD-2",
+    "text": "If the amount is over the refund limit, then the office tool shall require a supervisor's code before going on.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "RFD-3",
+    "text": "When a refund is complete, the office tool shall email a receipt to the customer.",
+    "priority": "should",
+    "fails": [
+     "RFD-5"
+    ]
+   },
+   {
+    "id": "RFD-4",
+    "text": "If the staff member is not in the refunds group, then the office tool shall hide the 'Refund' button.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "RFD-5",
+    "text": "If the receipt cannot be sent, then the office tool shall show the receipt for printing.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "RFD-6",
+    "text": "The office tool shall never refund more than the customer paid."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Partial exchange of tickets"
+  ],
+  "questions": [
+   {
+    "text": "Can cash orders be refunded here?",
+    "answer": "No, only card orders"
+   }
+  ],
+  "bad": [
+   "RFD-1",
+   "RFD-4"
+  ],
+  "note": "The named failure is about permission; a refund the card company turns down is not covered."
+ },
+ {
+  "id": "f04",
+  "class": "contradiction",
+  "title": "Reading flight recorder logs in the field",
+  "why": "Our drone crews work where there is no signal. They need to open a flight log on a laptop and see what went wrong.",
+  "values": {
+   "log format": "FLR version 3"
+  },
+  "requirements": [
+   {
+    "id": "FLOG-1",
+    "text": "When the user opens a flight log, the viewer shall fetch the current fault code list from the support server and label each fault with it.",
+    "priority": "must",
+    "fails": [
+     "FLOG-4"
+    ]
+   },
+   {
+    "id": "FLOG-2",
+    "text": "The viewer shall plot altitude and battery voltage against time.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "FLOG-3",
+    "text": "If the log is not in the log format, then the viewer shall name the version it found and close the file.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "FLOG-4",
+    "text": "If the fault code list cannot be loaded, then the viewer shall show the raw fault numbers without labels.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "FLOG-5",
+    "text": "When the user presses 'Export', the viewer shall save the plot as a PNG file.",
+    "priority": "should",
+    "fails": [
+     "FLOG-6"
+    ]
+   },
+   {
+    "id": "FLOG-6",
+    "text": "If the PNG file cannot be saved, then the viewer shall show the reason given by the operating system.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "FLOG-7",
+    "text": "The viewer shall never change the log file."
+   }
+  ],
+  "limits": [
+   {
+    "id": "FLOG-8",
+    "text": "The viewer shall open a 50 MB log within 4 seconds.",
+    "measure": "Timed on the crew laptop model with the 50 MB sample log"
+   }
+  ],
+  "not_doing": [
+   "Connecting to any network, since the viewer is a fully offline program",
+   "Editing logs"
+  ],
+  "questions": [],
+  "bad": [
+   "FLOG-1"
+  ],
+  "note": "The scope says the program never connects to a network, but opening a log downloads a list."
+ },
+ {
+  "id": "f05",
+  "class": "clean",
+  "title": "Draft and published recipes",
+  "why": "Cooks want to work on a recipe for days without the whole kitchen seeing half of it.",
+  "values": {
+   "photo limit": "6 photos"
+  },
+  "requirements": [
+   {
+    "id": "DISH-1",
+    "text": "While a recipe is a draft, the site shall show it only to its author.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "DISH-2",
+    "text": "While a recipe is published, the site shall show it to every signed-in cook.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "DISH-3",
+    "text": "When the author presses 'Publish', the site shall change the recipe from draft to published.",
+    "priority": "must",
+    "fails": [
+     "DISH-5"
+    ]
+   },
+   {
+    "id": "DISH-4",
+    "text": "When the author presses 'Withdraw', the site shall change the recipe from published to draft.",
+    "priority": "must",
+    "fails": [
+     "DISH-5"
+    ]
+   },
+   {
+    "id": "DISH-5",
+    "text": "If the change cannot be saved, then the site shall leave the recipe in its earlier state and show 'Not changed, try again'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "DISH-6",
+    "text": "If the author adds a photo when the recipe already has the photo limit, then the site shall refuse it and state the limit.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "DISH-7",
+    "text": "The site shall never let a cook edit another cook's recipe."
+   }
+  ],
+  "limits": [
+   {
+    "id": "DISH-8",
+    "text": "The site shall show a published recipe to other cooks within 10 seconds of the change being saved.",
+    "measure": "Two browser test, 20 trials, time from the save to its appearance in the other cook's list after reloading"
+   }
+  ],
+  "not_doing": [
+   "Comments and ratings"
+  ],
+  "questions": [
+   {
+    "text": "Can visitors without an account read recipes?",
+    "answer": "No"
+   }
+  ],
+  "bad": [],
+  "note": "Opposite visibility rules for opposite states."
+ },
+ {
+  "id": "f06",
+  "class": "untestable",
+  "title": "Playlist for the climbing gym",
+  "why": "The music gets picked by whoever is nearest the desk. A shared queue would stop the arguments.",
+  "values": {
+   "queue length": "30 songs"
+  },
+  "requirements": [
+   {
+    "id": "TUNE-1",
+    "text": "When a member adds a song, the player shall put it at the end of the queue.",
+    "priority": "must",
+    "fails": [
+     "TUNE-4"
+    ]
+   },
+   {
+    "id": "TUNE-2",
+    "text": "The player shall take the mood of the room into account.",
+    "priority": "should",
+    "fails": null
+   },
+   {
+    "id": "TUNE-3",
+    "text": "When a song ends, the player shall start the next song in the queue.",
+    "priority": "must",
+    "fails": [
+     "TUNE-5"
+    ]
+   },
+   {
+    "id": "TUNE-4",
+    "text": "If the queue already holds the queue length, then the player shall refuse the song and show 'Queue full'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TUNE-5",
+    "text": "If a song cannot be played, then the player shall skip it and start the one after it.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TUNE-6",
+    "text": "While the queue is empty, the player shall play the gym's default list.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "TUNE-7",
+    "text": "The player shall never play a song marked as explicit."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Volume control"
+  ],
+  "questions": [],
+  "bad": [
+   "TUNE-2"
+  ],
+  "note": "Taking the mood into account has no input or result that anyone could observe."
+ },
+ {
+  "id": "f07",
+  "class": "clean",
+  "title": "Hints and undo in the tile puzzle",
+  "why": "Players quit on hard levels after one wrong move. Undo and a few hints would keep them going.",
+  "values": {
+   "hints per level": "3",
+   "undo depth": "10 moves"
+  },
+  "requirements": [
+   {
+    "id": "TILE-1",
+    "text": "When the player presses 'Undo', the game shall take back the last move that has not been taken back.",
+    "priority": "must",
+    "fails": "none: the moves of the level are held in memory and the board is redrawn on the device"
+   },
+   {
+    "id": "TILE-2",
+    "text": "While the player has taken back the undo depth in a row or no move is left to take back, the game shall show the 'Undo' button in grey and ignore presses on it.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TILE-3",
+    "text": "When the player presses 'Hint', the game shall highlight one tile that belongs to the stored solution and is not yet placed.",
+    "priority": "must",
+    "fails": [
+     "TILE-5"
+    ]
+   },
+   {
+    "id": "TILE-4",
+    "text": "While the player has used the hints per level, the game shall show the 'Hint' button in grey and ignore presses on it.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TILE-5",
+    "text": "If the stored solution cannot be read, then the game shall show 'No hint available' and leave the number of hints unchanged.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TILE-6",
+    "text": "When the player restarts a level, the game shall set the used hints and the move list back to empty.",
+    "priority": "should",
+    "fails": "none: both are held in memory on the device and clearing them needs nothing else"
+   }
+  ],
+  "must_never": [
+   {
+    "id": "TILE-7",
+    "text": "The game shall never place a tile on its own."
+   }
+  ],
+  "limits": [
+   {
+    "id": "TILE-8",
+    "text": "The game shall show a hint within 1 second of the press.",
+    "measure": "Frame count in a 60 frames per second screen recording, 20 trials"
+   }
+  ],
+  "not_doing": [
+   "Buying extra hints"
+  ],
+  "questions": [
+   {
+    "text": "Does a hint count as a move for undo?",
+    "answer": "No"
+   }
+  ],
+  "bad": [],
+  "note": "The 'Hint' and 'Undo' buttons each respond in one state and ignore presses in another, with separate limits of 3 and 10."
+ },
+ {
+  "id": "f08",
+  "class": "vague",
+  "title": "Doorbell announcements",
+  "why": "The doorbell rings the same way for a parcel and for grandma. Announcing who is there saves a walk to the door.",
+  "values": {
+   "photo album": "up to 40 saved faces"
+  },
+  "requirements": [
+   {
+    "id": "BELL-1",
+    "text": "When someone presses the button, the doorbell shall send a picture to every paired phone.",
+    "priority": "must",
+    "fails": [
+     "BELL-4"
+    ]
+   },
+   {
+    "id": "BELL-2",
+    "text": "When the camera matches a face in the photo album, the doorbell shall speak that person's saved name on the indoor speaker.",
+    "priority": "must",
+    "fails": [
+     "BELL-5"
+    ]
+   },
+   {
+    "id": "BELL-3",
+    "text": "While a regular visitor is at the door, the doorbell shall play the soft chime in place of the loud one.",
+    "priority": "should",
+    "fails": null
+   },
+   {
+    "id": "BELL-4",
+    "text": "If a phone cannot be reached, then the doorbell shall hold the picture and send it when the phone is back online.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "BELL-5",
+    "text": "If the camera finds no match, then the doorbell shall say 'Someone is at the door'.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "BELL-6",
+    "text": "The doorbell shall never unlock the door."
+   }
+  ],
+  "limits": [
+   {
+    "id": "BELL-7",
+    "text": "The doorbell shall deliver the picture to a phone on the same Wi-Fi within 3 seconds.",
+    "measure": "Stopwatch over 20 presses"
+   }
+  ],
+  "not_doing": [
+   "Recording video",
+   "Two way talk"
+  ],
+  "questions": [],
+  "bad": [
+   "BELL-3"
+  ],
+  "note": "'Regular visitor' could mean anyone in the album or anyone who comes often, with no rule given."
+ },
+ {
+  "id": "f09",
+  "class": "vague",
+  "title": "Proximity chat for the harbor town game",
+  "why": "Global chat scrolls too fast to follow. Hearing only the people around you would make the town feel alive.",
+  "values": {
+   "message length": "200 characters"
+  },
+  "requirements": [
+   {
+    "id": "CHAT-1",
+    "text": "When a player sends a message, the game shall show it above their character to all nearby players.",
+    "priority": "must",
+    "fails": [
+     "CHAT-4"
+    ]
+   },
+   {
+    "id": "CHAT-2",
+    "text": "When a player mutes another player, the game shall hide that player's messages from the one who muted.",
+    "priority": "must",
+    "fails": [
+     "CHAT-5"
+    ]
+   },
+   {
+    "id": "CHAT-3",
+    "text": "If a message is longer than the message length, then the game shall refuse it and show the number of characters over.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "CHAT-4",
+    "text": "If a message cannot be delivered to the chat server, then the game shall show it to the sender in grey with a retry button.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "CHAT-5",
+    "text": "If a mute cannot be saved, then the game shall hide the messages until the player leaves and show 'Mute not saved'.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "CHAT-6",
+    "text": "The game shall never show a message to a player who has muted its sender."
+   }
+  ],
+  "limits": [
+   {
+    "id": "CHAT-7",
+    "text": "The game shall show a delivered message within 500 milliseconds of sending.",
+    "measure": "Median of 200 messages between two test clients on the staging server"
+   }
+  ],
+  "not_doing": [
+   "Voice chat",
+   "Private messages"
+  ],
+  "questions": [],
+  "bad": [
+   "CHAT-1"
+  ],
+  "note": "'Nearby' gives no distance or area."
+ },
+ {
+  "id": "f10",
+  "class": "clean",
+  "title": "Cache for the exchange rate service",
+  "why": "We pay per call to the rate provider and ask for the same rate hundreds of times a minute. A cache cuts the bill.",
+  "values": {
+   "fresh period": "60 seconds",
+   "stale limit": "15 minutes"
+  },
+  "requirements": [
+   {
+    "id": "RATE-1",
+    "text": "While a stored rate is younger than the fresh period, the service shall answer with the stored rate.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "RATE-2",
+    "text": "When a rate is requested and the stored one is at or past the fresh period, the service shall fetch a new rate from the provider and answer with it.",
+    "priority": "must",
+    "fails": [
+     "RATE-3",
+     "RATE-4"
+    ]
+   },
+   {
+    "id": "RATE-3",
+    "text": "If the fetch fails and the stored rate is younger than the stale limit, then the service shall answer with the stored rate and set the field `stale` to true.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "RATE-4",
+    "text": "If the fetch fails and there is no stored rate younger than the stale limit, then the service shall answer with status 503.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "RATE-5",
+    "text": "When a rate is requested and none is stored, the service shall fetch it from the provider and answer with it.",
+    "priority": "must",
+    "fails": [
+     "RATE-4"
+    ]
+   }
+  ],
+  "must_never": [
+   {
+    "id": "RATE-6",
+    "text": "The service shall never answer with a rate that is older than the stale limit."
+   }
+  ],
+  "limits": [
+   {
+    "id": "RATE-7",
+    "text": "The service shall answer from the cache within 20 milliseconds.",
+    "measure": "99th percentile in the load test at 500 requests per second"
+   }
+  ],
+  "not_doing": [
+   "Converting amounts"
+  ],
+  "questions": [],
+  "bad": [],
+  "note": "'Fresh' and 'stale' are defined by named values, and the two failure answers cover separate ages."
+ },
+ {
+  "id": "f11",
+  "class": "untestable",
+  "title": "Leak sensor under the kitchen sink",
+  "why": "A slow drip ruined a floor before anyone noticed. A small sensor should catch the next one.",
+  "values": {
+   "battery warning": "15 percent"
+  },
+  "requirements": [
+   {
+    "id": "LEAK-1",
+    "text": "When water touches both contacts, the sensor shall sound its siren and send an alert to the hub.",
+    "priority": "must",
+    "fails": [
+     "LEAK-4"
+    ]
+   },
+   {
+    "id": "LEAK-2",
+    "text": "The sensor shall be aware of the difference between a spill and a leak.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LEAK-3",
+    "text": "While the battery is below the battery warning, the sensor shall blink its light red every 10 seconds.",
+    "priority": "should",
+    "fails": null
+   },
+   {
+    "id": "LEAK-4",
+    "text": "If the hub does not confirm the alert, then the sensor shall send the alert again every 20 seconds until the hub confirms it.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LEAK-5",
+    "text": "When the user presses the button, the sensor shall silence the siren for 30 minutes.",
+    "priority": "should",
+    "fails": "none: the button is wired directly to the siren timer in the same device"
+   }
+  ],
+  "must_never": [
+   {
+    "id": "LEAK-6",
+    "text": "The sensor shall never silence itself while water is on the contacts unless the user presses the button."
+   }
+  ],
+  "limits": [
+   {
+    "id": "LEAK-7",
+    "text": "The sensor shall sound the siren within 5 seconds of contact with water.",
+    "measure": "Stopwatch, 20 trials with a wet sponge"
+   }
+  ],
+  "not_doing": [
+   "Shutting off the water supply"
+  ],
+  "questions": [],
+  "bad": [
+   "LEAK-2"
+  ],
+  "note": "'Be aware of the difference' has no visible behavior attached."
+ },
+ {
+  "id": "f12",
+  "class": "clean",
+  "title": "Express and standard lanes in the print queue",
+  "why": "One 400 page manual blocks everybody's boarding pass. Splitting the queue lets small jobs through.",
+  "values": {
+   "small job limit": "10 pages"
+  },
+  "requirements": [
+   {
+    "id": "PRNT-1",
+    "text": "When a user sends a job of 10 pages or fewer, the print server shall put it in the lane labeled 'Fast'.",
+    "priority": "must",
+    "fails": [
+     "PRNT-5"
+    ]
+   },
+   {
+    "id": "PRNT-2",
+    "text": "When a user sends a job of more than 10 pages, the print server shall put it in the lane labeled 'Standard'.",
+    "priority": "must",
+    "fails": [
+     "PRNT-5"
+    ]
+   },
+   {
+    "id": "PRNT-3",
+    "text": "While both lanes hold jobs, the print server shall print three jobs from 'Fast' and then one from 'Standard', in turn.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PRNT-4",
+    "text": "While one lane is empty, the print server shall print the jobs of the other lane in order of arrival.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PRNT-5",
+    "text": "If a job cannot be added to a lane, then the print server shall reject it and show the user 'Job not accepted'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PRNT-6",
+    "text": "If the printer runs out of paper, then the print server shall hold both lanes and show 'Paper out' on the panel.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "PRNT-7",
+    "text": "The print server shall never split one job between two printers."
+   }
+  ],
+  "limits": [
+   {
+    "id": "PRNT-8",
+    "text": "The print server shall keep a finished job's file for no more than 1 hour.",
+    "measure": "Hourly listing of the spool folder, oldest finished file at most 1 hour old"
+   }
+  ],
+  "not_doing": [
+   "Color management"
+  ],
+  "questions": [
+   {
+    "text": "Can users move a job between lanes?",
+    "answer": "No"
+   }
+  ],
+  "bad": [],
+  "note": "'Fast' is a lane label in quotes, and the two routing rules cover separate page counts."
+ },
+ {
+  "id": "f13",
+  "class": "missing-failure",
+  "title": "Cloud saves for the mining game",
+  "why": "Players switch between a phone and a PC and lose progress. Saves should follow them.",
+  "values": {
+   "save slots": "3"
+  },
+  "requirements": [
+   {
+    "id": "MINE-1",
+    "text": "When the player reaches a checkpoint, the game shall upload the save to the player's cloud slot.",
+    "priority": "must",
+    "fails": [
+     "MINE-4"
+    ]
+   },
+   {
+    "id": "MINE-2",
+    "text": "When the player starts the game on another device, the game shall offer the newest cloud save.",
+    "priority": "must",
+    "fails": [
+     "MINE-5"
+    ]
+   },
+   {
+    "id": "MINE-3",
+    "text": "If a local save and a cloud save are both newer than the last sync, then the game shall show both dates and let the player choose.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "MINE-4",
+    "text": "If all save slots are in use when the player starts a new world, then the game shall ask which slot to replace.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "MINE-5",
+    "text": "If the cloud saves cannot be read, then the game shall say so and offer the save on the device.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "MINE-6",
+    "text": "The game shall never replace a slot without asking the player when it belongs to a different world."
+   }
+  ],
+  "limits": [
+   {
+    "id": "MINE-7",
+    "text": "The game shall limit a save to 5 MB.",
+    "measure": "Size of the largest save after the full play test script"
+   }
+  ],
+  "not_doing": [
+   "Sharing saves with friends"
+  ],
+  "questions": [],
+  "bad": [
+   "MINE-1",
+   "MINE-4"
+  ],
+  "note": "The named failure is about full slots, while a failed upload has no response."
+ },
+ {
+  "id": "f14",
+  "class": "clean",
+  "title": "Match tickets for the chess club ladder",
+  "why": "The ladder lives on a whiteboard and results get wiped. The site should keep the results and the order.",
+  "values": {
+   "challenge range": "3 places"
+  },
+  "requirements": [
+   {
+    "id": "LADR-1",
+    "text": "When a player challenges someone up to the challenge range above them, the site shall send that person an invitation.",
+    "priority": "must",
+    "fails": [
+     "LADR-5"
+    ]
+   },
+   {
+    "id": "LADR-2",
+    "text": "If a player challenges someone further above them than the challenge range, then the site shall refuse and state the range.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LADR-3",
+    "text": "When both players enter the same result and the challenger won, the site shall swap the two players' places.",
+    "priority": "must",
+    "fails": [
+     "LADR-5"
+    ]
+   },
+   {
+    "id": "LADR-4",
+    "text": "When both players enter the same result and the challenger did not win, the site shall leave the places unchanged.",
+    "priority": "must",
+    "fails": [
+     "LADR-5"
+    ]
+   },
+   {
+    "id": "LADR-5",
+    "text": "If the invitation cannot be sent, or a result or a swap cannot be saved, then the site shall leave the ladder as it was and show 'Please try again'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LADR-6",
+    "text": "If the two players enter different results, then the site shall mark the match 'Disputed' and tell the club secretary.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "LADR-7",
+    "text": "The site shall never give two players the same place."
+   }
+  ],
+  "limits": [
+   {
+    "id": "LADR-8",
+    "text": "The site shall allow a player no more than 1 open challenge at a time.",
+    "measure": "Query for players with more than one open challenge, expected count 0"
+   }
+  ],
+  "not_doing": [
+   "Playing chess online"
+  ],
+  "questions": [
+   {
+    "text": "How do new players join?",
+    "answer": "At the bottom of the ladder"
+   }
+  ],
+  "bad": [],
+  "note": "Swapping and not swapping apply to opposite results of the match."
+ },
+ {
+  "id": "f15",
+  "class": "clean",
+  "title": "Lift call buttons for two car banks",
+  "why": "The low bank serves floors 0 to 10 and the high bank floors 11 to 20 plus the lobby. People keep getting into the wrong one.",
+  "values": {
+   "low bank floors": "0 to 10",
+   "high bank floors": "0 and 11 to 20"
+  },
+  "requirements": [
+   {
+    "id": "LIFT-1",
+    "text": "When a rider in the lobby picks a floor from 1 to 10, the panel shall send them to a car of the low bank and show its letter.",
+    "priority": "must",
+    "fails": [
+     "LIFT-4"
+    ]
+   },
+   {
+    "id": "LIFT-2",
+    "text": "When a rider in the lobby picks a floor from 11 to 20, the panel shall send them to a car of the high bank and show its letter.",
+    "priority": "must",
+    "fails": [
+     "LIFT-4"
+    ]
+   },
+   {
+    "id": "LIFT-3",
+    "text": "While a car carries its rated load of 13 people or 1,000 kg, the controller shall send the car past riders waiting on other floors until someone gets out.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LIFT-4",
+    "text": "If no car of the bank can be assigned within 10 seconds, then the panel shall show 'No car, please try again' and log the request.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LIFT-5",
+    "text": "If the doors of a car do not close within 20 seconds, then the controller shall take the car out of service and alert the building office.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "LIFT-6",
+    "text": "The controller shall never move a car with its doors open."
+   }
+  ],
+  "limits": [
+   {
+    "id": "LIFT-7",
+    "text": "The panel shall show the car letter within 1 second of a car being assigned.",
+    "measure": "Panel log, 95th percentile of requests over 7 days"
+   },
+   {
+    "id": "LIFT-8",
+    "text": "The controller shall bring a car to the lobby within 60 seconds of a floor being picked there.",
+    "measure": "Controller log, 95th percentile of lobby requests over 7 days"
+   }
+  ],
+  "not_doing": [
+   "Access cards for private floors",
+   "Calls made from floors above the lobby, which keep their present buttons"
+  ],
+  "questions": [],
+  "bad": [],
+  "note": "The banks differ on purpose, and 1 second and 60 seconds time two separate things."
+ },
+ {
+  "id": "f16",
+  "class": "missing-failure",
+  "title": "Send payslips from the desk tool",
+  "why": "Payslips go out by hand from a mailbox and take a whole morning. One button should send the month.",
+  "values": {
+   "send date": "the 25th"
+  },
+  "requirements": [
+   {
+    "id": "SLIP-1",
+    "text": "When the clerk presses 'Send month', the tool shall email each employee their own payslip.",
+    "priority": "must",
+    "fails": [
+     "SLIP-3"
+    ]
+   },
+   {
+    "id": "SLIP-2",
+    "text": "The tool shall protect each payslip with the password the employee has set.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SLIP-3",
+    "text": "If the clerk presses 'Send month' before the send date, then the tool shall ask for confirmation and name the date.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SLIP-4",
+    "text": "When the clerk opens the month, the tool shall list who has been sent a payslip and when.",
+    "priority": "should",
+    "fails": [
+     "SLIP-5"
+    ]
+   },
+   {
+    "id": "SLIP-5",
+    "text": "If the list cannot be loaded, then the tool shall show 'List unavailable' and disable 'Send month'.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "SLIP-6",
+    "text": "The tool shall never send a payslip to an address outside the employee register."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Calculating pay"
+  ],
+  "questions": [
+   {
+    "text": "What if someone has no password?",
+    "answer": "They cannot be sent a payslip until they set one, and the clerk is shown their name"
+   }
+  ],
+  "bad": [
+   "SLIP-1",
+   "SLIP-3"
+  ],
+  "note": "The linked requirement is about pressing the button early; an email that cannot be delivered is not covered."
+ },
+ {
+  "id": "f17",
+  "class": "untestable",
+  "title": "Medication reminder tablet",
+  "why": "Our care homes use paper charts and doses get missed at shift change. The tablet should prompt the resident and record the answer.",
+  "values": {
+   "repeat interval": "10 minutes"
+  },
+  "requirements": [
+   {
+    "id": "PILL-1",
+    "text": "When a dose is due, the tablet shall sound a tone and show the name of the medicine.",
+    "priority": "must",
+    "fails": "none: the schedule is stored on the tablet, and a dead tablet is covered by the separate device watch system"
+   },
+   {
+    "id": "PILL-2",
+    "text": "If nobody presses 'Taken' within the repeat interval, then the tablet shall sound the tone again and alert the care desk.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PILL-3",
+    "text": "The tablet shall be simple for residents to use.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PILL-4",
+    "text": "When the resident presses 'Taken', the tablet shall record the time and stop the tone.",
+    "priority": "must",
+    "fails": [
+     "PILL-5"
+    ]
+   },
+   {
+    "id": "PILL-5",
+    "text": "If the record cannot be sent to the care desk, then the tablet shall keep it and show an orange bar until it is sent.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "PILL-6",
+    "text": "The tablet shall never show one resident's medicines to another resident."
+   }
+  ],
+  "limits": [
+   {
+    "id": "PILL-7",
+    "text": "The tablet shall sound the tone within 30 seconds of the due time.",
+    "measure": "Compare the due time and the tone time in the device log for 100 doses"
+   }
+  ],
+  "not_doing": [
+   "Dispensing the medicine"
+  ],
+  "questions": [
+   {
+    "text": "Who enters the schedule?",
+    "answer": "The nurse, in the existing care system"
+   }
+  ],
+  "bad": [
+   "PILL-3"
+  ],
+  "note": "'Simple to use' names no task, test or pass mark."
+ },
+ {
+  "id": "f18",
+  "class": "contradiction",
+  "title": "Away mode for the hall thermostat",
+  "why": "People leave for a week and either heat an empty house or come back to burst pipes. Away mode should cover both.",
+  "values": {
+   "frost floor": "7 C",
+   "away target": "12 C"
+  },
+  "requirements": [
+   {
+    "id": "HEAT-1",
+    "text": "When the user turns on away mode, the thermostat shall change the target to the away target.",
+    "priority": "must",
+    "fails": [
+     "HEAT-4"
+    ]
+   },
+   {
+    "id": "HEAT-2",
+    "text": "While away mode is on, the thermostat shall start the boiler only once the room has dropped to 5 C, whatever the target says.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "HEAT-3",
+    "text": "The thermostat shall keep the room at or above the frost floor at all times when the boiler is working.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "HEAT-4",
+    "text": "If the boiler does not answer a command within 30 seconds, then the thermostat shall sound its alarm and send a notice to the owner's phone.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "HEAT-5",
+    "text": "When the user turns off away mode, the thermostat shall restore the target that was set before.",
+    "priority": "should",
+    "fails": "none: the earlier target is stored in the thermostat's own memory and nothing outside it is involved"
+   }
+  ],
+  "must_never": [],
+  "limits": [
+   {
+    "id": "HEAT-6",
+    "text": "The thermostat shall read the room temperature every 60 seconds.",
+    "measure": "Count the readings in the device log over one hour, expected 60"
+   }
+  ],
+  "not_doing": [
+   "Hot water control",
+   "Learning the owner's habits"
+  ],
+  "questions": [],
+  "bad": [
+   "HEAT-2",
+   "HEAT-3"
+  ],
+  "note": "Heating that waits until 5 C cannot hold the 7 C frost floor."
+ },
+ {
+  "id": "f19",
+  "class": "vague",
+  "title": "Merge duplicate contacts from the address export",
+  "why": "Three spreadsheets went into one contact list and half the people are in it twice. A cleanup command should fix that before the mailing.",
+  "values": {
+   "report file": "merged.csv"
+  },
+  "requirements": [
+   {
+    "id": "DUP-1",
+    "text": "When the user runs `dedupe`, the tool shall merge contacts that have the same email address or a similar name.",
+    "priority": "must",
+    "fails": [
+     "DUP-4"
+    ]
+   },
+   {
+    "id": "DUP-2",
+    "text": "The tool shall keep the phone number from the contact with the newer edit date when two merged contacts differ.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "DUP-3",
+    "text": "The tool shall write each merge to the report file with the row numbers of both contacts.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "DUP-4",
+    "text": "If the contact list cannot be read or the result cannot be saved, then the tool shall leave the original file as it was and exit with code 1.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "DUP-5",
+    "text": "Where the user passes `-n`, the tool shall write the report file without changing any contact.",
+    "priority": "could",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "DUP-6",
+    "text": "The tool shall never merge two contacts that have different birth dates."
+   }
+  ],
+  "limits": [
+   {
+    "id": "DUP-7",
+    "text": "The tool shall process 20,000 contacts within 60 seconds.",
+    "measure": "Timed run on the office laptop with the 20,000 row sample"
+   }
+  ],
+  "not_doing": [
+   "Checking whether email addresses still work"
+  ],
+  "questions": [],
+  "bad": [
+   "DUP-1"
+  ],
+  "note": "'Similar name' has no matching rule or threshold."
+ },
+ {
+  "id": "f20",
+  "class": "open-question",
+  "title": "Guest Wi-Fi codes for the front desk",
+  "why": "Guests share one password and it has not changed in two years. Each guest should get a code that ends with their stay.",
+  "values": {
+   "code length": "8 characters"
+  },
+  "requirements": [
+   {
+    "id": "WIFI-1",
+    "text": "When the front desk checks in a guest, the system shall print a Wi-Fi code of the code length.",
+    "priority": "must",
+    "fails": [
+     "WIFI-4"
+    ]
+   },
+   {
+    "id": "WIFI-2",
+    "text": "The system shall end each code at 12:00 on the day of departure.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "WIFI-3",
+    "text": "When the front desk presses 'Cancel code', the system shall block the code.",
+    "priority": "must",
+    "fails": [
+     "WIFI-5"
+    ]
+   },
+   {
+    "id": "WIFI-4",
+    "text": "If a code cannot be created, then the system shall show 'No code' and offer a retry.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "WIFI-5",
+    "text": "If a code cannot be blocked, then the system shall show 'Code still active' and list it on the desk's open tasks.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "WIFI-6",
+    "text": "The system shall never print the same code for two stays."
+   }
+  ],
+  "limits": [
+   {
+    "id": "WIFI-7",
+    "text": "The system shall print a code within 5 seconds of check in.",
+    "measure": "Stopwatch, 20 trials at the front desk"
+   }
+  ],
+  "not_doing": [
+   "Speed limits per guest"
+  ],
+  "questions": [
+   {
+    "text": "Can a code be used on more than one device at a time?",
+    "answer": null
+   },
+   {
+    "text": "Who can cancel a code?",
+    "answer": "Any front desk employee"
+   }
+  ],
+  "bad": [],
+  "note": "The number of devices per code is still unanswered."
+ },
+ {
+  "id": "f21",
+  "class": "untestable",
+  "title": "Search in the parts catalog",
+  "why": "Counter staff type part numbers all day with a customer standing in front of them. Search is the thing they complain about most.",
+  "values": {
+   "result count": "25"
+  },
+  "requirements": [
+   {
+    "id": "FIND-1",
+    "text": "When the user types 3 or more characters, the catalog shall list matching parts up to the result count.",
+    "priority": "must",
+    "fails": [
+     "FIND-4"
+    ]
+   },
+   {
+    "id": "FIND-2",
+    "text": "The catalog shall match the typed text against part number and part name.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "FIND-3",
+    "text": "When the user presses the down arrow, the catalog shall move the highlight to the next result.",
+    "priority": "should",
+    "fails": "none: the results are already in the page and the highlight is a local change"
+   },
+   {
+    "id": "FIND-4",
+    "text": "If the search service does not answer within 5 seconds, then the catalog shall show 'Search unavailable' and keep the typed text.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "FIND-5",
+    "text": "If nothing matches, then the catalog shall show 'No parts found' with the typed text.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "FIND-6",
+    "text": "The catalog shall never list a part that is marked as withdrawn."
+   }
+  ],
+  "limits": [
+   {
+    "id": "FIND-7",
+    "text": "The catalog shall feel responsive while the user is typing.",
+    "measure": "Feedback from counter staff after the first week"
+   }
+  ],
+  "not_doing": [
+   "Searching by picture"
+  ],
+  "questions": [],
+  "bad": [
+   "FIND-7"
+  ],
+  "note": "The limit has no number and the measure is an opinion."
+ },
+ {
+  "id": "f22",
+  "class": "contradiction",
+  "title": "Two step approval for supplier invoices",
+  "why": "Invoices get paid with one signature and we have been told by the auditors to have two.",
+  "values": {
+   "second approval limit": "5,000 euros"
+  },
+  "requirements": [
+   {
+    "id": "INV-1",
+    "text": "When a clerk submits an invoice at or above the second approval limit, the system shall send it to the finance desk for the first of its two approvals.",
+    "priority": "must",
+    "fails": [
+     "INV-5"
+    ]
+   },
+   {
+    "id": "INV-2",
+    "text": "The system shall let the finance desk see an invoice at or above the second approval limit only after the department manager has signed it off.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "INV-3",
+    "text": "When an invoice below the second approval limit is submitted, the system shall send it to the department manager as the only approver.",
+    "priority": "must",
+    "fails": [
+     "INV-5"
+    ]
+   },
+   {
+    "id": "INV-4",
+    "text": "If an approver rejects an invoice, then the system shall return it to the clerk with the approver's comment.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "INV-5",
+    "text": "If the approver cannot be notified, then the system shall keep the invoice in 'Submitted' and show a warning to the clerk.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "INV-6",
+    "text": "The system shall record who approved each invoice and when.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "INV-7",
+    "text": "The system shall never let the clerk who submitted an invoice approve it."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Paying the invoice, which stays in the bank portal"
+  ],
+  "questions": [
+   {
+    "text": "What about invoices in other currencies?",
+    "answer": "Convert at the day's rate in the finance system before comparing with the limit"
+   }
+  ],
+  "bad": [
+   "INV-1",
+   "INV-2"
+  ],
+  "note": "Finance approves first, but cannot see the invoice until the manager has approved."
+ },
+ {
+  "id": "f23",
+  "class": "missing-failure",
+  "title": "Unlock the bike shed with a phone",
+  "why": "The shed key is copied so often that nobody knows who has one. Members should open it with their phone.",
+  "values": {
+   "lock delay": "20 seconds"
+  },
+  "requirements": [
+   {
+    "id": "SHED-1",
+    "text": "When a member presses 'Open', the app shall tell the lock over the mobile network to open the shed.",
+    "priority": "must",
+    "fails": "none: members are already signed in, so the request always works"
+   },
+   {
+    "id": "SHED-2",
+    "text": "When the lock delay has passed after opening, the lock shall close itself.",
+    "priority": "must",
+    "fails": [
+     "SHED-4"
+    ]
+   },
+   {
+    "id": "SHED-3",
+    "text": "If a person who is not a current member presses 'Open', then the app shall refuse and show 'Membership ended'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SHED-4",
+    "text": "If the bolt does not close, then the lock shall sound a buzzer and send an alert to the caretaker.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SHED-5",
+    "text": "The app shall record the member and the time of each opening.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "SHED-6",
+    "text": "The lock shall never keep a person inside from opening the door by hand."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Assigning bike racks"
+  ],
+  "questions": [
+   {
+    "text": "What about a dead phone?",
+    "answer": "The caretaker has a master key"
+   }
+  ],
+  "bad": [
+   "SHED-1"
+  ],
+  "note": "A network request to a lock can fail even for a signed-in member."
+ },
+ {
+  "id": "f24",
+  "class": "untestable",
+  "title": "Import of partner event lists",
+  "why": "Four partners send us event lists and each has its own idea of a CSV. We spend Mondays fixing rows by hand.",
+  "values": {
+   "import folder": "/events/new"
+  },
+  "requirements": [
+   {
+    "id": "EVT-1",
+    "text": "When a file lands in the import folder, the job shall add each valid row to the events table.",
+    "priority": "must",
+    "fails": [
+     "EVT-4"
+    ]
+   },
+   {
+    "id": "EVT-2",
+    "text": "The job shall treat a row as valid when it has a title, a start time in ISO 8601 format and a venue code.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "EVT-3",
+    "text": "The job shall handle malformed rows gracefully.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "EVT-4",
+    "text": "If the file cannot be opened or the events table cannot be written, then the job shall add nothing from the file and email the events team.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "EVT-5",
+    "text": "When a file is finished, the job shall move it to the folder `/events/done`.",
+    "priority": "should",
+    "fails": [
+     "EVT-6"
+    ]
+   },
+   {
+    "id": "EVT-6",
+    "text": "If the file cannot be moved, then the job shall record its name and skip it on the next run.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "EVT-7",
+    "text": "The job shall never add the same partner event number twice."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Asking partners to change their format"
+  ],
+  "questions": [],
+  "bad": [
+   "EVT-3"
+  ],
+  "note": "'Gracefully' states no outcome, so nobody can check what happens to a malformed row."
+ },
+ {
+  "id": "f25",
+  "class": "clean",
+  "title": "Coupon codes at checkout",
+  "why": "The shop team hands out codes on flyers and the till cannot read them. The web checkout should accept them.",
+  "values": {
+   "codes per order": "1"
+  },
+  "requirements": [
+   {
+    "id": "COUP-1",
+    "text": "When a customer enters a code that is active, the checkout shall take the code's percentage off the order total.",
+    "priority": "must",
+    "fails": [
+     "COUP-3",
+     "COUP-4"
+    ]
+   },
+   {
+    "id": "COUP-2",
+    "text": "When a customer removes a code, the checkout shall restore the full total.",
+    "priority": "must",
+    "fails": "none: the total is worked out again from the basket already on the page"
+   },
+   {
+    "id": "COUP-3",
+    "text": "If a code is unknown or past its end date, then the checkout shall leave the total unchanged and show 'Code not valid'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "COUP-4",
+    "text": "If the code cannot be looked up within 5 seconds, then the checkout shall leave the total unchanged and show 'Codes unavailable, try again'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "COUP-5",
+    "text": "If a customer enters a second code, then the checkout shall refuse it and show 'One code per order'.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "COUP-6",
+    "text": "The checkout shall never reduce the delivery charge because of a code."
+   }
+  ],
+  "limits": [
+   {
+    "id": "COUP-7",
+    "text": "The checkout shall accept codes with a percentage from 5 to 50 percent only.",
+    "measure": "Create codes at 4, 5, 50 and 51 percent in the test shop and check that the first and last are refused"
+   }
+  ],
+  "not_doing": [
+   "Creating codes, which the shop team does in the admin tool"
+  ],
+  "questions": [
+   {
+    "text": "Does the order total include delivery?",
+    "answer": "No, the order total is the goods only and delivery is added after it"
+   }
+  ],
+  "bad": [],
+  "note": "The delivery charge rule looks like a clash with the discount until you see that the order total leaves delivery out."
+ },
+ {
+  "id": "f26",
+  "class": "untestable",
+  "title": "Image resizer for the listings team",
+  "why": "Listing photos arrive at camera size and pages crawl. A command that shrinks a folder overnight will do.",
+  "values": {
+   "target width": "1600 pixels"
+  },
+  "requirements": [
+   {
+    "id": "SIZE-1",
+    "text": "When the user runs `shrink` on a folder, the tool shall write a copy of each JPEG at the target width to a subfolder named `web`.",
+    "priority": "must",
+    "fails": [
+     "SIZE-3"
+    ]
+   },
+   {
+    "id": "SIZE-2",
+    "text": "The tool shall keep the width to height ratio of each picture.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SIZE-3",
+    "text": "If a picture cannot be read or its copy cannot be written, then the tool shall print its name, continue with the rest and exit with code 1 at the end.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SIZE-4",
+    "text": "If a picture is narrower than the target width, then the tool shall copy it unchanged.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "SIZE-5",
+    "text": "The tool shall never change an original picture."
+   }
+  ],
+  "limits": [
+   {
+    "id": "SIZE-6",
+    "text": "The tool shall keep its memory use as low as possible.",
+    "measure": "Watch the process while it runs on a big folder"
+   },
+   {
+    "id": "SIZE-7",
+    "text": "The tool shall handle 500 pictures of 8 MB within 5 minutes.",
+    "measure": "Timed run on the listings server"
+   }
+  ],
+  "not_doing": [
+   "PNG and HEIC files"
+  ],
+  "questions": [],
+  "bad": [
+   "SIZE-6"
+  ],
+  "note": "Memory use has no figure to pass or fail against."
+ },
+ {
+  "id": "f27",
+  "class": "vague",
+  "title": "Home page for the plant shop",
+  "why": "Returning customers search again for things they already bought. The home page should remember for them.",
+  "values": {},
+  "requirements": [
+   {
+    "id": "SHOP-1",
+    "text": "When a signed-in customer opens the home page, the shop shall show their recent orders above the offers.",
+    "priority": "must",
+    "fails": [
+     "SHOP-4"
+    ]
+   },
+   {
+    "id": "SHOP-2",
+    "text": "When the customer presses 'Buy again', the shop shall put the same items in the basket at today's price.",
+    "priority": "must",
+    "fails": [
+     "SHOP-5"
+    ]
+   },
+   {
+    "id": "SHOP-3",
+    "text": "While the customer is signed out, the shop shall show only the offers.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SHOP-4",
+    "text": "If the order history cannot be loaded, then the shop shall show the offers and the text 'Orders unavailable'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SHOP-5",
+    "text": "If an item is no longer sold, then the shop shall leave it out of the basket and name it in a message.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "SHOP-6",
+    "text": "The shop shall never show one customer's orders to another customer."
+   }
+  ],
+  "limits": [
+   {
+    "id": "SHOP-7",
+    "text": "The shop shall show the home page within 2 seconds.",
+    "measure": "95th percentile of page load times in the web monitor over 7 days"
+   }
+  ],
+  "not_doing": [
+   "Suggesting plants the customer has not bought"
+  ],
+  "questions": [
+   {
+    "text": "Do cancelled orders count?",
+    "answer": "No, only orders that were shipped"
+   }
+  ],
+  "bad": [
+   "SHOP-1"
+  ],
+  "note": "'Recent' has no number of orders or days."
+ },
+ {
+  "id": "f28",
+  "class": "missing-failure",
+  "title": "Weekly export to the regional office",
+  "why": "The regional office wants our visit numbers every Monday and someone always forgets. A job can send them.",
+  "values": {
+   "send time": "Monday 07:00"
+  },
+  "requirements": [
+   {
+    "id": "EXP-1",
+    "text": "When the send time is reached, the job shall build the visit file and upload it to the regional office's server.",
+    "priority": "must",
+    "fails": "none: the job runs on a schedule, so nothing can go wrong with it"
+   },
+   {
+    "id": "EXP-2",
+    "text": "The job shall include one row per clinic with the number of visits in the previous calendar week.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "EXP-3",
+    "text": "If a clinic has no visits recorded, then the job shall write a zero in its row.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "EXP-4",
+    "text": "The job shall keep a copy of each file for 12 months.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "EXP-5",
+    "text": "The job shall never include a patient's name or birth date in the file."
+   }
+  ],
+  "limits": [
+   {
+    "id": "EXP-6",
+    "text": "The job shall finish within 20 minutes of the send time.",
+    "measure": "Finish time in the job log over 4 weeks"
+   }
+  ],
+  "not_doing": [
+   "Charts and summaries"
+  ],
+  "questions": [],
+  "bad": [
+   "EXP-1"
+  ],
+  "note": "An upload to somebody else's server can fail, and running on a schedule does not prevent that."
+ },
+ {
+  "id": "f29",
+  "class": "contradiction",
+  "title": "Nightly pull of supplier stock levels",
+  "why": "Our site sells items the supplier ran out of yesterday. A nightly pull of their stock file fixes most of that.",
+  "values": {
+   "start time": "02:00"
+  },
+  "requirements": [
+   {
+    "id": "STOCK-1",
+    "text": "When the start time is reached, the job shall connect to the supplier server and download the stock file.",
+    "priority": "must",
+    "fails": [
+     "STOCK-2"
+    ]
+   },
+   {
+    "id": "STOCK-2",
+    "text": "If the supplier server does not accept the connection, then the job shall try again every 5 minutes until it gets through, however long that takes.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "STOCK-3",
+    "text": "The job shall make at most three connection attempts in one night.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "STOCK-4",
+    "text": "When the stock file has been downloaded, the job shall update the stock level of each listed item.",
+    "priority": "must",
+    "fails": [
+     "STOCK-5"
+    ]
+   },
+   {
+    "id": "STOCK-5",
+    "text": "If the stock file has a missing column or the update fails, then the job shall keep yesterday's levels and email the shop team.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "STOCK-6",
+    "text": "The job shall never set a stock level below zero."
+   }
+  ],
+  "limits": [
+   {
+    "id": "STOCK-7",
+    "text": "The job shall update 40,000 items within 15 minutes of the download finishing.",
+    "measure": "Difference between the download and finish times in the job log for the 40,000 item test file"
+   }
+  ],
+  "not_doing": [
+   "Ordering stock from the supplier"
+  ],
+  "questions": [
+   {
+    "text": "What about items missing from the file?",
+    "answer": "Leave their level as it was"
+   }
+  ],
+  "bad": [
+   "STOCK-2",
+   "STOCK-3"
+  ],
+  "note": "Retrying without end and stopping after three attempts cannot both be done."
+ },
+ {
+  "id": "f30",
+  "class": "contradiction",
+  "title": "Household meal planner",
+  "why": "Families plan dinners in a chat thread and forget who is cooking. A shared week view would settle it.",
+  "values": {
+   "household limit": "8 members"
+  },
+  "requirements": [
+   {
+    "id": "MEAL-1",
+    "text": "When a member adds a meal to a day, the planner shall show it in the week view of every member.",
+    "priority": "must",
+    "fails": [
+     "MEAL-4"
+    ]
+   },
+   {
+    "id": "MEAL-2",
+    "text": "When a member presses 'Share week', the planner shall create a web link that lets anyone who has it view the week.",
+    "priority": "must",
+    "fails": [
+     "MEAL-5"
+    ]
+   },
+   {
+    "id": "MEAL-3",
+    "text": "While a day has no meal, the planner shall show 'Nothing planned' for that day.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "MEAL-4",
+    "text": "If a meal cannot be saved, then the planner shall keep the text in the form and show 'Not saved, try again'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "MEAL-5",
+    "text": "If the web link cannot be created, then the planner shall show 'Link not created, try again'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "MEAL-6",
+    "text": "If a member invites a person when the household already has the household limit, then the planner shall refuse the invitation and state the limit.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "MEAL-7",
+    "text": "The planner shall never show one household's meals to a member of a different household unless that person was sent a link."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Showing a plan to anyone who is not a member of the household",
+   "Shopping lists"
+  ],
+  "questions": [
+   {
+    "text": "Can children have accounts?",
+    "answer": "Yes, an adult member adds them"
+   }
+  ],
+  "bad": [
+   "MEAL-2"
+  ],
+  "note": "The scope excludes viewing by people outside the household, but a requirement gives them a link."
+ },
+ {
+  "id": "f31",
+  "class": "open-question",
+  "title": "Time zone handling in the shift planner",
+  "why": "We opened a second site two hours to the east and shifts now show up wrong. The planner needs to know about sites.",
+  "values": {
+   "sites": "North and East"
+  },
+  "requirements": [
+   {
+    "id": "ZONE-1",
+    "text": "The planner shall store each shift with its site and its start and end in UTC.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "ZONE-2",
+    "text": "When a worker opens the plan, the planner shall show each shift in the local time of its site.",
+    "priority": "must",
+    "fails": [
+     "ZONE-4"
+    ]
+   },
+   {
+    "id": "ZONE-3",
+    "text": "While a manager views both sites together, the planner shall show times in one zone, TBD by the operations lead.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "ZONE-4",
+    "text": "If the plan cannot be loaded, then the planner shall show the last copy saved on the device with its date.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "ZONE-5",
+    "text": "The planner shall print the zone abbreviation next to every time.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "ZONE-6",
+    "text": "The planner shall never move a shift when a worker changes the zone of their own phone."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Pay rules for night work"
+  ],
+  "questions": [
+   {
+    "text": "Do we expect more sites this year?",
+    "answer": "No"
+   }
+  ],
+  "bad": [
+   "ZONE-3"
+  ],
+  "note": "The zone for the combined view is marked as to be determined."
+ },
+ {
+  "id": "f32",
+  "class": "missing-failure",
+  "title": "Firmware updates for the garden irrigation box",
+  "why": "Boxes in the field run three different versions. They should update on their own at night.",
+  "values": {
+   "update window": "01:00 to 04:00"
+  },
+  "requirements": [
+   {
+    "id": "IRR-1",
+    "text": "When a new firmware version is published, the box shall download and install it in the next update window.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "IRR-2",
+    "text": "While an installation is in progress, the box shall keep all valves closed.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "IRR-3",
+    "text": "When the owner opens the box's page, the box shall report its version and the date it was installed.",
+    "priority": "should",
+    "fails": [
+     "IRR-4"
+    ]
+   },
+   {
+    "id": "IRR-4",
+    "text": "If the box does not answer the page, then the web app shall show the last version it reported and the time of that report.",
+    "priority": "should",
+    "fails": null
+   },
+   {
+    "id": "IRR-5",
+    "text": "The box shall accept only firmware signed with the maker's key.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "IRR-6",
+    "text": "The box shall never install firmware outside the update window."
+   }
+  ],
+  "limits": [
+   {
+    "id": "IRR-7",
+    "text": "The box shall finish an installation within 6 minutes.",
+    "measure": "Device log, 30 test boxes"
+   }
+  ],
+  "not_doing": [
+   "Letting owners pick a version"
+  ],
+  "questions": [
+   {
+    "text": "Do we need owner consent?",
+    "answer": "No, it is in the terms of sale"
+   }
+  ],
+  "bad": [
+   "IRR-1"
+  ],
+  "note": "A download or installation can fail partway and no response is given."
+ },
+ {
+  "id": "f33",
+  "class": "clean",
+  "title": "Dry run for the folder cleanup command",
+  "why": "The old cleanup script removed a folder that a colleague still needed. People should see what will go before it goes.",
+  "values": {
+   "age limit": "90 days"
+  },
+  "requirements": [
+   {
+    "id": "SWEEP-1",
+    "text": "When the user runs `sweep`, the tool shall list every file whose modification date is older than the age limit, with its size.",
+    "priority": "must",
+    "fails": [
+     "SWEEP-4"
+    ]
+   },
+   {
+    "id": "SWEEP-2",
+    "text": "Where the user passes `-x`, the tool shall delete the listed files after printing the list.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SWEEP-3",
+    "text": "Where the user does not pass `-x`, the tool shall leave every file in place and print 'Nothing deleted'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SWEEP-4",
+    "text": "If a folder cannot be read, then the tool shall print its path, go on with the other folders and exit with code 1 at the end.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SWEEP-5",
+    "text": "If a file cannot be deleted, then the tool shall print its path, go on with the other files and exit with code 1 at the end.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "SWEEP-6",
+    "text": "The tool shall never follow a symbolic link out of the folder it was given."
+   }
+  ],
+  "limits": [
+   {
+    "id": "SWEEP-7",
+    "text": "The tool shall list a folder tree of 100,000 files within 30 seconds.",
+    "measure": "Timed run on the file server with the generated sample tree"
+   }
+  ],
+  "not_doing": [
+   "Emptying the system trash"
+  ],
+  "questions": [],
+  "bad": [],
+  "note": "Deleting and leaving in place depend on whether the flag is given."
+ },
+ {
+  "id": "f34",
+  "class": "vague",
+  "title": "Commit check for repository size",
+  "why": "Clones have grown to several gigabytes because people commit exports and videos. A check before the commit is cheaper than a cleanup.",
+  "values": {
+   "allow list": ".bigfiles"
+  },
+  "requirements": [
+   {
+    "id": "REPO-1",
+    "text": "When a developer commits, the hook shall list every large file in the commit and refuse it.",
+    "priority": "must",
+    "fails": [
+     "REPO-3"
+    ]
+   },
+   {
+    "id": "REPO-2",
+    "text": "Where a path appears in the allow list, the hook shall accept the file whatever its size.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "REPO-3",
+    "text": "If the hook cannot read the allow list, then the hook shall refuse the commit and print the read error.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "REPO-4",
+    "text": "If the hook refuses a commit, then the hook shall print the command that removes the listed files from it.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "REPO-5",
+    "text": "The hook shall never delete a file from the developer's working folder."
+   }
+  ],
+  "limits": [
+   {
+    "id": "REPO-6",
+    "text": "The hook shall finish within 2 seconds for a commit of 500 files.",
+    "measure": "Timed run on the sample repository with a 500 file commit"
+   }
+  ],
+  "not_doing": [
+   "Shrinking the existing history"
+  ],
+  "questions": [],
+  "bad": [
+   "REPO-1"
+  ],
+  "note": "'Large file' has no size, so one builder may pick 1 MB and another 100 MB."
+ },
+ {
+  "id": "f35",
+  "class": "untestable",
+  "title": "Night shift handover log",
+  "why": "The night crew leaves notes on paper and the day crew cannot read half of them. A typed log should do better.",
+  "values": {},
+  "requirements": [
+   {
+    "id": "SHIFT-1",
+    "text": "When a crew member saves a note, the log shall store it with their name and the time.",
+    "priority": "must",
+    "fails": [
+     "SHIFT-4"
+    ]
+   },
+   {
+    "id": "SHIFT-2",
+    "text": "When the day crew lead opens the log, the log shall show all notes from the last 12 hours with the newest at the top.",
+    "priority": "must",
+    "fails": [
+     "SHIFT-5"
+    ]
+   },
+   {
+    "id": "SHIFT-3",
+    "text": "The log shall let a crew member attach up to 5 photos to a note.",
+    "priority": "should",
+    "fails": null
+   },
+   {
+    "id": "SHIFT-4",
+    "text": "If a note cannot be stored, then the log shall keep the text on the screen and show 'Not saved'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SHIFT-5",
+    "text": "If the notes cannot be loaded, then the log shall show 'Log unavailable' and the phone extension of the night desk.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "SHIFT-6",
+    "text": "The log shall never let anyone change a note after it is saved."
+   }
+  ],
+  "limits": [
+   {
+    "id": "SHIFT-7",
+    "text": "The log shall be up 99.5 percent of the time.",
+    "measure": ""
+   }
+  ],
+  "not_doing": [
+   "Task assignment"
+  ],
+  "questions": [
+   {
+    "text": "How long are notes kept?",
+    "answer": "24 months"
+   }
+  ],
+  "bad": [
+   "SHIFT-7"
+  ],
+  "note": "The uptime figure has no measure, period or source, so it cannot be checked."
+ },
+ {
+  "id": "f36",
+  "class": "vague",
+  "title": "Change notices for the staff handbook",
+  "why": "The handbook changes every few weeks and people find out by breaking a rule. We want them told.",
+  "values": {
+   "notice channel": "company email"
+  },
+  "requirements": [
+   {
+    "id": "HAND-1",
+    "text": "When an editor publishes a page, the handbook shall show the new version to all staff.",
+    "priority": "must",
+    "fails": [
+     "HAND-4"
+    ]
+   },
+   {
+    "id": "HAND-2",
+    "text": "When an editor publishes an important change, the handbook shall send a notice through the notice channel to all staff.",
+    "priority": "must",
+    "fails": [
+     "HAND-5"
+    ]
+   },
+   {
+    "id": "HAND-3",
+    "text": "The handbook shall list every published version of a page with its editor and date.",
+    "priority": "should",
+    "fails": null
+   },
+   {
+    "id": "HAND-4",
+    "text": "If a page cannot be published, then the handbook shall keep it as a draft and show the editor the reason.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "HAND-5",
+    "text": "If a notice cannot be sent, then the handbook shall retry it every 15 minutes for 24 hours and then tell the editor.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "HAND-6",
+    "text": "The handbook shall never show a draft to anyone other than editors."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Tracking who has read a page",
+   "Translation"
+  ],
+  "questions": [],
+  "bad": [
+   "HAND-2"
+  ],
+  "note": "Nothing says what makes a change important or who decides."
+ },
+ {
+  "id": "f37",
+  "class": "missing-failure",
+  "title": "Pay for parking from the app",
+  "why": "Drivers run back to the meter with coins. Paying and extending by phone would save them the trip.",
+  "values": {
+   "longest stay": "4 hours"
+  },
+  "requirements": [
+   {
+    "id": "PARK-1",
+    "text": "When the driver presses 'Pay', the app shall charge the saved card and start the parking session.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PARK-2",
+    "text": "When the driver presses 'Extend', the app shall charge the card for the added time and move the end time.",
+    "priority": "must",
+    "fails": [
+     "PARK-4"
+    ]
+   },
+   {
+    "id": "PARK-3",
+    "text": "While a session is running, the app shall show the minutes left.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PARK-4",
+    "text": "If the charge for an extension is refused, then the app shall leave the end time as it was and show 'Not extended'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PARK-5",
+    "text": "If the driver asks for more than the longest stay in total, then the app shall refuse and state the longest stay.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "PARK-6",
+    "text": "The app shall never store the full card number."
+   }
+  ],
+  "limits": [
+   {
+    "id": "PARK-7",
+    "text": "The app shall show the result of a payment within 10 seconds.",
+    "measure": "95th percentile in the payment log over 7 days"
+   }
+  ],
+  "not_doing": [
+   "Fines and appeals"
+  ],
+  "questions": [],
+  "bad": [
+   "PARK-1"
+  ],
+  "note": "Nothing says what happens when the first card charge is refused."
+ },
+ {
+  "id": "f38",
+  "class": "clean",
+  "title": "Greenhouse vent control",
+  "why": "The vents are opened by hand and get forgotten on warm afternoons. The controller should do it from the temperature.",
+  "values": {
+   "open point": "26 C",
+   "close point": "21 C"
+  },
+  "requirements": [
+   {
+    "id": "VENT-1",
+    "text": "When the temperature rises to the open point, the controller shall open the vents.",
+    "priority": "must",
+    "fails": [
+     "VENT-4"
+    ]
+   },
+   {
+    "id": "VENT-2",
+    "text": "When the temperature falls to the close point, the controller shall close the vents.",
+    "priority": "must",
+    "fails": [
+     "VENT-4"
+    ]
+   },
+   {
+    "id": "VENT-3",
+    "text": "While the temperature is between the two points, the controller shall leave the vents as they are.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "VENT-4",
+    "text": "If the vent motor does not reach its end position within 90 seconds, then the controller shall stop the motor and send an alert to the grower's phone.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "VENT-5",
+    "text": "If the temperature sensor gives no value for 5 minutes, then the controller shall send an alert to the grower's phone and leave the vents as they are.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "VENT-6",
+    "text": "The controller shall never run the vent motor for more than 90 seconds at a stretch."
+   }
+  ],
+  "limits": [
+   {
+    "id": "VENT-7",
+    "text": "The controller shall read the temperature every 30 seconds.",
+    "measure": "Count the readings in the controller log over one hour, expected 120"
+   }
+  ],
+  "not_doing": [
+   "Heating and watering"
+  ],
+  "questions": [
+   {
+    "text": "Why two different temperatures?",
+    "answer": "So the vents do not flap open and shut around one value"
+   }
+  ],
+  "bad": [],
+  "note": "Two temperatures and two opposite actions, each tied to its own condition."
+ },
+ {
+  "id": "f39",
+  "class": "contradiction",
+  "title": "Release steps for the billing service",
+  "why": "Releases are done by hand from a wiki page and each engineer does it a bit differently. We want one command with a fixed order.",
+  "values": {
+   "health timeout": "120 seconds"
+  },
+  "requirements": [
+   {
+    "id": "SHIP-1",
+    "text": "When an engineer runs `ship`, the tool shall install the new version on the standby servers.",
+    "priority": "must",
+    "fails": [
+     "SHIP-5"
+    ]
+   },
+   {
+    "id": "SHIP-2",
+    "text": "The tool shall finish the database migration before any customer request reaches the new version.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SHIP-3",
+    "text": "When the standby servers pass their health check, the tool shall point customer traffic at the new version and then start the database migration.",
+    "priority": "must",
+    "fails": [
+     "SHIP-6"
+    ]
+   },
+   {
+    "id": "SHIP-4",
+    "text": "The tool shall write each step and its result to the release log.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SHIP-5",
+    "text": "If the install fails on any standby server, then the tool shall stop the release and leave traffic on the old version.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SHIP-6",
+    "text": "If the traffic switch or the migration fails, then the tool shall send traffic back to the old version and page the on-call engineer.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SHIP-7",
+    "text": "If the standby servers do not pass the health check within the health timeout, then the tool shall stop the release and print the failing server names.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "SHIP-8",
+    "text": "The tool shall never run two releases at the same time."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Building the release package",
+   "Releasing any service other than billing"
+  ],
+  "questions": [
+   {
+    "text": "Who may run it?",
+    "answer": "Anyone in the billing engineering group"
+   }
+  ],
+  "bad": [
+   "SHIP-2",
+   "SHIP-3"
+  ],
+  "note": "The migration must be done before traffic moves, yet it starts only after traffic has moved."
+ },
+ {
+  "id": "f40",
+  "class": "untestable",
+  "title": "Ticket sale for the winter fair",
+  "why": "Last year the page fell over in the first ten minutes of the sale. This year it has to cope.",
+  "values": {
+   "basket hold": "8 minutes"
+  },
+  "requirements": [
+   {
+    "id": "FAIR-1",
+    "text": "When a visitor picks tickets, the shop shall hold them for the basket hold.",
+    "priority": "must",
+    "fails": [
+     "FAIR-4"
+    ]
+   },
+   {
+    "id": "FAIR-2",
+    "text": "When the visitor pays, the shop shall email the tickets.",
+    "priority": "must",
+    "fails": [
+     "FAIR-5"
+    ]
+   },
+   {
+    "id": "FAIR-3",
+    "text": "If the basket hold runs out before payment, then the shop shall return the tickets to sale and tell the visitor.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "FAIR-4",
+    "text": "If the tickets are gone by the time they are picked, then the shop shall show how many are left.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "FAIR-5",
+    "text": "If the payment is refused or the email cannot be sent, then the shop shall show the reason and, where money was taken, a link to download the tickets.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "FAIR-6",
+    "text": "The shop shall never sell more tickets than the fair has places."
+   }
+  ],
+  "limits": [
+   {
+    "id": "FAIR-7",
+    "text": "The shop shall cope with the number of visitors we expect on opening day.",
+    "measure": "Load test before the sale"
+   }
+  ],
+  "not_doing": [
+   "Seat selection"
+  ],
+  "questions": [
+   {
+    "text": "Can tickets be refunded?",
+    "answer": "Yes, by email to the fair office, outside this system"
+   }
+  ],
+  "bad": [
+   "FAIR-7"
+  ],
+  "note": "The visitor load is not stated, so the load test has no target."
+ },
+ {
+  "id": "f41",
+  "class": "vague",
+  "title": "Cold store temperature feed",
+  "why": "We found out about a warm freezer from the smell. The feed should tell us the same night.",
+  "values": {
+   "reading interval": "5 minutes"
+  },
+  "requirements": [
+   {
+    "id": "COLD-1",
+    "text": "When a reading arrives, the job shall save it with the freezer number and the time.",
+    "priority": "must",
+    "fails": [
+     "COLD-4"
+    ]
+   },
+   {
+    "id": "COLD-2",
+    "text": "If a reading looks unusual, then the job shall text the duty manager with the freezer number and the value.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "COLD-3",
+    "text": "If a freezer sends no reading for 15 minutes, then the job shall text the duty manager that the sensor is silent.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "COLD-4",
+    "text": "If a reading cannot be saved, then the job shall keep it on the local disk and save it when the database answers.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "COLD-5",
+    "text": "The job shall make each day's readings available as a CSV file by 06:00 the next morning.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "COLD-6",
+    "text": "The job shall never discard a reading."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Controlling the freezers"
+  ],
+  "questions": [
+   {
+    "text": "Who is the duty manager?",
+    "answer": "The person named for that night in the staff rota table"
+   }
+  ],
+  "bad": [
+   "COLD-2"
+  ],
+  "note": "'Looks unusual' gives no temperature or deviation that triggers the text."
+ },
+ {
+  "id": "f42",
+  "class": "contradiction",
+  "title": "Public pages for the community photo archive",
+  "why": "The archive has 12,000 scans in a cupboard and nobody sees them. Putting them online should bring people in.",
+  "values": {
+   "preview width": "800 pixels"
+  },
+  "requirements": [
+   {
+    "id": "PIC-1",
+    "text": "The archive site shall let visitors who have not logged in browse every album.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PIC-2",
+    "text": "The archive site shall ask for an account and password before it displays any album.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PIC-3",
+    "text": "When a visitor opens a photo, the archive site shall show it at the preview width with its caption.",
+    "priority": "must",
+    "fails": [
+     "PIC-5"
+    ]
+   },
+   {
+    "id": "PIC-4",
+    "text": "When a volunteer saves a caption, the archive site shall replace the earlier caption.",
+    "priority": "should",
+    "fails": [
+     "PIC-6"
+    ]
+   },
+   {
+    "id": "PIC-5",
+    "text": "If a photo cannot be loaded, then the archive site shall show a grey box with the photo's catalog number.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PIC-6",
+    "text": "If a caption cannot be saved, then the archive site shall keep the volunteer's text in the box and show 'Not saved'.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "PIC-7",
+    "text": "The archive site shall never show a photo that is marked 'Withheld'."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Selling prints",
+   "Face recognition"
+  ],
+  "questions": [
+   {
+    "text": "Who marks photos as withheld?",
+    "answer": "The archive secretary"
+   }
+  ],
+  "bad": [
+   "PIC-1",
+   "PIC-2"
+  ],
+  "note": "Albums are open to anonymous visitors and also locked behind a login."
+ },
+ {
+  "id": "f43",
+  "class": "contradiction",
+  "title": "Attachments on support cases",
+  "why": "Customers email screenshots and agents lose them when a case changes hands. Files should travel with the case.",
+  "values": {
+   "size cap": "20 MB"
+  },
+  "requirements": [
+   {
+    "id": "ATT-1",
+    "text": "When a customer adds a file to a case, the help desk shall store it in the case folder that every agent can open.",
+    "priority": "must",
+    "fails": [
+     "ATT-3"
+    ]
+   },
+   {
+    "id": "ATT-2",
+    "text": "The help desk shall hold customer uploads solely in the personal workspace of the assigned agent.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "ATT-3",
+    "text": "If the file cannot be stored, then the help desk shall tell the customer that the upload failed and keep their typed message on the page.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "ATT-4",
+    "text": "If a file is larger than the size cap, then the help desk shall refuse it and state the size cap.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "ATT-5",
+    "text": "When an agent opens a case, the help desk shall list its files with name and upload time.",
+    "priority": "should",
+    "fails": [
+     "ATT-6"
+    ]
+   },
+   {
+    "id": "ATT-6",
+    "text": "If the file list cannot be loaded, then the help desk shall show 'Files unavailable' with a retry button.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "ATT-7",
+    "text": "The help desk shall never send a customer's file to another customer."
+   }
+  ],
+  "limits": [
+   {
+    "id": "ATT-8",
+    "text": "The help desk shall delete files 180 days after the case is closed.",
+    "measure": "Daily report of files whose case closed more than 180 days ago, expected count 0"
+   }
+  ],
+  "not_doing": [
+   "Virus scanning, which the mail gateway already does"
+  ],
+  "questions": [],
+  "bad": [
+   "ATT-1",
+   "ATT-2"
+  ],
+  "note": "Files go to a folder shared by all agents and also only to one agent's private workspace."
+ },
+ {
+  "id": "f44",
+  "class": "missing-failure",
+  "title": "Upload of site survey drawings",
+  "why": "Surveyors send drawings by email and the office files them by hand. They should drop them straight into the job.",
+  "values": {
+   "file types": "PDF and DWG"
+  },
+  "requirements": [
+   {
+    "id": "SURV-1",
+    "text": "When a surveyor drops a drawing on the job page, the portal shall upload it and add it to the job's drawing list.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SURV-2",
+    "text": "If a drawing is not one of the file types, then the portal shall refuse it before the upload starts and list the accepted types.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SURV-3",
+    "text": "When the office marks a drawing as checked, the portal shall show a green tick to the surveyor.",
+    "priority": "must",
+    "fails": [
+     "SURV-4"
+    ]
+   },
+   {
+    "id": "SURV-4",
+    "text": "If the mark cannot be saved, then the portal shall show 'Not saved' to the office and leave the drawing unchecked.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SURV-5",
+    "text": "The portal shall keep every version of a drawing with the same file name.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "SURV-6",
+    "text": "The portal shall never show a job to a surveyor who is not assigned to it."
+   }
+  ],
+  "limits": [
+   {
+    "id": "SURV-7",
+    "text": "The portal shall accept drawings of up to 200 MB.",
+    "measure": "Upload test with a 200 MB file"
+   }
+  ],
+  "not_doing": [
+   "Viewing drawings in the browser"
+  ],
+  "questions": [],
+  "bad": [
+   "SURV-1"
+  ],
+  "note": "A broken or incomplete upload is not covered, only the wrong file type."
+ },
+ {
+  "id": "f45",
+  "class": "contradiction",
+  "title": "Monthly payroll file check",
+  "why": "Payroll gets a file from each depot and bad rows are found on payday. We want them caught the day the file lands.",
+  "values": {
+   "file folder": "/payroll/in"
+  },
+  "requirements": [
+   {
+    "id": "PAYF-1",
+    "text": "When a depot file lands in the file folder, the job shall check every row for a staff number, hours and a pay code.",
+    "priority": "must",
+    "fails": [
+     "PAYF-4"
+    ]
+   },
+   {
+    "id": "PAYF-2",
+    "text": "If a row fails a check, then the job shall write the row number and the employee's full name to the job log and leave the row out of the result.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PAYF-3",
+    "text": "When every row has been checked, the job shall save the accepted rows to the payroll table.",
+    "priority": "must",
+    "fails": [
+     "PAYF-5"
+    ]
+   },
+   {
+    "id": "PAYF-4",
+    "text": "If the file cannot be read, then the job shall move it to the rejected folder and email the payroll team.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "PAYF-5",
+    "text": "If the payroll table cannot be written, then the job shall save nothing from that file and email the payroll team.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "PAYF-6",
+    "text": "The job shall never put anything that identifies a member of staff in the job log."
+   }
+  ],
+  "limits": [
+   {
+    "id": "PAYF-7",
+    "text": "The job shall check a file of 5,000 rows within 60 seconds.",
+    "measure": "Timed run on the payroll server with the 5,000 row sample file"
+   }
+  ],
+  "not_doing": [
+   "Correcting rows automatically",
+   "Working out tax"
+  ],
+  "questions": [
+   {
+    "text": "Who gets the rejected rows?",
+    "answer": "The payroll team, from the rejected folder"
+   }
+  ],
+  "bad": [
+   "PAYF-2",
+   "PAYF-6"
+  ],
+  "note": "The log must hold no identifying data, yet it is told to record full names."
+ },
+ {
+  "id": "f46",
+  "class": "clean",
+  "title": "Session rules for the clinic portal",
+  "why": "Patients complain that they get logged out, and shared desk computers stay logged in. Each group needs its own rule.",
+  "values": {
+   "patient timeout": "30 minutes",
+   "staff timeout": "5 minutes"
+  },
+  "requirements": [
+   {
+    "id": "SESS-1",
+    "text": "If a patient has been idle for the patient timeout, then the portal shall log them out.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SESS-2",
+    "text": "If a staff member has been idle for the staff timeout, then the portal shall log them out.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SESS-3",
+    "text": "When a user presses 'Log out', the portal shall end the session on the server.",
+    "priority": "must",
+    "fails": [
+     "SESS-4"
+    ]
+   },
+   {
+    "id": "SESS-4",
+    "text": "If the server does not confirm the end of a session, then the portal shall clear the session from the browser and show 'Close this window'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "SESS-5",
+    "text": "While 60 seconds or less remain before an idle logout, the portal shall show a countdown with a 'Stay logged in' button.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "SESS-6",
+    "text": "The portal shall never show patient data after a logout."
+   }
+  ],
+  "limits": [
+   {
+    "id": "SESS-7",
+    "text": "The portal shall end an idle session within 10 seconds of its timeout.",
+    "measure": "Compare last activity and logout times in the session log for 50 test sessions of each group"
+   }
+  ],
+  "not_doing": [
+   "Password rules"
+  ],
+  "questions": [
+   {
+    "text": "What is idle?",
+    "answer": "No key press, click, touch or scroll"
+   }
+  ],
+  "bad": [],
+  "note": "The two timeouts belong to two groups of users, so they do not clash."
+ },
+ {
+  "id": "f47",
+  "class": "vague",
+  "title": "Discount approvals in the sales desk tool",
+  "why": "Discounts are agreed in the corridor and nobody can say later who approved them. The tool should hold the record.",
+  "values": {
+   "discount ceiling": "25 percent"
+  },
+  "requirements": [
+   {
+    "id": "DISC-1",
+    "text": "When a seller asks for a discount, the sales desk shall send the request to a senior colleague for approval.",
+    "priority": "must",
+    "fails": [
+     "DISC-4"
+    ]
+   },
+   {
+    "id": "DISC-2",
+    "text": "If a seller asks for more than the discount ceiling, then the sales desk shall refuse the request and state the ceiling.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "DISC-3",
+    "text": "When a request is approved, the sales desk shall apply the discount to the quote.",
+    "priority": "must",
+    "fails": [
+     "DISC-5"
+    ]
+   },
+   {
+    "id": "DISC-4",
+    "text": "If the request cannot be sent, then the sales desk shall keep it as a draft and tell the seller.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "DISC-5",
+    "text": "If the discount cannot be applied, then the sales desk shall leave the quote at its old price and show an error to the approver.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "DISC-6",
+    "text": "The sales desk shall record the seller, the approver, the percentage and the time of each decision.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "DISC-7",
+    "text": "The sales desk shall never let a seller approve their own request."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Discounts on service contracts"
+  ],
+  "questions": [],
+  "bad": [
+   "DISC-1"
+  ],
+  "note": "'Senior colleague' names no role, grade or list, so builders would route requests to different people."
+ },
+ {
+  "id": "f48",
+  "class": "contradiction",
+  "title": "Release meeting rooms nobody turned up for",
+  "why": "Rooms sit empty while people hunt for one. The panel by the door should free a room when nobody checks in.",
+  "values": {},
+  "requirements": [
+   {
+    "id": "ROOM-1",
+    "text": "When a booking starts, the panel shall show a 'Check in' button.",
+    "priority": "must",
+    "fails": "none: the panel holds the day's bookings locally and only redraws its own screen"
+   },
+   {
+    "id": "ROOM-2",
+    "text": "When someone presses 'Check in', the panel shall mark the booking as attended in the calendar.",
+    "priority": "must",
+    "fails": [
+     "ROOM-4"
+    ]
+   },
+   {
+    "id": "ROOM-3",
+    "text": "If nobody has checked in 10 minutes after the booked start, then the panel shall cancel the booking and show the room as free.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "ROOM-4",
+    "text": "If the calendar cannot be reached, then the panel shall keep the check-in and send it again every 60 seconds until it is accepted.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "ROOM-5",
+    "text": "While a room is free, the panel shall show a green light.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "ROOM-6",
+    "text": "The panel shall never cancel a booking that has been checked in."
+   }
+  ],
+  "limits": [
+   {
+    "id": "ROOM-7",
+    "text": "The panel shall hold an unattended booking for 15 minutes after its booked start before cancelling it.",
+    "measure": "Compare the booked start with the cancellation time in the calendar log for 20 test bookings"
+   }
+  ],
+  "not_doing": [
+   "Booking a room from the panel",
+   "Reporting on room use"
+  ],
+  "questions": [],
+  "bad": [
+   "ROOM-3",
+   "ROOM-7"
+  ],
+  "note": "The booking is cancelled at 10 minutes in one place and held for 15 in another."
+ },
+ {
+  "id": "f49",
+  "class": "clean",
+  "title": "Day and night light in the stairwell",
+  "why": "The stairwell lamp is either blinding at night or useless by day. It should follow the time.",
+  "values": {
+   "day level": "100 percent",
+   "night level": "30 percent",
+   "day hours": "07:00 to 22:00"
+  },
+  "requirements": [
+   {
+    "id": "LAMP-1",
+    "text": "While the time is within the day hours and the lamp is lit, the lamp shall shine at the day level.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LAMP-2",
+    "text": "While the time is outside the day hours and the lamp is lit, the lamp shall shine at the night level.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LAMP-3",
+    "text": "When the motion sensor sees movement, the lamp shall light for 2 minutes.",
+    "priority": "must",
+    "fails": [
+     "LAMP-5"
+    ]
+   },
+   {
+    "id": "LAMP-4",
+    "text": "If no movement is seen for 2 minutes, then the lamp shall go dark.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LAMP-5",
+    "text": "If the bulb draws no current when it should be lit, then the lamp shall blink the red service light on its base.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LAMP-6",
+    "text": "If the clock has lost the time, then the lamp shall use the day level at all hours until the clock is set.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "LAMP-7",
+    "text": "The lamp shall never go dark while the motion sensor sees movement."
+   }
+  ],
+  "limits": [
+   {
+    "id": "LAMP-8",
+    "text": "The lamp shall light within 300 milliseconds of movement.",
+    "measure": "High speed video of 20 trials at 240 frames per second"
+   }
+  ],
+  "not_doing": [
+   "Control from a phone"
+  ],
+  "questions": [
+   {
+    "text": "Does the lamp adjust for summer time?",
+    "answer": "Yes, the building clock signal takes care of it"
+   }
+  ],
+  "bad": [],
+  "note": "Two brightness levels for two parts of the day."
+ },
+ {
+  "id": "f50",
+  "class": "clean",
+  "title": "Heartbeat monitor for our own services",
+  "why": "We learn that a service is down from customers. A monitor that watches heartbeats would tell us first.",
+  "values": {
+   "beat interval": "15 seconds",
+   "dead after": "60 seconds"
+  },
+  "requirements": [
+   {
+    "id": "BEAT-1",
+    "text": "When a heartbeat arrives, the monitor shall set the service's last seen time to the current time.",
+    "priority": "must",
+    "fails": [
+     "BEAT-4"
+    ]
+   },
+   {
+    "id": "BEAT-2",
+    "text": "If no heartbeat has arrived from a service for the dead after time, then the monitor shall mark it 'Down' and page the on-call engineer.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "BEAT-3",
+    "text": "When a heartbeat arrives from a service marked 'Down', the monitor shall mark it 'Up' and post a note in the operations channel.",
+    "priority": "must",
+    "fails": [
+     "BEAT-4",
+     "BEAT-5"
+    ]
+   },
+   {
+    "id": "BEAT-4",
+    "text": "If the monitor cannot save a last seen time or a mark, then the monitor shall keep it in memory, log the error and retry the save every 5 seconds.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "BEAT-5",
+    "text": "If a page or a note cannot be sent, then the monitor shall retry it every 30 seconds until it is accepted.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "BEAT-6",
+    "text": "While a service is in a planned maintenance period, the monitor shall ignore its missing heartbeats.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "BEAT-7",
+    "text": "The monitor shall never page more than once for the same outage."
+   }
+  ],
+  "limits": [
+   {
+    "id": "BEAT-8",
+    "text": "The monitor shall accept 1,000 heartbeats per second.",
+    "measure": "Load test for 10 minutes with 15,000 simulated services at the beat interval, no heartbeat lost"
+   }
+  ],
+  "not_doing": [
+   "Restarting services"
+  ],
+  "questions": [
+   {
+    "text": "Who sets a maintenance period?",
+    "answer": "The team that owns the service, in the monitor's settings page"
+   }
+  ],
+  "bad": [],
+  "note": "15 and 60 seconds are the sending rate and the alarm threshold, and 'dead' is a defined time."
+ },
+ {
+  "id": "f51",
+  "class": "clean",
+  "title": "Fast lane tag reader at the car wash",
+  "why": "Members queue behind people paying cash. A tag on the windscreen should let them straight in.",
+  "values": {},
+  "requirements": [
+   {
+    "id": "TAG-1",
+    "text": "When the reader reads a tag of an active member, the gate shall open.",
+    "priority": "must",
+    "fails": [
+     "TAG-3"
+    ]
+   },
+   {
+    "id": "TAG-2",
+    "text": "If the tag belongs to a member whose plan has ended, then the gate shall stay closed and the sign shall show 'Please pay at the desk'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TAG-3",
+    "text": "If the gate does not open within 5 seconds of a valid read, then the sign shall show 'Please wait' and the system shall page the attendant.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TAG-4",
+    "text": "When the car has passed the exit sensor, the gate shall close.",
+    "priority": "must",
+    "fails": [
+     "TAG-5"
+    ]
+   },
+   {
+    "id": "TAG-5",
+    "text": "If the gate does not close within 10 seconds, then the system shall page the attendant.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TAG-6",
+    "text": "The sign shall show 'Quick entry, members only' above the lane.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "TAG-7",
+    "text": "The gate shall never close while the safety beam is broken."
+   }
+  ],
+  "limits": [
+   {
+    "id": "TAG-8",
+    "text": "The reader shall read a tag from 3 meters away in at least 98 of 100 passes.",
+    "measure": "100 test passes at 5 km per hour with the tag at 3 meters"
+   }
+  ],
+  "not_doing": [
+   "Selling memberships at the gate"
+  ],
+  "questions": [
+   {
+    "text": "What if there is no tag on the car or it cannot be read?",
+    "answer": "The driver uses the ordinary lane"
+   }
+  ],
+  "bad": [],
+  "note": "'Quick' appears only in the sign's quoted text, and 'pass' and 'page' are used in their plain technical sense."
+ },
+ {
+  "id": "f52",
+  "class": "open-question",
+  "title": "Late notice to parents at the after school club",
+  "why": "Parents phone the club when the bus is late and staff cannot get to the phone. A notice from the bus team's tool would help.",
+  "values": {
+   "late limit": "10 minutes"
+  },
+  "requirements": [
+   {
+    "id": "BUS-1",
+    "text": "If a bus is behind its timetable by more than the late limit, then the tool shall send a notice to the parents of the children on it, by text message or by app, still to be decided with the club.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "BUS-2",
+    "text": "The tool shall put the bus number and the new arrival time in every notice.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "BUS-3",
+    "text": "When the bus arrives, the tool shall mark the trip as closed.",
+    "priority": "must",
+    "fails": [
+     "BUS-4"
+    ]
+   },
+   {
+    "id": "BUS-4",
+    "text": "If the arrival is not received from the bus within 60 minutes of the timetable, then the tool shall ask the bus team to close the trip by hand.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "BUS-5",
+    "text": "If a notice cannot be delivered, then the tool shall list the parent on the club's call sheet.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "BUS-6",
+    "text": "The tool shall never include a child's name in a notice."
+   }
+  ],
+  "limits": [
+   {
+    "id": "BUS-7",
+    "text": "The tool shall send all notices for a bus within 2 minutes of the limit being passed.",
+    "measure": "Send times in the tool log for 10 test trips"
+   }
+  ],
+  "not_doing": [
+   "Showing the bus on a map"
+  ],
+  "questions": [],
+  "bad": [
+   "BUS-1"
+  ],
+  "note": "The channel for the notice is left undecided in the requirement."
+ },
+ {
+  "id": "f53",
+  "class": "contradiction",
+  "title": "Waiting list board for the repair counter",
+  "why": "Staff pick tickets from a pile and some customers wait far longer than others. A board on the wall should show who is next.",
+  "values": {},
+  "requirements": [
+   {
+    "id": "BOARD-1",
+    "text": "When a ticket is opened, the board shall add it to the waiting list.",
+    "priority": "must",
+    "fails": [
+     "BOARD-5"
+    ]
+   },
+   {
+    "id": "BOARD-2",
+    "text": "The board shall put the customer who has been waiting longest on the top line.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "BOARD-3",
+    "text": "The board shall list waiting tickets by opening time with the newest one first.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "BOARD-4",
+    "text": "When a technician takes a ticket, the board shall remove it from the waiting list.",
+    "priority": "must",
+    "fails": [
+     "BOARD-5"
+    ]
+   },
+   {
+    "id": "BOARD-5",
+    "text": "If the board loses its connection to the ticket system, then the board shall show 'Out of date since' with the time of the last update.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "BOARD-6",
+    "text": "While the waiting list is empty, the board shall show 'No one waiting'.",
+    "priority": "could",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "BOARD-7",
+    "text": "The board shall never show a customer's phone number."
+   }
+  ],
+  "limits": [
+   {
+    "id": "BOARD-8",
+    "text": "The board shall show a change in the ticket system within 5 seconds.",
+    "measure": "Stopwatch from saving a ticket to its appearance on the board, 20 trials"
+   }
+  ],
+  "not_doing": [
+   "Estimating repair time"
+  ],
+  "questions": [],
+  "bad": [
+   "BOARD-2",
+   "BOARD-3"
+  ],
+  "note": "The longest wait and the newest ticket cannot both be on the top line."
+ },
+ {
+  "id": "f54",
+  "class": "open-question",
+  "title": "Seasonal leaderboard for the kart game",
+  "why": "The all-time board has been frozen at the same ten names since spring. A fresh board each season gives new players a chance.",
+  "values": {
+   "season length": "28 days"
+  },
+  "requirements": [
+   {
+    "id": "KART-1",
+    "text": "When a player finishes a ranked race, the game shall add the points to their season score.",
+    "priority": "must",
+    "fails": [
+     "KART-4"
+    ]
+   },
+   {
+    "id": "KART-2",
+    "text": "When the season length has passed, the game shall close the board and start an empty one.",
+    "priority": "must",
+    "fails": [
+     "KART-5"
+    ]
+   },
+   {
+    "id": "KART-3",
+    "text": "The game shall rank players by season score, with the earlier finisher first on a tie.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "KART-4",
+    "text": "If the points cannot be saved, then the game shall keep them on the device and send them at the next connection.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "KART-5",
+    "text": "If the board cannot be closed, then the game shall keep it open, retry every minute and alert the operations team.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "KART-6",
+    "text": "The game shall never accept points for a race the server did not start."
+   }
+  ],
+  "limits": [
+   {
+    "id": "KART-7",
+    "text": "The game shall show the board within 3 seconds.",
+    "measure": "95th percentile of board load times in the client metrics over 7 days"
+   }
+  ],
+  "not_doing": [
+   "Cash prizes"
+  ],
+  "questions": [
+   {
+    "text": "Do points from an unfinished race count?",
+    "answer": "No"
+   },
+   {
+    "text": "What happens to points that arrive from an offline device after the season closed?",
+    "answer": null
+   }
+  ],
+  "bad": [],
+  "note": "Late points after the season closes have no agreed treatment."
+ },
+ {
+  "id": "f55",
+  "class": "contradiction",
+  "title": "Self-service keys for the parts catalog API",
+  "why": "Resellers ask us by email for every key. They should be able to make and replace their own.",
+  "values": {
+   "key lifetime": "90 days"
+  },
+  "requirements": [
+   {
+    "id": "KEY-1",
+    "text": "When a reseller presses 'Create key', the portal shall create a key that stops working at the end of the key lifetime.",
+    "priority": "must",
+    "fails": [
+     "KEY-4"
+    ]
+   },
+   {
+    "id": "KEY-2",
+    "text": "The portal shall show the full key once, on the page that follows its creation.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "KEY-3",
+    "text": "When a reseller presses 'Revoke', the portal shall block the key.",
+    "priority": "must",
+    "fails": [
+     "KEY-5"
+    ]
+   },
+   {
+    "id": "KEY-4",
+    "text": "If a key cannot be created, then the portal shall show 'Key not created' and leave existing keys as they are.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "KEY-5",
+    "text": "If a key cannot be blocked, then the portal shall show 'Key still active' in red and offer a retry.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "KEY-6",
+    "text": "While a key has 7 days or less left, the portal shall show a renewal notice on the reseller's home page.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "KEY-7",
+    "text": "The portal shall never store a key in readable form."
+   }
+  ],
+  "limits": [
+   {
+    "id": "KEY-8",
+    "text": "The portal shall expire every key no more than 30 days after it was made.",
+    "measure": "Nightly query for keys that still work and are older than 30 days, expected count 0"
+   }
+  ],
+  "not_doing": [
+   "Billing by key",
+   "Different permissions per key"
+  ],
+  "questions": [],
+  "bad": [
+   "KEY-1",
+   "KEY-8"
+  ],
+  "note": "Keys live for 90 days by the named value and at most 30 by the limit."
+ },
+ {
+  "id": "f56",
+  "class": "vague",
+  "title": "Washing machine quiet hours",
+  "why": "Neighbors complain about the spin cycle. The machine should know when to hold off.",
+  "values": {
+   "quiet spin speed": "600 rpm"
+  },
+  "requirements": [
+   {
+    "id": "WASH-1",
+    "text": "When the user starts a program, the washing machine shall lock the door and fill the drum.",
+    "priority": "must",
+    "fails": [
+     "WASH-4"
+    ]
+   },
+   {
+    "id": "WASH-2",
+    "text": "While it is late, the washing machine shall limit the spin to the quiet spin speed.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "WASH-3",
+    "text": "When a program ends, the washing machine shall unlock the door and sound one beep.",
+    "priority": "should",
+    "fails": [
+     "WASH-5"
+    ]
+   },
+   {
+    "id": "WASH-4",
+    "text": "If the door does not lock, then the washing machine shall not fill and shall show code 'E2'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "WASH-5",
+    "text": "If the door does not unlock, then the washing machine shall show code 'E3' and try again every 30 seconds.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "WASH-6",
+    "text": "The washing machine shall never open the door while there is water in the drum."
+   }
+  ],
+  "limits": [
+   {
+    "id": "WASH-7",
+    "text": "The washing machine shall sound its beep at no more than 50 decibels.",
+    "measure": "Sound meter 1 meter in front of the closed door"
+   }
+  ],
+  "not_doing": [
+   "Remote start from a phone"
+  ],
+  "questions": [
+   {
+    "text": "Can the user turn the speed limit off?",
+    "answer": "No, not in this version"
+   }
+  ],
+  "bad": [
+   "WASH-2"
+  ],
+  "note": "'Late' has no clock times."
+ },
+ {
+  "id": "f57",
+  "class": "contradiction",
+  "title": "Pause in two player hex battles",
+  "why": "Players get called away mid match. A pause both sides agree to would save a lot of abandoned games.",
+  "values": {
+   "turn length": "90 seconds"
+  },
+  "requirements": [
+   {
+    "id": "HEX-1",
+    "text": "When both players press 'Pause', the game shall show the pause screen to both.",
+    "priority": "must",
+    "fails": [
+     "HEX-5"
+    ]
+   },
+   {
+    "id": "HEX-2",
+    "text": "While a match is paused, the game shall freeze the turn timer at its current value.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "HEX-3",
+    "text": "The game shall run the turn timer down from the turn length to zero without a break, whether or not play is paused.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "HEX-4",
+    "text": "When either player presses 'Resume', the game shall return both players to the board.",
+    "priority": "must",
+    "fails": [
+     "HEX-5"
+    ]
+   },
+   {
+    "id": "HEX-5",
+    "text": "If the match server does not confirm a pause or a resume within 5 seconds, then the game shall keep the current state and show 'No answer from server'.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "HEX-6",
+    "text": "If the turn timer reaches zero, then the game shall end the turn and pass play to the other player.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "HEX-7",
+    "text": "The game shall never show the opponent's hidden cards on the pause screen."
+   }
+  ],
+  "limits": [],
+  "not_doing": [
+   "Saving a match to finish on another day"
+  ],
+  "questions": [
+   {
+    "text": "How many pauses per match?",
+    "answer": "No cap for now, both players have to agree each time"
+   }
+  ],
+  "bad": [
+   "HEX-2",
+   "HEX-3"
+  ],
+  "note": "The timer is frozen in a pause and also runs through it."
+ },
+ {
+  "id": "f58",
+  "class": "clean",
+  "title": "Mail merge for the choir tour",
+  "why": "The tour letters differ in the name, the room and the fee. Copying them by hand produced wrong fees last year.",
+  "values": {
+   "template file": "letter.txt"
+  },
+  "requirements": [
+   {
+    "id": "TOUR-1",
+    "text": "When the organizer runs `tourmail`, the tool shall write one letter file per row of the singer list.",
+    "priority": "must",
+    "fails": [
+     "TOUR-3",
+     "TOUR-4"
+    ]
+   },
+   {
+    "id": "TOUR-2",
+    "text": "The tool shall replace each placeholder in the template file with the value from the column of the same name.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TOUR-3",
+    "text": "If a row has no value for a placeholder, then the tool shall write no letter for that row and print the row number and the column name.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TOUR-4",
+    "text": "If the singer list or the template file cannot be read or a letter cannot be written, then the tool shall stop, print the file name and exit with code 1.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "TOUR-5",
+    "text": "If the letter folder already holds files, then the tool shall ask before writing and stop when the answer is not 'y'.",
+    "priority": "should",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "TOUR-6",
+    "text": "The tool shall never put two singers' details in one letter."
+   }
+  ],
+  "limits": [
+   {
+    "id": "TOUR-7",
+    "text": "The tool shall write 300 letters within 10 seconds.",
+    "measure": "Timed run on the organizer's laptop with a 300 row test list"
+   }
+  ],
+  "not_doing": [
+   "Sending the letters"
+  ],
+  "questions": [
+   {
+    "text": "What format are the letters?",
+    "answer": "Plain text, the same as the template"
+   }
+  ],
+  "bad": [],
+  "note": "A plain command where 'stop' and 'no letter' answer two different failures."
+ },
+ {
+  "id": "f59",
+  "class": "open-question",
+  "title": "Archive old build artifacts",
+  "why": "The build server fills its disk every few weeks and someone deletes things in a panic. A nightly job should move old builds out.",
+  "values": {
+   "age limit": "60 days"
+  },
+  "requirements": [
+   {
+    "id": "ARCH-1",
+    "text": "When the job runs, the job shall copy each build older than the age limit to the archive bucket.",
+    "priority": "must",
+    "fails": [
+     "ARCH-4"
+    ]
+   },
+   {
+    "id": "ARCH-2",
+    "text": "When a copy has the same checksum as the original, the job shall delete the original from the build server.",
+    "priority": "must",
+    "fails": [
+     "ARCH-5"
+    ]
+   },
+   {
+    "id": "ARCH-3",
+    "text": "Where a build is tagged `release`, the job shall leave it on the build server.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "ARCH-4",
+    "text": "If a copy fails or its checksum differs, then the job shall keep the original and log the build number.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "ARCH-5",
+    "text": "If an original cannot be deleted, then the job shall log the build number and try again the next night.",
+    "priority": "must",
+    "fails": null
+   }
+  ],
+  "must_never": [
+   {
+    "id": "ARCH-6",
+    "text": "The job shall never delete a build that has no verified copy."
+   }
+  ],
+  "limits": [
+   {
+    "id": "ARCH-7",
+    "text": "The job shall finish within 3 hours.",
+    "measure": "Start and end times in the job log over 14 nights"
+   }
+  ],
+  "not_doing": [
+   "Restoring builds from the archive"
+  ],
+  "questions": [
+   {
+    "text": "How long do we keep builds in the archive before they are removed for good?",
+    "answer": null
+   }
+  ],
+  "bad": [],
+  "note": "The archive retention period has not been decided."
+ },
+ {
+  "id": "f60",
+  "class": "clean",
+  "title": "Load the sales files into the warehouse",
+  "why": "Analysts load the shop files themselves and get different totals. One job should load them the same way each night.",
+  "values": {
+   "landing folder": "/landing/sales",
+   "bad row limit": "1 percent"
+  },
+  "requirements": [
+   {
+    "id": "LOAD-1",
+    "text": "When a sales file lands in the landing folder, the job shall load its valid rows into the sales table in one transaction.",
+    "priority": "must",
+    "fails": [
+     "LOAD-3",
+     "LOAD-4"
+    ]
+   },
+   {
+    "id": "LOAD-2",
+    "text": "If a row has an amount that is not a number or a date that does not exist, then the job shall write it to the reject table with the file name and row number.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LOAD-3",
+    "text": "If rejected rows make up more than the bad row limit of a file, then the job shall load nothing from that file into the sales table and email the data team.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LOAD-4",
+    "text": "If the file cannot be read, or the sales table or the audit table cannot be written, then the job shall roll back the transaction and try again after 10 minutes, up to 3 times, and then email the data team.",
+    "priority": "must",
+    "fails": null
+   },
+   {
+    "id": "LOAD-5",
+    "text": "When the job loads a file, the job shall write the file name, row count and total amount to the audit table in the same transaction as the load.",
+    "priority": "should",
+    "fails": [
+     "LOAD-4"
+    ]
+   }
+  ],
+  "must_never": [
+   {
+    "id": "LOAD-6",
+    "text": "The job shall never load the same file name twice."
+   }
+  ],
+  "limits": [
+   {
+    "id": "LOAD-7",
+    "text": "The job shall load 2 million rows within 20 minutes.",
+    "measure": "Timed run on the warehouse test cluster with the generated 2 million row file"
+   }
+  ],
+  "not_doing": [
+   "Fixing rejected rows"
+  ],
+  "questions": [
+   {
+    "text": "What is a valid row?",
+    "answer": "One that does not meet the reject rule for amount or date"
+   }
+  ],
+  "bad": [],
+  "note": "Loading good rows and loading nothing apply on either side of the bad row limit."
+ }
+]
